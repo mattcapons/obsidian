@@ -1,0 +1,2396 @@
+[
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/first.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/first.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Programming Foundations/aapp-h2-foundations-slide-003.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=3",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Programming Foundations/aapp-h2-foundations-slide-005.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=5",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Programming Foundations/aapp-h2-foundations-slide-007.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=7",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/first.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=9",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Programming Foundations/aapp-h2-foundations-slide-013.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=13",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Programming Foundations/aapp-h2-foundations-slide-014.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=14",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/first.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Programming Foundations/aapp-h2-foundations-slide-026.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=26",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "anchor": "Apply the method to Fibonacci",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=15",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=20",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=27",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=31",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=38",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "page=41",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/first.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Designing Parallel Programs/aapp-h2-design-slide-005.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=5",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Designing Parallel Programs/aapp-h2-design-slide-007.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=7",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Designing Parallel Programs/aapp-h2-design-slide-008.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=8",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Designing Parallel Programs/aapp-h2-design-slide-009.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=9",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Designing Parallel Programs/aapp-h2-design-slide-010.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=10",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=11",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=12",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Designing Parallel Programs/aapp-h2-design-slide-014.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=14",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=16",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Designing Parallel Programs/aapp-h2-design-slide-018.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=18",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=19",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=21",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Designing Parallel Programs/aapp-h2-design-slide-027.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=27",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Designing Parallel Programs/aapp-h2-design-slide-028.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=28",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "page=31",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "Establish legal reordering",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "Analyze loops and preserve their partial order",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "Build algorithms from structured patterns",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "Use map for independent elements",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "Reduce data movement with fusion",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "Recognize related patterns",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "Apply map to SAXPY",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=4",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=8",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-011.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=11",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=13",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-016.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=16",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-018.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=18",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=21",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-022.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=22",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=23",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-030.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=30",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-032.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=32",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-033.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=33",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-034.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=34",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=37",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-039.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=39",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-041.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=41",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-052.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=52",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-046.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=46",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=47",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-053.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=53",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-054.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=54",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-055.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=55",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "anchor": "Choose task granularity",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-057.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=57",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=58",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-059.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=59",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-062.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=62",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-064.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=64",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=65",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Dependencies and Map/aapp-h2-map-slide-070.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "page=70",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=3",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-007.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=7",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-011.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=11",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-013.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=13",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-008.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=8",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-009.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=9",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-014.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=14",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-016.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=16",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=15",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=18",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "Inclusive scan, exclusive scan, and compaction",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-020.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=20",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-022.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=22",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-021.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=21",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "How the work-efficient tree scan works",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-024.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=24",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-026.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=26",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Attachments/Parallel Patterns - Reduce and Scan/aapp-h2-scan-slide-028.png",
+    "anchor": "",
+    "embed": true
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "page=28",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Study Prompt.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Study Configuration.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/first.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "anchor": "Second-half notes and source mapping \u2014 2026-11-14",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Course Introduction.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture1-Intro-Course2026-2027.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Algorithm as recipes.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture2-AlgorithmAsRecipe.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Divide and Conquer.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture3-DandC.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture4-PRAM.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/ISPC.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture4b-ISPC.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture5-Randomization.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Minimum Cut.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture6-MinCut.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture7-Sort.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Selection and Order Statistics.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture8-Select-ith.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Primality Testing and Cryptosystems.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture10PrimalityTest.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Data Structures.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture11RandomDataStructures.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Dynamic Programming and LCS.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione12DynamicProgramming.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Binary Decision Diagrams.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione13Dynamic ProgrammingBDD.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione14AmortizedAnalysis.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione15CompetitiveAnalysis.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Algorithm as recipes.md",
+    "anchor": "Asymptotic notation",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Algorithm as recipes.md",
+    "anchor": "Solving recurrences",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Divide and Conquer.md",
+    "anchor": "Comparison table",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "Performance quantities",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "Reduction",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "Strong and weak scaling",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/ISPC.md",
+    "anchor": "Two levels of parallelism",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "Where randomness comes from",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "Indicator variables",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "The hiring problem",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "Las Vegas and Monte Carlo",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "Las Vegas and Monte Carlo",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Minimum Cut.md",
+    "anchor": "Success probability",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Minimum Cut.md",
+    "anchor": "Karger\u2013Stein",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "Randomized quicksort",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Algorithm as recipes.md",
+    "anchor": "Sorting and correctness",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "Quicksort and partitioning",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "Comparison-sorting lower bound",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "Counting sort",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "Radix sort",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "Quicksort and partitioning",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Selection and Order Statistics.md",
+    "anchor": "Randomized selection",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Selection and Order Statistics.md",
+    "anchor": "Why expected selection time is linear",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Selection and Order Statistics.md",
+    "anchor": "Deterministic selection with median of medians",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "One-sided and two-sided error",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Primality Testing and Cryptosystems.md",
+    "anchor": "Fermat's theorem and pseudoprimes",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Primality Testing and Cryptosystems.md",
+    "anchor": "Miller\u2013Rabin form and one-sided error",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Data Structures.md",
+    "anchor": "Treaps: a search tree and a priority heap",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Data Structures.md",
+    "anchor": "Split and the restricted Union",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Data Structures.md",
+    "anchor": "Skip lists: fast lanes over a sorted list",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Dynamic Programming and LCS.md",
+    "anchor": "State definition and recurrence",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Dynamic Programming and LCS.md",
+    "anchor": "Memoization: solve each requested state once",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Binary Decision Diagrams.md",
+    "anchor": "Unique table and computed table",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Binary Decision Diagrams.md",
+    "anchor": "The if-then-else operation",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Data Structures.md",
+    "anchor": "Comparing guarantees",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "anchor": "Worst-case per operation versus worst-case sequence",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "anchor": "Aggregate method",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "anchor": "Potential method",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "anchor": "Potential method",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "anchor": "Competitive guarantees and the additive constant",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "anchor": "The inversion potential",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "anchor": "Proving paid-model MTF is 4-competitive",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "anchor": "LRU's competitive guarantee",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Study Prompt.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Study Note Prompts.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "Tracing the doubling scan",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/ISPC.md",
+    "anchor": "What the manual shuffle reduction actually changes",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "Expanding the expected recurrence for four keys",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Algorithm as recipes.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Divide and Conquer.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/ISPC.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Minimum Cut.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Selection and Order Statistics.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Primality Testing and Cryptosystems.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Data Structures.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Dynamic Programming and LCS.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Binary Decision Diagrams.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "anchor": "Exam practice",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/lecture3-DandC-profiling.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/01_pram_reduction_prefix_sum.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/02_amdahl_gustafson_scaling.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/03_strong_weak_scaling.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/04_ispc.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "anchor": "Current gaps and scope \u2014 2026-11-01",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Past Exam Question Bank.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Exam Recap.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Study Prompt.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/first.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Study Configuration.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Study Prompt.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Programming Foundations.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/first.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Designing Parallel Programs.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/second.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Dependencies and Map.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/third.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/Parallel Patterns - Reduce and Scan.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Transcripts/fourth.txt",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Study Configuration.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Study Prompt.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Study Note Prompts.md",
+    "anchor": "Continue when new slides arrive",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Study Configuration.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture1-Intro-Course2026-2027.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Course Introduction.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture2-AlgorithmAsRecipe.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Algorithm as recipes.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture3-DandC.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Divide and Conquer.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture4-PRAM.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture4b-ISPC.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/ISPC.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture5-Randomization.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture6-MinCut.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Minimum Cut.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture7-Sort.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture8-Select-ith.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Selection and Order Statistics.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture10PrimalityTest.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Primality Testing and Cryptosystems.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture11RandomDataStructures.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Data Structures.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione12DynamicProgramming.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Dynamic Programming and LCS.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione13Dynamic ProgrammingBDD.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Binary Decision Diagrams.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione14AmortizedAnalysis.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione15CompetitiveAnalysis.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Minimum Cut.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Course Introduction.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Divide and Conquer.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "anchor": "Current gaps and scope \u2014 2026-11-01",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Course Introduction.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Algorithm as recipes.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Divide and Conquer.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/ISPC.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Minimum Cut.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Selection and Order Statistics.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Primality Testing and Cryptosystems.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Data Structures.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Dynamic Programming and LCS.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Binary Decision Diagrams.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "anchor": "Current gaps and scope \u2014 2026-11-01",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/lecture3-DandC-profiling.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/01_pram_reduction_prefix_sum.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/02_amdahl_gustafson_scaling.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/03_strong_weak_scaling.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notebooks/04_ispc.ipynb",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione15CompetitiveAnalysis.pdf",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Course Introduction.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Past Exam Question Bank.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Exam Recap.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Study Configuration.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Study Prompt.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Study Configuration.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Study Configuration.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "anchor": "Transcript curation \u2014 2026-11-14",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Study Configuration.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/Course Workflow.md",
+    "anchor": "",
+    "embed": false
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Study Configuration.md",
+    "target": "University/Advanced Algorithms and Parallel Programming/AAPP Index.md",
+    "anchor": "",
+    "embed": false
+  }
+]

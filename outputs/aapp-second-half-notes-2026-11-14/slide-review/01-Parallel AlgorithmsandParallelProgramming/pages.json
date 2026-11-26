@@ -1,0 +1,350 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+  "source_sha256": "d84a9e22d17fed798ca98cdd219f8b75f548232a66c905d71f16015dd30b7e5c",
+  "page_count": 42,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Parallel Algorithms and Parallel \nProgramming – Introduction\n095946 - Advanced Algorithms and Parallel Programming\nFabrizio Ferrandi\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione  e Bioingegneria\nfabrizio.ferrandi@polimi.it\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 1
+    },
+    {
+      "physical_page": 2,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n2\nOutline of this Lecture\n❑Automatic Parallelization vs. Parallelization by \nhand\n❑Types of parallelism\n❑Examples of parallel programming infrastructures\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 3,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n3\nAutomatic Parallelization\n❑Write sequential \nalgorithm\n❑Implement with \nsequential code\n❑Leave all the \nparallelization work to \nautomatic tools\nSequential \nAlgorithm\nParallel Assembly\nImplementation\nAUTOMATIC\nPARALLELIZATION\nSequential High \nLevel Code\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 9
+    },
+    {
+      "physical_page": 4,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n4\nAutomatic Parallelization fails\nvoid and_or(int SIZE, int * and, int * or, int * b,\nint * c){\nint i = 0;\nfor(i=0; i<SIZE; i++)\nand[i] = b[i] & c[i];\nfor(i=0; i<SIZE; i++)\nor[i] = b[i] | c[i];\n}\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 5,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n5\nAutomatic Parallelization fails\n❑This code fragment can not be automatically \nparallelized as is:\n❑and, or, b, c can overlap:\n❑The designer maybe will never use the function in \nthis way, but the compiler does not know...\nvoid and_or(int SIZE, int * and, int * or, int * b,\nint * c){\nint i = 0;\nfor(i=0; i<SIZE; i++)\nand[i] = b[i] & c[i];\nfor(i=0; i<SIZE; i++)\nor[i] = b[i] | c[i];\n}\nint array_a[10], array_b[10];\n...\nand_or(9, &array_a[1], &array_a[1], array_b, array_a);\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 6,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n6\nAutomatic Parallelization\n❑Complete automatic \nparallelization is (at the \nmoment?) not feasible \n❑Tools are not able to \nextract all the available \nparallelism from a \nspecification designed \nto be executed in \nsequential way\nSequential \nAlgorithm\nParallel Assembly\nImplementation\nAUTOMATIC\nPARALLELIZATION\nSequential High \nLevel Code\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 11
+    },
+    {
+      "physical_page": 7,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n7\nParallelization by hand\n❑The programmer needs \nto give hints to the \ntools\n❑Write parallel \nalgorithms\n❑Implement with high \nlevel parallel code\n❑Leave only code \ncompilation to the tools\nParallel\nAlgorithm\nParallel Assembly\nImplementation\nPARALLEL CODE \nCOMPILATION\nParallel High \nLevel Code\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 9
+    },
+    {
+      "physical_page": 8,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n8\nParallelization by hand\n❑There are three critical aspects:\nWhich type of parallelism has to be considered\nHow to design the parallel algorithm\n• Trying to parallelize existing sequential \nalgorithms\n• From scratch\nHow to provide information about the \nparallelism to the tools\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 9,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n9\nTypes of Parallelism – 2 \nLevel of Parallelism\n❑Bits\n❑Instructions\n❑Tasks\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 10,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n10\nBit Level Parallelism\n❑Bits composing words represent different data\n❑A single instruction can manipulate different data \nat a time\n❑It is very relevant in Hardware Implementation of \nalgorithm\n❑It can become significant also in software \nimplementation (e.g., representing set of elements \nas strings of bits)\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 11,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n11\nInstruction Level Parallelism\n❑Different instructions executed at the same time \non the same core\n❑Supported by multiple execution units, pipeline, \nvector, SIMD units etc.\n❑This type of parallelism can be easily extracted by \ncompilers\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 12,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n12\nTask Level Parallelism\n❑Task: a logically discrete section of computational \nwork\nTypically a program or program-like set of \ninstructions that is executed by a processor\n❑Parallel program\nMultiple tasks running on multiple processors\n❑Supported by shared memory, cache coherence \nmechanisms\n❑Usually difficult to be automatically extracted\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 13,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n13\nTask Level Parallelism:\nParallel Task Graph\n❑Vertices correspond \nto tasks\n❑Edges represent \nprecedencies or \ndata \ncommunications\n❑Each task is \nexecuted once (in \nprinciple)\nSTART\nT1\nT2\nT3\nT4\nT5\nSTOP\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 18
+    },
+    {
+      "physical_page": 14,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n14\nTask Level Parallelism:\nPipeline\n❑Like processor pipeline\n❑Edges represent data \npassing\n❑Suitable to parallelize \nstreaming elaboration such \nas audio and video \nencoding\n❑Each task is executed at \neach stage\nP1\nP2\nP3\nP4\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 11
+    },
+    {
+      "physical_page": 15,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n15\nTask Level Parallelism:\nCommunication\n❑Two main models for communication\n❑Shared memory:\nAll the processors, so all the tasks, share a \nglobal memory with the same address space\nModifications in a memory location performed \nby a processor are seen by all the other \nprocessors\n❑Message Passing:\nEach task has its private memory\nTasks communicate by explicitly sending and \nreceiving messages\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 16,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n16\nExample of different levels of \nparallelism\n❑If memory locations do not overlap (restrict) we \ncan extract parallelism at different levels:\nTask (inter-loops): the two loops can be run in \nparallel\nInstruction (intra-loops): each iteration of the \nloop can run in parallel\nBit (intra-operation): each bit can be computed \nin parallel\nvoid and_or(int SIZE, int * restrict and, int * restrict \nor, int * restrict b, int * restrict c){\nint i = 0;\nfor(i=0; i<SIZE; i++)\nand[i] = b[i] & c[i];\nfor(i=0; i<SIZE; i++)\nor[i] = b[i] | c[i];\n}\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 17,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n17\nDesign parallel algorithms\n❑Design a «good» parallel algorithm by extracting \nall the available parallelism is not enough \nnot all the extracted parallelism is exploitable \non a real architecture\n❑We need to consider which parallelism is available \non the considered architecture\nNon suitable parallelism can introduce overhead\n❑We need to «describe» the parallelism to the \ncompilation tools to make it exploitable\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 18,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n18\nSequential Programming\n❑Translation from pseudo-code to high level source \ncode (e.g., C/C++) is usually quite trivial\n❑All the sequential machine can be modeled as a \nvon Neumann Architecture\n❑Real processors can differ a lot, but compilers are \nusually able to manage this gap and optimize the \napplication for a given architecture\n❑Example:\nIntel 80386 and Intel i9 processors are quite \ndifferent, but you can use the same source code \nto create an optimized application for them\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 19,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n19\nParallel Programming\n❑New programming languages (mainly developed \nfor research activity):\n+Introduced since parallel programming is a \ndifferent paradigm\n- did not have big success:\n• too immature compilers\n• you need to learn a new language\n❑Extensions to existing programming language\n+can be easily adopted by designer\n+can be easily integrated in existing compilers\n- can describe only some types of parallelism \n(e.g., pipeline parallelism is difficult to be \ndescribed)\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 20,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n20\nList of Parallel Programming \nLanguages (from Wikipedia)\n❑Actor model: Axum, Elixir, Erlang, Janus, Red,   SALSA, Scala/Akka, \nSmalltalk, Akka.NET\n❑Coordination languages: CnC, Glenda, Linda, coordination \nlanguage, Millipede\n❑Dataflow programming: CAL, E, Joule, LabView, Lustre, Preesm, \nSignal, SISAL, BMDFM\n❑Distributed computing: Bloom, Hermes, Julia, Limbo, MPD, Oz, \nSequoia, SR\n❑Event-driven and hardware description: Esterel, SystemC, \nSystemVerilog, Verilog, Verilog-AMS, VHDL\n❑Functional programming: Clojure, Concurrent ML, Elixir, Erlang, \nFuthark, Haskell, Id, MultiLisp, SequenceL, Elm\n❑Logic programming: Parlog, Prolog\n❑Monitor-based: Concurrent Pascal\n❑Multi-threaded: C=, Cilk, Cilk Plus, C#, Clojure,   Fork, Java, \nParaSail, Rust, SequenceL\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 21,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n21\nList of Parallel Programming \nLanguages (from Wikipedia)\n❑Object-oriented programming: μC++, Ada, C*,    C#, C++ AMP, \nCharm++, D Programming Language, Eiffel SCOOP, Emerald,    \nJava, Join Java, ParaSail, Smalltalk\n❑Partitioned Global Address Space (PGAS): Chapel, Coarray Fortran,    \nFortress, High Performance Fortran, Titanium, Unified Parallel C,    \nX10, ZPL\n❑Message passing: Ateji, Rust\n❑Communicating Sequential Processing: JCSP, Alef, Ease, FortranM, \nGo, JoCaml, Joyce, Limbo, Newsqueak, Occam, Occam-π, PyCSP,     \nSuperPascal, XC\n❑APIs/Frameworks: Apache Hadoop, Apache Spark, Apache Flink, \nApache Beam, CUDA, OpenCL, OpenHMPP, OpenMP\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 22,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n22\nWhy so many Parallel Programming \nLanguages?\n❑Translation from pseudo-code to high level source \ncode (e.g., C/C++) can be an hard task\n❑Parallel architecture are composed of equivalent \nvon Neumann Machines, but\n❑Real architectures differ so much that now \ncompilers are not able to fill the gap between an \nabstract model and real implementation\nOptimized applications can not be generated \nstarting from generic parallel code\nCode extensions have been specialized for \nparticular types of applications/architectures\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 23,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n23\nEvolution of Parallel Programming\n❑Message passing and threads are technologies \nolder than standards that defined them\n❑New technologies directly introduced as standard\nTECHNOLOGY\nTYPE\nYEAR\nVerilog/VHDL\nLanguages\n1984/1987\nMPI\nLibrary\n1994\nPThread\nLibrary\n1995\nOpenMP\nC/Fortran Extensions\n1997\nCUDA\nC Extensions\n2007\nOpenCL\nC/C++ Extensions + API\n2008\nApache Spark\nAPI\n2014\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 39
+    },
+    {
+      "physical_page": 24,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n24\nTECHNOLOGY\nAUTHORS\nDEVELOPERS\nVerilog/VHDL\nPhil Moorby – Prabhu \nGoel / United States \nDepartment of \nDefence\nAccellera Systems \nInitiative / IEEE VHDL \nAnalysis and Stan- \ndardization Group\nMPI\nMPI Forum\nMPI Forum\nPThread\nIEEE Technical \nCommittee on \nOperating System\nAustin Group\nOpenMP\nOpenMP Architecture \nReview Board\nOpenMP Architecture \nReview Board\nCUDA\nNVIDIA\nNVIDIA\nOpenCL\nApple\nKhronos Group\nApache Spark\nBerkeley\nApache Foundation\nDatabricks\nAuthors and Developers\nAll technologies except CUDA are developed by consortiums/Foundation\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 39
+    },
+    {
+      "physical_page": 25,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n25\nLevel of Parallelism\n❑Bit level parallelism can be exploited on a single \ncore by means of bit-level operators\n❑Instruction level parallelism can be exploited \nthrough compilers on superscalar cores\nTECHNOLOGY\nBit\nInstruction\nTask\nVerilog/VHDL\nYes\nYes\nNo\nMPI\n(Yes)\n(Yes)\nYes\nPThread\n(Yes)\n(Yes)\nYes\nOpenMP\n(Yes)\n(Yes)\nYes\nCUDA\n(Yes)\nNo\n(Yes)\nOpenCL\n(Yes)\nNo\nYes\nApache Spark\n(Yes)\nNo\n(Yes)\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 48
+    },
+    {
+      "physical_page": 26,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n26\nParallelism granularity\nVERILOG/VHDL\nParallelism\nMPI\nPThread\nOpenMP\nOpenCL\nCUDA\nOverhead\nApache Spark\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 11
+    },
+    {
+      "physical_page": 27,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n27\nTarget architectures\nCUDA memory: \nDistributed between CPU and GPU \nShared on the GPU\nTECHNOLOGY\nProcessors\nMemory\nVerilog/VHDL\nASIC – FPGA\nMPI\nMulti CPUs\n(Mainly) Distributed \nMemory\nPThread\nMulti-core CPU\n(Mainly) Shared \nMemory\nOpenMP\nMulti-core CPU\n(Mainly) Shared \nMemory\nCUDA\nCPU + GPU(s)\n(Distributed) Shared \nMemory\nOpenCL\nHeterogeneous \nArchitecture\nBoth distributed and \nshared memory\nApache Spark\nMulti CPUs\nDistributed Memory\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 39
+    },
+    {
+      "physical_page": 28,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n28\nDescription of Parallelization and \nCommunication\n❑CUDA and OpenCL:\nDifferent kernels-CPU code: explicit parallelism and \ncommunication\nThreads of the same kernel: implicit parallelism and \ncommunication\n❑In OpenCL explicit parallelism can be used also in a single \nkernel\nTECHNOLOGY\nParallelism\nCommunication\nVerilog/VHDL\nExplicit\nExplicit\nMPI\nImplicit\nExplicit\nPThread\nExplicit\nImplicit\nOpenMP\nExplicit\nImplicit\nCUDA\nImplicit(Explicit)\nImplicit(Explicit)\nOpenCL\nExplicit/Implicit\nExplicit/Implicit\nApache Spark\nImplicit\nImplicit\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 39
+    },
+    {
+      "physical_page": 29,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n29\nTECHNOLOGY\nTarget Independent \nCode?\nDevelopment \nPlatforms\nVerilog/VHDL\nYes (behavioral)\nNo (structural)\nMainly Linux\nMPI\nYes\nAll\nPThread\nYes\nAll – Windows \nthrough a wrapper\nOpenMP\nYes\nAll – Different \ncompilers\nCUDA\nDepend on CUDA \ncapabilities\nAll \nOpenCL\nYes\nAll – Different \ncompilers\nApache Spark\nYes\nMainly Linux\nProgramming support\n❑Performance optimization usually requires \nknowledge of the target architecture\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 39
+    },
+    {
+      "physical_page": 30,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n30\nProgramming support\nTECHNOLOGY\nCompilation tool \nchain\nRuntime environment\nVerilog/VHDL\nProvided by HW \nvendor\nMPI\nGeneric compilers / \nad-hoc compilers\nSupport for multi-\nprocesses \napplications\nPThread\nGeneric compilers\nSupport for multi-\nthreading applications\nOpenMP\nCompiler with \nOpenMP support\nDepends on OpenMP \nimplementation \nCUDA\nNVIDIA Toolkit\nBased on NVIDIA \ndrivers\nOpenCL\nAd-hoc compilers\nDepends on the \ntarget architecture\nApache Spark\nInterpreter/Runtime \ncompilation\nComplex runtime \nsystem\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 39
+    },
+    {
+      "physical_page": 31,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n31\nPros and Cons:\nVerilog/VHDL\n❑Pros:\nComplete control on computation and memory\nNo overhead introduced in the computation\nProvides access to potentially large \ncomputational power\n❑Cons:\nRequires specific Hardware (e.g., ASIC or FPGA) \nto implement functionality\nDifficult to learn: completely different \nprogramming language and programming \nparadigm\nDepends on the chosen target architecture\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 32,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n32\nPros and Cons:\nMPI\n❑Pros:\nCan be adopted on different types of \narchitectures\nScalable solutions\nSynchronization and data communication are \nexplicitly managed\n❑Cons:\nCommunication can introduce significant \noverhead\nProgramming paradigm more difficult than \nshared memory based ones\nStandard does not reflect immediately advances \nin architecture characteristics\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 33,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n33\nPros and Cons:\nPThread\n❑Pros:\nCan be adopted on different architectures\nExplicit parallelism and full control over \napplication\n❑Cons:\nTask management overhead can be significant\nNot easily scalable solutions\nLow level API\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 34,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n34\nPros and Cons:\nOpenMP\n❑Pros:\nEasy to learn\nScalable solution\nParallel applications can also be executed \nsequentially\n❑Cons:\nMainly focused on shared memory \nhomogeneous systems\nRequire small interaction between tasks\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 35,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n35\nPros and Cons:\nCUDA\n❑Pros:\nProvides access to the computational power of \nGPUs\nWriting a CUDA kernel is quite easy\nAlready optimized libraries\n❑Cons:\nTargets only NVIDIA GPUs\nDifficult to extract massive parallelism from \napplication\nDifficult to optimize CUDA kernel\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 36,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n36\nPros and Cons:\nOpenCL\n❑Pros:\nTarget-independent standard\nHides architecture details\nSame programming infrastructure for very \nheterogeneous architecture: CPU + GPU \n(+FPGA)\n❑Cons:\nDifficult programming paradigm for its \nheterogeneity \nHiding of architecture details makes difficult to \nobtain best performances\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 37,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n37\nPros and Cons:\nApache Spark\n❑Pros:\nAPI for different languages\nExplicit parallelization and communication are \nnot required\nPreinstalled on cloud provider VMs\n❑Cons:\nSuitable only for big data applications\nDoes not (yet) fully support GPUs\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 38,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n38\nMix of parallelism technologies:\nOpenMP + CUDA\n❑Allows to exploit Multi-core CPU and GPU\n❑CUDA is used to parallelize GPU code\n❑OpenMP is used to parallelize CPU code\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 39,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n39\nMix of parallelism technologies:\nMPI + OpenMP\n❑First scenario:\nMPI used to express coarser parallelism (Multi \nCPU)\nOpenMP used to express finer parallelism (Multi \ncore)\n❑Second scenario:\nMPI used to implement communications \nOpenMP used to parallelize computation\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 40,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n40\nMix of parallelism technologies:\nOpenCL + Verilog/VHDL\n❑In principle, hardware kernels (implemented for \nexample on FPGA) can be used as accelerators\n❑OpenCL used to describe parallelism among \ndifferent processing elements\n❑Verilog/VHDL used to describe hardware kernel\n❑Example of target: Intel Xeon Scalable (Skylake + \nArria 10 FPGA) \n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 41,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n41\nDomain specific languages: Halide\n❑Separation of the algorithm being implemented \nfrom its execution schedule\n❑Execution schedule:\n❑loop nesting, parallelization, loop unrolling \nand vector instruction.\n❑allows the programmer to experiment with \nscheduling and finding the most efficient \none. \n❑Proposed for image processing first by \nMIT/Stanford/Google\n❑Now it is used in deep learning applications\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 42,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Fabrizio Ferrandi\n42\nReferences\n❑Material taken from different sources:\nMarco Lattuada material\ntwo tutorials by Blaise Barney from the Lawrence \nLivermore National Laboratory and from slides of prof. \nLanzi and Ing. Loiacono (Algoritmi e Calcolo Parallelo)\nIntroduction to Parallel Computing \nBlaise Barney, Lawrence Livermore National Laboratory\nhttps://computing.llnl.gov/tutorials/parallel_comp/\nAlso available as Dr.Dobb’s “Go Parallel”\nIntroduction to Parallel Computing: Part 2\nBlaise Barney, Lawrence Livermore National Laboratory\n“Structured Parallel Programming: Patterns for Efficient \nComputation,” Michael McCool,\nArch Robinson, James Reinders,\n1st edition, Morgan Kaufmann,\nISBN: 978-0-12-415993-8, 2012\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png",
+    "contact-003.png",
+    "contact-004.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}

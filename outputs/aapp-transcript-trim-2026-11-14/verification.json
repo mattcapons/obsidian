@@ -1,0 +1,15 @@
+{
+  "retained_excerpts_verbatim": true,
+  "original_backups_verified": 2,
+  "other_course_files_verified_unchanged": 181,
+  "current_year_transcripts_unchanged": true,
+  "active_transcript_filenames": [
+    "first.txt",
+    "fourth.txt",
+    "second.txt",
+    "third.txt"
+  ],
+  "workflow_and_index_link_targets_checked": 178,
+  "removed_words": 6807,
+  "errors": []
+}

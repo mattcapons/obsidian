@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "counts": {
+    "markdown_files": 7,
+    "yaml_files": 7,
+    "table_rows": 136,
+    "wikilinks": 399,
+    "image_embeds_decoded": 48,
+    "pdf_page_links": 73,
+    "heading_or_block_links": 77,
+    "external_citations": 9,
+    "source_pages_mapped": 173,
+    "verified_figure_assets": 48,
+    "existing_files_unchanged": 183
+  },
+  "errors": [],
+  "limits": [
+    "This verifies references, syntax, source fingerprints, page coverage and asset integrity; technical accuracy also received a manual source review.",
+    "All 48 finished figures were visually inspected at 850-pixel reading width.",
+    "Explanatory C/OpenCL code and supplied benchmark/notebook outputs were not executed."
+  ]
+}

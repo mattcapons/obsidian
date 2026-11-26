@@ -1,0 +1,98 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+  "source_sha256": "57be9ecc4d1aaef62633c04e5d1cc85114963d6f87124896e3f85fd6266cfbd0",
+  "page_count": 28,
+  "assets": [
+    {
+      "file": "aapp-h2-scan-slide-007.png",
+      "physical_page": 7,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "d7cdf9fa14b743fef55f79bc96af57993e2c3e729d4eab64274abe6446269f4b"
+    },
+    {
+      "file": "aapp-h2-scan-slide-008.png",
+      "physical_page": 8,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "f9f7d191a9a0d176d21f604bf7a91865e62bd696253b6eeb0250cbabbcae7083"
+    },
+    {
+      "file": "aapp-h2-scan-slide-009.png",
+      "physical_page": 9,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "565cb882e3bfe97217810233fe74e3dbc365c4e704422c210cdc8ecf9dc2bf30"
+    },
+    {
+      "file": "aapp-h2-scan-slide-011.png",
+      "physical_page": 11,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "648e772e55e41eb9d65df765a2d7a96485dd0b80098d12d0f92ec2a9edda2e2e"
+    },
+    {
+      "file": "aapp-h2-scan-slide-013.png",
+      "physical_page": 13,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "0ff07cbee214f1f3d7011699a297f8b5cc4b83ee5744506320a6ea2c5f1b6eb0"
+    },
+    {
+      "file": "aapp-h2-scan-slide-014.png",
+      "physical_page": 14,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "0b6e6d2a92a6146c4dff88d4fa9344475246cab1f65d3237fd49afef5b93f894"
+    },
+    {
+      "file": "aapp-h2-scan-slide-016.png",
+      "physical_page": 16,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "4f1a466ee6e460d2858d433d617a727fd1b61441c2125e259e477fdc66b8e7a4"
+    },
+    {
+      "file": "aapp-h2-scan-slide-020.png",
+      "physical_page": 20,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "5e3ca943c64827978a5ca4076304497e87f903597a6a76e0316f83e5896b5ace"
+    },
+    {
+      "file": "aapp-h2-scan-slide-021.png",
+      "physical_page": 21,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "725f1aa4f7cf61903db77f8f19b701e5654565dc5be47015bf085f29c0b3f580"
+    },
+    {
+      "file": "aapp-h2-scan-slide-022.png",
+      "physical_page": 22,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "bcb2c3fa54224e966da997b6a47e0b9435c8cf5f7528026f046de67676f36f3a"
+    },
+    {
+      "file": "aapp-h2-scan-slide-024.png",
+      "physical_page": 24,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "7afd291267ce83f83e61e6dcd8558a7e1ff7d3b18734c9c8f79a8415efd85630"
+    },
+    {
+      "file": "aapp-h2-scan-slide-026.png",
+      "physical_page": 26,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "d3833935e1e8a5ab7b9785ff2eaca8091be084f7bfc9f591c2997e9b837cf422"
+    },
+    {
+      "file": "aapp-h2-scan-slide-028.png",
+      "physical_page": 28,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "1c09093b0dd42fcc9afbe15bf07194a06466bae688f53224ca4d5f91e31d2fa6"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+---
+tags:
+  - aapp
+  - study
+  - prompts
+aliases:
+  - AAPP slides and transcripts prompt
+---
+# AAPP Study Prompt
+
+Use this course-specific version of [[Study Note Prompts]] for the second half of Advanced Algorithms and Parallel Programming. It keeps the established explained-note style and adds the lecturer's spoken explanations from Buzz transcripts.
+
+## Where to put material
+
+All paths below are relative to `University/Advanced Algorithms and Parallel Programming/`.
+
+| Material | Folder |
+|---|---|
+| New second-half slide decks | `Slides/` outside `First Half/` |
+| Buzz transcript exports | `Transcripts/` |
+| Second-half study notes | `Notes/` outside `First Half/` |
+| Completed first-half slides | `Slides/First Half/` |
+| Completed first-half notes | `Notes/First Half/` |
+| Local note images | `Attachments/<note topic>/` |
+
+Put your Buzz exports in `Transcripts/`. Use a consistent lecture number or deck name, and add the lesson date if available, for example `YYYY-MM-DD - lectureNN - Topic.srt`. Plain text, SRT, and VTT are suitable inputs; keep timestamps when available so explanations can be traced to the recording. Several lessons can correspond to one deck.
+
+Paste the prompt below when new slides or transcripts arrive. It also works when a transcript is added after its study note already exists. No second-half slides or transcripts were present when this workflow was set up on 2026-11-14.
+
+## Update second-half notes using slides and transcripts
+
+```text
+Create or update my Obsidian study notes for the second half of Advanced Algorithms and Parallel Programming, using both the supplied slides and the lecture transcripts exported from Buzz.
+
+Course folder:
+/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming
+
+Active slides folder:
+/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides
+
+Lecture transcripts folder:
+/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Transcripts
+
+Active notes folder:
+/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Notes
+
+Language: English, including when a transcript is in another language. Preserve technical terminology and explain unfamiliar terms.
+Depth: Detailed, connected study explanations suitable for exam preparation, matching the existing AAPP notes.
+
+1. Read the course context and identify the active material
+- Read Course Workflow.md, AAPP Index.md, and the relevant existing notes before making changes. Preserve my filenames, properties, corrections, annotations, useful images, and explanations.
+- The first-half exam has already been taken. Notes/First Half/ and Slides/First Half/ are archives: exclude them from the new/revised-source scan and do not regenerate or modify their contents unless I explicitly request it. Read an archived note only when it provides a needed prerequisite or connection.
+- Inspect all active slide decks and available transcripts. Match recordings to decks using filenames, lecture numbers, dates, and actual topic content; a filename alone is not enough when the match is ambiguous. Do not assume lecture numbering continues from the first half.
+- A deck may span several lessons, and one lesson may discuss several decks. Record those relationships and any partial coverage. Do not invent a match or assume that a transcript covers an entire deck.
+- Identify new or revised decks, newly supplied transcripts, and notes that need enrichment. If a transcript arrives later, update the existing note instead of creating a duplicate. Record source paths and fingerprints so later chats can detect changes.
+
+2. Read slides and transcripts together
+- Read each relevant deck fully, including equations, diagrams, tables, and code. Inspect slides visually where extracted text is insufficient. Read the complete associated transcript exports, including all segments when a lesson is split across files.
+- Use the slides for the lecture's structure and formal statements, and the transcripts for the lecturer's reasoning, examples, intermediate derivations, implementation advice, qualifications, corrections, and useful answers to student questions.
+- Integrate spoken explanations beside the concept they clarify. Produce coherent study notes rather than a raw transcript or a separate transcript summary pasted at the end. Omit filler, repetitions, false starts, and unrelated conversation while preserving substantive explanations.
+- Preserve distinctive in-class examples and the steps that explain why an algorithm or formula works. Mark a useful explicitly spoken warning or correction as a lecturer clarification, with its transcript source.
+- Treat automated transcription as fallible, especially for symbols, variable names, formulas, negation, complexity bounds, acronyms, and code. Check suspicious passages against slides and surrounding discussion. Describe unresolved ambiguity explicitly; do not silently guess technical content.
+- When slides and speech appear to conflict, explain the discrepancy with both sources. Distinguish an explicit lecturer correction from a likely transcription error and from your own interpretation. Do not treat either source as automatically correct.
+- Never invent lecturer remarks, missing audio, recording dates, timestamps, or exam requirements. Cite explicit exam guidance only when it is actually present and retain its lecture/date context.
+
+3. Write substantive notes in the established style
+- Maintain one meaningful note per deck in the active Notes folder, preserving existing names. For a transcript without matching slides, enrich a clearly matching existing note; otherwise create a clearly identified transcript-based lesson note without claiming slide coverage. Reconcile it with a deck note if slides arrive later.
+- Explain definitions, intuition, assumptions, notation, reasoning, and intermediate steps. Include small worked examples and derivations where they improve understanding.
+- For algorithms, explain inputs, outputs, pseudocode, correctness, and time/space complexity with the relevant cost model. For parallel material, explain dependencies, synchronization, memory behavior, work/depth, speedup, and implementation details where they are actually relevant.
+- Consolidate repeated slide animations without losing substantive content. Keep lecturer explanations distinct from supplementary examples or external clarification when attribution matters.
+- Add useful local slide figures or explanatory diagrams beside the related text, with captions and source page references. Store them in Attachments/<note topic>/ and preserve existing images.
+- Include takeaways, revision questions with answers, and original exam-style practice with collapsible worked solutions, following the existing notes. Label generated practice as original, not a past-paper or lecturer-assigned question.
+- Stay within the supplied topics and explicit current exam scope. Consult authoritative external sources when needed to verify a claim or resolve a gap, cite them beside the explanation, and label supplementary material.
+
+4. Make the source trail useful
+- At the top of each note, link to the source PDF and every transcript used. Include the lecture date only when known. Retain existing frontmatter and use minimal consistent properties.
+- Link specific slide explanations to physical PDF pages using Obsidian wikilinks. Link substantive transcript-derived additions to their actual transcript file and include the available timestamp or time range in the surrounding source label.
+- For a transcript with no timestamps, cite the file and an identifiable section or short passage when possible; state that timing is unavailable. Do not invent timestamp links or anchors unsupported by the file format.
+- Record missing, unreadable, unmatched, or partial sources honestly. If only slides are available, proceed with slide-based notes and record the missing transcript. If only a transcript is available, state that the note has not been checked against slides. Do not block useful work waiting for a source that has not been supplied.
+- Keep raw transcripts unchanged. Improve the study explanations rather than overwriting the Buzz exports.
+
+5. Maintain and verify the collection
+- Use wikilinks for vault notes and files, LaTeX for mathematics, fenced code blocks, local image embeds, and useful callouts. Escape alias pipes in Markdown tables. Resolve actual paths and avoid ambiguous links if second-half names overlap with archived notes.
+- Add second-half notes and sources to AAPP Index.md in the actual lecture order. Keep first-half entries under their archive section. Preserve the question bank, recap, notebooks, and my exam answers unless I explicitly request changes there.
+- Update Course Workflow.md with a second-half mapping of deck, transcript file(s), lesson date when known, note, source fingerprints, transcript coverage, and unresolved issues. Keep the first-half source mapping and review history as archive records, not a new work queue.
+- Check links, image embeds, physical PDF pages, formatting, and worked examples. Confirm every available active deck and matched transcript has been used or has an explicit outstanding issue. Do not claim transcripts were used when none were available.
+
+Complete the file edits for all available active material without pausing after each lecture. Briefly report which notes changed, which slide decks and transcripts were used, and any gaps or uncertain passages.
+```

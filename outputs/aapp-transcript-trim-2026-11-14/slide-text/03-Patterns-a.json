@@ -1,0 +1,282 @@
+[
+  {
+    "page": 1,
+    "text": "Parallel Patterns\n095946 - Advanced Algorithms and Parallel Programming\nFabrizio Ferrandi\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione  e Bioingegneria\nfabrizio.ferrandi@polimi.it"
+  },
+  {
+    "page": 2,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n2\nReferences\n\u2751 \u201cStructured Parallel Programming: Patterns for \nEfficient Computation,\u201d Michael McCool,\nArch Robinson, James Reinders,\n1st edition, Morgan Kaufmann,\nISBN: 978-0-12-415993-8, 2012"
+  },
+  {
+    "page": 3,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n3\nOutline\n\u2751 Dependencies\n\u2751 Structured programming patterns overview\nSerial / parallel control flow patterns\nSerial / parallel data management patterns\n\u2751 Map pattern\nOptimizations\n\u2022 sequences of Maps\n\u2022 code Fusion\n\u2022 cache Fusion\nRelated Patterns\nExample: Scaled Vector Addition (SAXPY)\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 4,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n4\nParallelism, Correctness, and \nDependence\n\u2751 Parallel execution, from any point of view, will be \nconstrained by the sequence of operations needed \nto be performed for a correct result\n\u2751 Parallel execution must address control, data, and \nsystem dependences\n\u2751 A dependency arises when one operation depends \non an earlier operation to complete and produce a \nresult before this later operation can be performed\n\u2751 We extend this notion of dependency to resources \nsince some operations may depend on certain \nresources\nFor example, due to where data is located\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 5,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n5\nExecuting Two Statements in Parallel\n\u2751 Want to execute two statements in parallel\n\u2751 On one processor:\n  Statement 1;\n  Statement 2;\n\u2751 On two processors:\nProcessor 1: Processor 2:\n    Statement 1;     Statement 2;\n\u2751 Fundamental (concurrent) execution assumption\nProcessors execute independent of each other\nNo assumptions made about speed of processor \nexecution\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 6,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n6\nSequential Consistency in Parallel \nExecution\n\u2751 Case 1:\nProcessor 1: Processor 2:\n  statement 1;\n    statement 2;\n\u2751 Case 2:\nProcessor 1: Processor 2:\n     statement 2; \n  statement 1;\n\u2751 Sequential consistency\nStatements execution does not interfere with each \nother\nComputation results are the same (independent of \norder)\ntime\ntime\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 7,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n7\nIndependent versus Dependent\n\u2751 In other words the execution of\n     statement1;\n     statement2;\nmust be equivalent to\n     statement2;\n     statement1;\n\u2751 Their order of execution must not matter!\n\u2751 If true, the statements are independent of each \nother\n\u2751 Two statements are dependent when the order of \ntheir execution affects the computation outcome\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 8,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n8\nExamples\n\u2751 Example 1\nS1: a=1;\nS2: b=1;\n\u2751 Example 2\nS1: a=1;\nS2: b=a;\n\u2751 Example 3\nS1: a=f(x);\nS2: a=b;\n\u2751 Example 4\nS1: a=b;\nS2: b=1;\n\uf072 Statements are independent\n\uf072 Dependent (true (flow) dependence)\n\uf0a6 Second is dependent on first\n\uf0a6 Can you remove dependency?\n\uf072 Dependent (output dependence)\n\uf0a6 Second is dependent on first\n\uf0a6 Can you remove dependency? How?\n\uf072 Dependent (anti-dependence)\n\uf0a6 First is dependent on second\n\uf0a6 Can you remove dependency? How?\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 9,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n9\nTrue Dependence and Anti\n-\nDependence\n\u2751 Given statements S1 and S2,\n  S1;\n  S2;\n\u2751 S2 has a true (flow) dependence on S1\n    if and only if\nS2 reads a value written by S1\n\u2751 S2 has a anti-dependence on S1\n    if and only if\nS2 writes a value read by S1\nX =\n    = X... \uf064\n= X\nX =\n... \uf064-1\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 10,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n10\nOutput Dependence\n\u2751 Given statements S1 and S2,\n  S1;\n  S2;\n\u2751 S2 has an output dependence on S1\n    if and only if\nS2 writes a variable written by S1\n\u2751 Anti- and output dependences are \u201cname\u201d \ndependencies\nAre they \u201ctrue\u201d dependences?\n\u2751 How can you get rid of output dependences?\nAre there cases where you can not?\nX =\nX = \n... \uf0640\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 11,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n11\nStatement Dependency Graphs\n\u2751 Can use graphs to show dependence relationships\n\u2751 Example\nS1: a=1;\nS2: b=a;\nS3: a=b+1;\nS4: c=a;\n\u2751 S2  \uf064 S3   : S3 is flow-dependent on S2\n\u2751 S1  \uf0640  S3  : S3 is output-dependent on S1\n\u2751 S2  \uf064-1 S3 : S3 is anti-dependent on S2\nS1\nS2\nS3\nS4\nflow\nantioutput\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 12,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n12\nWhen can two statements execute in \nparallel?\n\u2751 Statements S1 and S2 can execute in parallel if \nand only if there are no dependences between S1 \nand S2\nTrue dependences\nAnti-dependences\nOutput dependences\n\u2751 Some dependences can be removed by modifying \nthe program\nRearranging statements\nEliminating statements\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 13,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n13\nHow do you compute dependence?\n\u2751 Data dependence relations can be found by \ncomparing the IN and OUT sets of each node\n\u2751 The IN and OUT sets of a statement S are defined \nas:\nIN(S) : set of memory locations (variables) that \nmay be used in S\nOUT(S) : set of memory locations (variables) \nthat may be modified by S\n\u2751 Note that these sets include all memory locations \nthat may be fetched or modified\n\u2751 As such, the sets can be conservatively large\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 14,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n14\nIN / OUT Sets and Computing \nDependence\n\u2751 Assuming that there is a path from S1 to S2 , the \nfollowing shows how to intersect the IN and OUT \nsets to test for data dependence\n\ud835\udc5c\ud835\udc62\ud835\udc61 \ud835\udc461 \u2229 \ud835\udc56\ud835\udc5b \ud835\udc462 \u2260 \u2205 \ud835\udc461 \ud835\udeff \ud835\udc462 flow dependence\n\ud835\udc56\ud835\udc5b(\ud835\udc461) \u2229 \ud835\udc5c\ud835\udc62\ud835\udc61(\ud835\udc462) \u2260 \u2205 \ud835\udc461 \ud835\udeff\u22121 \ud835\udc462 anti\u2212dependence\n\ud835\udc5c\ud835\udc62\ud835\udc61(\ud835\udc461) \u2229 \ud835\udc5c\ud835\udc62\ud835\udc61(\ud835\udc462) \u2260 \u2205 \ud835\udc461 \ud835\udeff0\ud835\udc462 output dependence\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 15,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n15\nLoop\n-\nLevel Parallelism\n\u2751 Significant parallelism can be identified within \nloops\n for (i=0; i<100; i++)\n    S1: a[i] = i;\n\u2751 Dependencies?  What about i, the loop index?\n\u2751 DOALL loop (a.k.a. foreach loop)\nAll iterations are independent of each other\nAll statements be executed in parallel at the \nsame time\n\u2022 Is this really true?\nfor (i=0; i<100; i++) {\n    S1: a[i] = i;\n    S2: b[i] = 2*i;\n}\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 16,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n16\nIteration Space\n\u2751 Unroll loop into separate statements / iterations\n\u2751 Show dependences between iterations\n for (i=0; i<100; i++)\n     S1: a[i] = i;\nS10\nS20\nfor (i=0; i<100; i++) {\n    S1: a[i] = i;\n    S2: b[i] = 2*i;\n}\nS11\nS21\nS199\nS299\nS10 S11 S199\u2026 \u2026\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 17,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n17\nMulti\n-\nLoop Parallelism\n\u2751 Significant parallelism can be identified between \nloops\n for (i=0; i<100; i++) a[i] = i;\n for (i=0; i<100; i++) b[i] = i;\n\u2751 Dependencies?\n\u2751 How much parallelism is available?\n\u2751 Given 4 processors, how much parallelism is \npossible?\n\u2751 What parallelism is achievable with 50 processors?\nIntroduction to Parallel Computing, University of Oregon, IPCC\na[0] a[1] a[99]\u2026\nb[0] b[1] b[99]\u2026"
+  },
+  {
+    "page": 18,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n18\nLoops with Dependencies\nCase 1:\n for (i=1; i<100; i++)\n     a[i] = a[i-1] + 100;\n\u2751 Dependencies?\nWhat type?\n\u2751 Is the Case 1 loop parallelizable?\n\u2751 Is the Case 2 loop parallelizable?\nCase 2:\nfor (i=5; i<100; i++)\n    a[i-5] = a[i] + 100;\na[0] a[1] a[99]\u2026 a[0] a[5] a[10] \u2026\na[1] a[6] a[11] \u2026\na[2] a[7] a[12] \u2026\na[3] a[8] a[13] \u2026\na[4] a[9] a[14] \u2026\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 19,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n19\nAnother Loop Example\nfor (i=1; i<100; i++)\n     a[i] = f(a[i-1]);\n\u2751 Dependencies?\nWhat type?\n\u2751 Loop iterations are not parallelizable\nWhy not?\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 20,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n20\nLoop Dependencies\n\u2751 A loop-carried dependence is a dependence that is \npresent only if the statements are part of the \nexecution of a loop (i.e., between two statements \ninstances in two different iterations of a loop)\n\u2751 Otherwise, it is loop-independent, including \nbetween two statements instances in the same \nloop iteration\n\u2751 Loop-carried dependences can prevent loop \niteration parallelization\n\u2751 The dependence is lexically forward if the source \ncomes before the target or lexically backward \notherwise\nUnroll the loop to see\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 21,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n21\nLoop Dependence Example\nfor (i=0; i<100; i++)\n     a[i+10] = f(a[i]);\n\u2751 Dependencies?\nBetween a[10], a[20], \u2026\nBetween a[11], a[21], \u2026\n\u2751 Some parallel execution is possible\nHow much?\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 22,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n22\nDependences Between Iterations \nfor (i=1; i<100; i++) {\n     S1: a[i] = \u2026;\n     S2: \u2026 = a[i-1];\n    }\n\u2751 Dependencies?\nBetween a[i] and a[i-1]\n\u2751 Is parallelism possible?\nStatements can be executed in \u201cpipeline\u201d \nmanner\ni1 2 3 4 5 6\nS1\nS2\n\u2026\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 23,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n23\nAnother Loop Dependence Example\nfor (i=0; i<100; i++)\n     for (j=1; j<100; j++)\n  a[i][j] = f(a[i][j-1]);\n\u2751 Dependencies?\nLoop-independent dependence on i\nLoop-carried dependence on j\n\u2751 Which loop can be parallelized?\nOuter loop parallelizable\nInner loop cannot be parallelized\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 24,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n24\nStill Another Loop Dependence \nExample\nfor (j=1; j<100; j++)\n     for (i=0; i<100; i++)\n  a[i][j] = f(a[i][j-1]);\n\u2751 Dependencies?\nLoop-independent dependence on i\nLoop-carried dependence on j\n\u2751 Which loop can be parallelized?\nInner loop parallelizable\nOuter loop cannot be parallelized\nLess desirable (why?)\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 25,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n25\nKey Ideas for Dependency Analysis\n\u2751 To execute in parallel:\nStatement order must not matter\nStatements must not have dependences\n\u2751 Some dependences can be removed\n\u2751 Some dependences may not be obvious\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 26,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n26\nDependencies and Synchronization\n\u2751 How is parallelism achieved when have \ndependencies?\nThink about concurrency\nSome parts of the execution are independent\nSome parts of the execution are dependent\n\u2751 Must control ordering of events on different \nprocessors (cores)\nDependencies pose constraints on parallel event \nordering\nPartial ordering of execution action\n\u2751 Use synchronization mechanisms\nNeed for concurrent execution too\nMaintains partial order\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 27,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n27\nParallel Patterns\n\u2751 Parallel Patterns: A recurring combination of task \ndistribution and data access that solves a specific \nproblem in parallel algorithm design.\n\u2751 Patterns provide us with a \u201cvocabulary\u201d for \nalgorithm design\n\u2751 It can be useful to compare parallel patterns with \nserial patterns\n\u2751 Patterns are universal \u2013 they can be used in any \nparallel programming system\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 28,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n28\nParallel Patterns\n\u2751 Nesting Pattern\n\u2751 Serial / Parallel Control Patterns\n\u2751 Serial / Parallel Data Management Patterns\n\u2751 Other Patterns\n\u2751 Programming Model Support for Patterns\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 29,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n29\nNesting Pattern\n\u2751 Nesting is the ability to hierarchically compose \npatterns\n\u2751 This pattern appears in both serial and parallel \nalgorithms\n\u2751 \u201cPattern diagrams\u201d are used to visually show the \npattern idea where each \u201ctask block\u201d is a location \nof general code in an algorithm\n\u2751 Each \u201ctask block\u201d can in turn be another pattern in \nthe nesting pattern\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 30,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n30\nNesting Pattern\nNesting Pattern: A compositional pattern. \nNesting allows other patterns to be composed \nin a hierarchy so that any task block in the \nabove diagram can be replaced with a pattern \nwith the same input/output and dependencies.\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 31,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n31\nSerial Control Patterns\n\u2751 Structured serial programming is based on these \npatterns: sequence, selection, iteration, and \nrecursion\n\u2751 The nesting pattern can also be used to \nhierarchically compose these four patterns\n\u2751 Though you should be familiar with these, it\u2019s \nextra important to understand these patterns \nwhen parallelizing serial algorithms based on these \npatterns\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 32,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n32\nSerial Control Patterns: Sequence\n\u2751 Sequence: Ordered list of tasks that are executed \nin a specific order\n\u2751 Assumption \u2013 program text ordering will be \nfollowed (obvious, but this will be important when \nparallelized)\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 33,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n33\nSerial Control Patterns: Selection\n\u2751 Selection: condition c is first evaluated. Either task \na or b is executed depending on the true or false \nresult of c.\n\u2751 Assumptions \u2013 a and b are never executed before \nc, and only a or b is executed - never both\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 34,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n34\nSerial Control Patterns: Iteration\n\u2751 Iteration: a condition c is evaluated. If true, a is \nevaluated, and then c is evaluated again. This \nrepeats until c is false.\n\u2751 Complication when parallelizing: potential for \ndependencies to exist between previous iterations\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 35,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n35\nSerial Control Patterns: Recursion\n\u2751 Recursion: dynamic form of nesting allowing \nfunctions to call themselves\n\u2751 Tail recursion is a special recursion that can be \nconverted into iteration \u2013 important for functional \nlanguages\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 36,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n36\nParallel Control Patterns\n\u2751 Parallel control patterns extend serial control \npatterns\n\u2751 Each parallel control pattern is related to at least \none serial control pattern, but relaxes assumptions \nof serial control patterns\n\u2751 Parallel control patterns: fork-join, map, stencil, \nreduction, scan, recurrence \nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 37,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n37\nParallel Control Patterns: Fork\n-\nJoin\n\u2751 Fork-join: allows control flow to fork into multiple \nparallel flows, then rejoin later\n\u2751 Cilk Plus implements this with spawn and sync\nThe call tree is a parallel call tree and functions \nare spawned instead of called\nFunctions that spawn another function call will \ncontinue to execute\nCaller syncs with the spawned function to join \nthe two\n\u2751 A \u201cjoin\u201d is different than a \u201cbarrier\nSync \u2013 only one thread continues\nBarrier \u2013 all threads continue\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 38,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n38\nMap Pattern \n-\n \nOverview\n\u2751 Map\n\u2751 Optimizations\nSequences of Maps\nCode Fusion\nCache Fusion\n\u2751 Related Patterns\n\u2751 Example Implementation: Scaled Vector Addition \n(SAXPY)\nProblem Description\nVarious Implementations\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 39,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n39\nParallel Control Patterns: Map\n\u2751 Map: performs a function over every element of a collection\n\u2751 Map replicates a serial iteration pattern where each iteration \nis independent of the others, the number of iterations is \nknown in advance, and computation only depends on the \niteration count and data from the input collection\n\u2751 The replicated function is referred to as an \u201celemental \nfunction\u201d\nInput\nElemental \nFunction\nOutput\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 40,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n40\nMapping\n\u2751\u201cDo the same thing many times\u201d\n  foreach i in foo:\n   do something\n\u2751Well-known higher order function in \nlanguages like ML, Haskell, Scala\n  map: \n applies a function each element in a list \nand returns a list of results\n\"ab.(a \u00ae b)List a \u00ae List b\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 41,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\nExample Maps\nAdd 1 to every item in an array Double every item in an array\n0 4 5 3 1 0\n0 1 2 3 4 5\n1 5 6 4 2 1\n3 7 0 1 4 0\n6 14 0 2 8 0\n0 1 2 3 4 5\nKey Point: An operation is a map if it can be applied \nto each element without knowledge of neighbors.\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 42,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n42\nKey Idea\n\u2751 Map is a \u201cforeach loop\u201d where each iteration is \nindependent\nEmbarrassingly Parallel\nIndependence is a big win. We can run map completely in parallel.  \nSignificant speedups!  More precisely:             is O(1) plus implementation \noverhead that is O(log n)\u2026so                                .\nT(\u00a5)\nT(\u00a5) \u00ce O(logn)\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 43,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n43\nSequential Map\nfor(int n=0;\n  n< array.length;\n  ++n){\n  process(array[n]);\n}\nTime\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 44,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n44\nParallel Map\nparallel_for_each(\n x in array){\n \n process(x);\n}\nTime\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 45,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n45\nComparing Maps\nSerial Map\n Parallel Map\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 46,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n46\nComparing Maps\nSerial Map\n Parallel Map\nSpeedup\nThe space here is speedup. With the \nparallel map, our program finished \nexecution early, while the serial map is \nstill running. \nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 47,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n47\nIndependence\n\u2751 The key to (embarrasing) parallelism is \nindependence\n\u2751 Modifying shared state breaks perfect independence\n\u2751 Results of accidentally violating independence:\nnon-determinism\ndata-races\nundefined behavior\nsegfaults\nMap function should be \u201cpure\u201d (or \u201cpure-ish\u201d) and should not \nmodify shared states\nWarning: No shared state!\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 48,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n48\nImplementation and API\n\u2751 OpenMP and CilkPlus contain a parallel for language \nconstruct\n\u2751 Map is a mode of use of parallel for\n\u2751 TBB uses higher order functions with lambda expressions/\u201cfuntors\u201d\n\u2751 Some languages (CilkPlus, Matlab, Fortran) provide array notation \nwhich makes some maps more concise\nA[:] = A[:]*5;\nis CilkPlus array notation for \u201cmultiply every element in A by 5\u201d\nArray Notation\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 49,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n49\nUnary Maps\nSo far, we have only dealt with mapping over a single collection\u2026\nUnary Maps\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 50,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\nMap with 1 Input, 1 Output\nx 3 7 0 1 4 0 0 4 5 3 1 0\n0 1 2 3 4 5 6 7 8 9 10 11\n6 14 0 2 8 0 0 8 10 6 2 0result\nint  oneToOne ( int x[12] ) {\n  return x*2; \n}\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 51,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n51\nN\n-\nary\n \nMaps\nBut, sometimes it makes sense to map over multiple collections at once\u2026\nN-ary Maps\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 52,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\nMap with 2 Inputs, 1 Output\nx 3 7 0 1 4 0 0 4 5 3 1 0\n0 1 2 3 4 5 6 7 8 9 10 11\n5 11 2 2 12 3 9 9 10 4 3 1result\ny 2 4 2 1 8 3 9 5 5 1 2 1\nint  twoToOne ( int x[12], int y[12] ) {\n  return x+y; \n}\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 53,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n53\nOptimization \n\u2013\n \nSequences of Maps\n\u2751 Often several map operations \noccur in sequence\nVector math consists of \nmany small operations such \nas additions and \nmultiplications applied as \nmaps\n\u2751 A na\u00efve implementation may \nwrite each intermediate result \nto memory, wasting memory \nBW and likely overwhelming \nthe cache\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 54,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n54\nOptimization \n\u2013\n \nCode Fusion\n\u2751 Can sometimes \u201cfuse\u201d \ntogether the operations \nto perform them at \nonce\n\u2751 Adds arithmetic \nintensity, reduces \nmemory/cache usage\n\u2751 Ideally, operations can \nbe performed using \nregisters alone\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 55,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n55\nOptimization \n\u2013\n \nCache Fusion\n\u2751 Sometimes impractical \nto fuse together the \nmap operations\n\u2751 Can instead break the \nwork into blocks, giving \neach CPU one block at \na time\n\u2751 Hopefully, operations \nuse cache alone\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 56,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n56\nRelated Patterns\nThree patterns related to map are discussed here:\nStencil\nWorkpile\nDivide-and-Conquer\nMore detail presented in a later lecture\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 57,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n57\nStencil\n\u2751 Each instance of the map function accesses \nneighbors of its input, offset from its usual input\n\u2751 Common in imaging and PDE solvers\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 58,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n58\nWorkpile\n\u2751 Work items can be added to the map while it is in \nprogress, from inside map function instances\n\u2751 Work grows and is consumed by the map\n\u2751 Workpile pattern terminates when no more work is \navailable\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 59,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n59\nDivide\n-\nand\n-\nConquer\n\u2751 Applies if a problem can be \ndivided into smaller \nsubproblems recursively until \na base case is reached that \ncan be solved serially\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 60,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n60\nExample: Scaled Vector Addition \n(SAXPY)\n\u2751  \nScales vector x by a and adds it to vector y\nResult is stored in input vector y\n\u2751 Comes from the BLAS (Basic Linear Algebra \nSubprograms) library\n\u2751 Every element in vector x and vector y are \nindependent\ny \u00ac ax + y\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 61,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n61\nWhat does                                look like?\na 4 4 4 4 4 4 4 4 4 4 4 4\n0 1 2 3 4 5 6 7 8 9 10 11\n11 23 8 5 36 12 36 49 50 7 9 4y\ny 3 7 0 1 4 0 0 4 5 3 1 0\nx 2 4 2 1 8 3 9 5 5 1 2 1\n*\n+\ny \u00ac ax + y\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 62,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n62\nVisual:  \na 4 4 4 4 4 4 4 4 4 4 4 4\n0 1 2 3 4 5 6 7 8 9 10 11\n11 23 8 5 36 12 36 49 50 7 9 4y\ny 3 7 0 1 4 0 0 4 5 3 1 0\nx 2 4 2 1 8 3 9 5 5 1 2 1\n*\n+\ny \u00ac ax + y\nTwelve processors used \u2192 one for each element in \nthe vector\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 63,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n63\nVisual:  \na 4 4 4 4 4 4 4 4 4 4 4 4\n0 1 2 3 4 5 6 7 8 9 10 11\n11 23 8 5 36 12 36 49 50 7 9 4y\ny 3 7 0 1 4 0 0 4 5 3 1 0\nx 2 4 2 1 8 3 9 5 5 1 2 1\n*\n+\ny \u00ac ax + y\nSix processors used \u2192 one for every two elements in \nthe vector\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 64,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n64\nVisual:  \na 4 4 4 4 4 4 4 4 4 4 4 4\n0 1 2 3 4 5 6 7 8 9 10 11\n11 23 8 5 36 12 36 49 50 7 9 4y\ny 3 7 0 1 4 0 0 4 5 3 1 0\nx 2 4 2 1 8 3 9 5 5 1 2 1\n*\n+\ny \u00ac ax + y\nTwo processors used \u2192 one for every six elements \nin the vector\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 65,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n65\nSerial SAXPY Implementation\nIntroduction to Parallel Computing, University of Oregon, IPCC\n"
+  },
+  {
+    "page": 66,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n66\nTBB SAXPY Implementation\nIntroduction to Parallel Computing, University of Oregon, IPCC\n"
+  },
+  {
+    "page": 67,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n67\nCilk\n \nPlus SAXPY Implementation\nIntroduction to Parallel Computing, University of Oregon, IPCC\n"
+  },
+  {
+    "page": 68,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n68\nOpenCL SAXPY Implementation\n__kernel void\nsaxpy_opencl(\n  __constant float a,\n  __global float* x,\n  __global float* y\n) {\n  int i = get_global_id(0);\n  y[i] = a * x[i] + y[i];\n}"
+  },
+  {
+    "page": 69,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n69\nOpenMP\n \nSAXPY \nImplentation\nIntroduction to Parallel Computing, University of Oregon, IPCC\n"
+  },
+  {
+    "page": 70,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n70\nOpenMP\n \nSAXPY Performance\nVector size = 500,000,000\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  }
+]

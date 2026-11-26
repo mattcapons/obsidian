@@ -1,0 +1,170 @@
+[
+  {
+    "page": 1,
+    "text": "Parallel Algorithms and Parallel \nProgramming \u2013 Introduction\n095946 - Advanced Algorithms and Parallel Programming\nFabrizio Ferrandi\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione  e Bioingegneria\nfabrizio.ferrandi@polimi.it"
+  },
+  {
+    "page": 2,
+    "text": "Fabrizio Ferrandi\n2\nOutline of this Lecture\n\u2751 Automatic Parallelization vs. Parallelization by \nhand\n\u2751 Types of parallelism\n\u2751 Examples of parallel programming infrastructures"
+  },
+  {
+    "page": 3,
+    "text": "Fabrizio Ferrandi\n3\nAutomatic Parallelization\n\u2751 Write sequential \nalgorithm\n\u2751 Implement with \nsequential code\n\u2751 Leave all the \nparallelization work to \nautomatic tools\nSequential \nAlgorithm\nParallel Assembly\nImplementation\nAUTOMATIC\nPARALLELIZATION\nSequential High \nLevel Code"
+  },
+  {
+    "page": 4,
+    "text": "Fabrizio Ferrandi\n4\nAutomatic Parallelization fails\nvoid and_or(int SIZE, int * and, int * or, int * b,\nint * c){\nint i = 0;\nfor(i=0; i<SIZE; i++)\nand[i] = b[i] & c[i];\nfor(i=0; i<SIZE; i++)\nor[i] = b[i] | c[i];\n}"
+  },
+  {
+    "page": 5,
+    "text": "Fabrizio Ferrandi\n5\nAutomatic Parallelization fails\n\u2751 This code fragment can not be automatically \nparallelized as is:\n\u2751and, or, b, c can overlap:\n\u2751 The designer maybe will never use the function in \nthis way, but the compiler does not know...\nvoid and_or(int SIZE, int * and, int * or, int * b,\nint * c){\nint i = 0;\nfor(i=0; i<SIZE; i++)\nand[i] = b[i] & c[i];\nfor(i=0; i<SIZE; i++)\nor[i] = b[i] | c[i];\n}\nint array_a[10], array_b[10];\n...\nand_or(9, &array_a[1], &array_a[1], array_b, array_a);"
+  },
+  {
+    "page": 6,
+    "text": "Fabrizio Ferrandi\n6\nAutomatic Parallelization\n\u2751 Complete automatic \nparallelization is (at the \nmoment?) not feasible \n\u2751 Tools are not able to \nextract all the available \nparallelism from a \nspecification designed \nto be executed in \nsequential way\nSequential \nAlgorithm\nParallel Assembly\nImplementation\nAUTOMATIC\nPARALLELIZATION\nSequential High \nLevel Code"
+  },
+  {
+    "page": 7,
+    "text": "Fabrizio Ferrandi\n7\nParallelization by hand\n\u2751 The programmer needs \nto give hints to the \ntools\n\u2751 Write parallel \nalgorithms\n\u2751 Implement with high \nlevel parallel code\n\u2751 Leave only code \ncompilation to the tools\nParallel\nAlgorithm\nParallel Assembly\nImplementation\nPARALLEL CODE \nCOMPILATION\nParallel High \nLevel Code"
+  },
+  {
+    "page": 8,
+    "text": "Fabrizio Ferrandi\n8\nParallelization by hand\n\u2751 There are three critical aspects:\nWhich type of parallelism has to be considered\nHow to design the parallel algorithm\n\u2022 Trying to parallelize existing sequential \nalgorithms\n\u2022 From scratch\nHow to provide information about the \nparallelism to the tools"
+  },
+  {
+    "page": 9,
+    "text": "Fabrizio Ferrandi\n9\nTypes of Parallelism \n\u2013\n \n2 \nLevel of Parallelism\n\u2751 Bits\n\u2751 Instructions\n\u2751 Tasks"
+  },
+  {
+    "page": 10,
+    "text": "Fabrizio Ferrandi\n10\nBit Level Parallelism\n\u2751 Bits composing words represent different data\n\u2751 A single instruction can manipulate different data \nat a time\n\u2751 It is very relevant in Hardware Implementation of \nalgorithm\n\u2751 It can become significant also in software \nimplementation (e.g., representing set of elements \nas strings of bits)"
+  },
+  {
+    "page": 11,
+    "text": "Fabrizio Ferrandi\n11\nInstruction Level Parallelism\n\u2751 Different instructions executed at the same time \non the same core\n\u2751 Supported by multiple execution units, pipeline, \nvector, SIMD units etc.\n\u2751 This type of parallelism can be easily extracted by \ncompilers"
+  },
+  {
+    "page": 12,
+    "text": "Fabrizio Ferrandi\n12\nTask Level Parallelism\n\u2751 Task: a logically discrete section of computational \nwork\nTypically a program or program-like set of \ninstructions that is executed by a processor\n\u2751 Parallel program\nMultiple tasks running on multiple processors\n\u2751 Supported by shared memory, cache coherence \nmechanisms\n\u2751 Usually difficult to be automatically extracted"
+  },
+  {
+    "page": 13,
+    "text": "Fabrizio Ferrandi\n13\nTask Level Parallelism:\nParallel Task Graph\n\u2751Vertices correspond \nto tasks\n\u2751Edges represent \nprecedencies or \ndata \ncommunications\n\u2751Each task is \nexecuted once (in \nprinciple)\nSTART\nT1 T2 T3\nT4 T5\nSTOP"
+  },
+  {
+    "page": 14,
+    "text": "Fabrizio Ferrandi\n14\nTask Level Parallelism:\nPipeline\n\u2751Like processor pipeline\n\u2751Edges represent data \npassing\n\u2751Suitable to parallelize \nstreaming elaboration such \nas audio and video \nencoding\n\u2751Each task is executed at \neach stage\nP1\nP2\nP3\nP4"
+  },
+  {
+    "page": 15,
+    "text": "Fabrizio Ferrandi\n15\nTask Level Parallelism:\nCommunication\n\u2751 Two main models for communication\n\u2751 Shared memory:\nAll the processors, so all the tasks, share a \nglobal memory with the same address space\nModifications in a memory location performed \nby a processor are seen by all the other \nprocessors\n\u2751 Message Passing:\nEach task has its private memory\nTasks communicate by explicitly sending and \nreceiving messages"
+  },
+  {
+    "page": 16,
+    "text": "Fabrizio Ferrandi\n16\nExample of different levels of \nparallelism\n\u2751 If memory locations do not overlap (restrict) we \ncan extract parallelism at different levels:\nTask (inter-loops): the two loops can be run in \nparallel\nInstruction (intra-loops): each iteration of the \nloop can run in parallel\nBit (intra-operation): each bit can be computed \nin parallel\nvoid and_or(int SIZE, int * restrict and, int * restrict \nor, int * restrict b, int * restrict c){\nint i = 0;\nfor(i=0; i<SIZE; i++)\nand[i] = b[i] & c[i];\nfor(i=0; i<SIZE; i++)\nor[i] = b[i] | c[i];\n}"
+  },
+  {
+    "page": 17,
+    "text": "Fabrizio Ferrandi\n17\nDesign parallel algorithms\n\u2751 Design a \u00abgood\u00bb parallel algorithm by extracting \nall the available parallelism is not enough \nnot all the extracted parallelism is exploitable \non a real architecture\n\u2751 We need to consider which parallelism is available \non the considered architecture\nNon suitable parallelism can introduce overhead\n\u2751 We need to \u00abdescribe\u00bb the parallelism to the \ncompilation tools to make it exploitable"
+  },
+  {
+    "page": 18,
+    "text": "Fabrizio Ferrandi\n18\nSequential Programming\n\u2751 Translation from pseudo-code to high level source \ncode (e.g., C/C++) is usually quite trivial\n\u2751 All the sequential machine can be modeled as a \nvon Neumann Architecture\n\u2751 Real processors can differ a lot, but compilers are \nusually able to manage this gap and optimize the \napplication for a given architecture\n\u2751 Example:\nIntel 80386 and Intel i9 processors are quite \ndifferent, but you can use the same source code \nto create an optimized application for them"
+  },
+  {
+    "page": 19,
+    "text": "Fabrizio Ferrandi\n19\nParallel Programming\n\u2751 New programming languages (mainly developed \nfor research activity):\n+Introduced since parallel programming is a \ndifferent paradigm\n- did not have big success:\n\u2022 too immature compilers\n\u2022 you need to learn a new language\n\u2751 Extensions to existing programming language\n+can be easily adopted by designer\n+can be easily integrated in existing compilers\n- can describe only some types of parallelism \n(e.g., pipeline parallelism is difficult to be \ndescribed)"
+  },
+  {
+    "page": 20,
+    "text": "Fabrizio Ferrandi\n20\nList of Parallel Programming \nLanguages (from Wikipedia)\n\u2751 Actor model: Axum, Elixir, Erlang, Janus, Red,   SALSA, Scala/Akka, \nSmalltalk, Akka.NET\n\u2751 Coordination languages: CnC, Glenda, Linda, coordination \nlanguage, Millipede\n\u2751 Dataflow programming: CAL, E, Joule, LabView, Lustre, Preesm, \nSignal, SISAL, BMDFM\n\u2751 Distributed computing: Bloom, Hermes, Julia, Limbo, MPD, Oz, \nSequoia, SR\n\u2751 Event-driven and hardware description: Esterel, SystemC, \nSystemVerilog, Verilog, Verilog-AMS, VHDL\n\u2751 Functional programming: Clojure, Concurrent ML, Elixir, Erlang, \nFuthark, Haskell, Id, MultiLisp, SequenceL, Elm\n\u2751 Logic programming: Parlog, Prolog\n\u2751 Monitor-based: Concurrent Pascal\n\u2751 Multi-threaded: C=, Cilk, Cilk Plus, C#, Clojure,   Fork, Java, \nParaSail, Rust, SequenceL"
+  },
+  {
+    "page": 21,
+    "text": "Fabrizio Ferrandi\n21\nList of Parallel Programming \nLanguages (from Wikipedia)\n\u2751 Object-oriented programming: \u03bcC++, Ada, C*,    C#, C++ AMP, \nCharm++, D Programming Language, Eiffel SCOOP, Emerald,    \nJava, Join Java, ParaSail, Smalltalk\n\u2751 Partitioned Global Address Space (PGAS): Chapel, Coarray Fortran,    \nFortress, High Performance Fortran, Titanium, Unified Parallel C,    \nX10, ZPL\n\u2751 Message passing: Ateji, Rust\n\u2751 Communicating Sequential Processing: JCSP, Alef, Ease, FortranM, \nGo, JoCaml, Joyce, Limbo, Newsqueak, Occam, Occam-\u03c0, PyCSP,     \nSuperPascal, XC\n\u2751 APIs/Frameworks: Apache Hadoop, Apache Spark, Apache Flink, \nApache Beam, CUDA, OpenCL, OpenHMPP, OpenMP"
+  },
+  {
+    "page": 22,
+    "text": "Fabrizio Ferrandi\n22\nWhy so many Parallel \nProgramming \nLanguages?\n\u2751 Translation from pseudo-code to high level source \ncode (e.g., C/C++) can be an hard task\n\u2751 Parallel architecture are composed of equivalent \nvon Neumann Machines, but\n\u2751 Real architectures differ so much that now \ncompilers are not able to fill the gap between an \nabstract model and real implementation\nOptimized applications can not be generated \nstarting from generic parallel code\nCode extensions have been specialized for \nparticular types of applications/architectures"
+  },
+  {
+    "page": 23,
+    "text": "Fabrizio Ferrandi\n23Evolution of Parallel Programming\n\u2751 Message passing and threads are technologies \nolder than standards that defined them\n\u2751 New technologies directly introduced as standard\nTECHNOLOGY TYPE YEAR\nVerilog/VHDL Languages 1984/1987\nMPI Library 1994\nPThread Library 1995\nOpenMP C/Fortran Extensions 1997\nCUDA C Extensions 2007\nOpenCL C/C++ Extensions + API 2008\nApache Spark API 2014"
+  },
+  {
+    "page": 24,
+    "text": "Fabrizio Ferrandi\n24\nTECHNOLOGY AUTHORS DEVELOPERS\nVerilog/VHDL Phil Moorby \u2013 Prabhu \nGoel / United States \nDepartment of \nDefence\nAccellera Systems \nInitiative / IEEE VHDL \nAnalysis and Stan- \ndardization Group\nMPI MPI Forum MPI Forum\nPThread IEEE Technical \nCommittee on \nOperating System\nAustin Group\nOpenMP OpenMP Architecture \nReview Board\nOpenMP Architecture \nReview Board\nCUDA NVIDIA NVIDIA\nOpenCL Apple Khronos Group\nApache Spark Berkeley Apache Foundation\nDatabricks\nAuthors and Developers\nAll technologies except CUDA are developed by consortiums/Foundation"
+  },
+  {
+    "page": 25,
+    "text": "Fabrizio Ferrandi\n25Level of Parallelism\n\u2751 Bit level parallelism can be exploited on a single \ncore by means of bit-level operators\n\u2751 Instruction level parallelism can be exploited \nthrough compilers on superscalar cores\nTECHNOLOGY Bit Instruction Task\nVerilog/VHDL Yes Yes No\nMPI (Yes) (Yes) Yes\nPThread (Yes) (Yes) Yes\nOpenMP (Yes) (Yes) Yes\nCUDA (Yes) No (Yes)\nOpenCL (Yes) No Yes\nApache Spark (Yes) No (Yes)"
+  },
+  {
+    "page": 26,
+    "text": "Fabrizio Ferrandi\n26Parallelism granularity\nVERILOG/VHDL\nParallelism\nMPI\nPThread\nOpenMP\nOpenCL\nCUDA\nOverhead\nApache Spark"
+  },
+  {
+    "page": 27,
+    "text": "Fabrizio Ferrandi\n27Target architectures\nCUDA memory: \nDistributed between CPU and GPU \nShared on the GPU\nTECHNOLOGY Processors Memory\nVerilog/VHDL ASIC \u2013 FPGA\nMPI Multi CPUs (Mainly) Distributed \nMemory\nPThread Multi-core CPU (Mainly) Shared \nMemory\nOpenMP Multi-core CPU (Mainly) Shared \nMemory\nCUDA CPU + GPU(s) (Distributed) Shared \nMemory\nOpenCL Heterogeneous \nArchitecture\nBoth distributed and \nshared memory\nApache Spark Multi CPUs Distributed Memory"
+  },
+  {
+    "page": 28,
+    "text": "Fabrizio Ferrandi\n28\nDescription of Parallelization and \nCommunication\n\u2751 CUDA and OpenCL:\nDifferent kernels-CPU code: explicit parallelism and \ncommunication\nThreads of the same kernel: implicit parallelism and \ncommunication\n\u2751 In OpenCL explicit parallelism can be used also in a single \nkernel\nTECHNOLOGY Parallelism Communication\nVerilog/VHDL Explicit Explicit\nMPI Implicit Explicit\nPThread Explicit Implicit\nOpenMP Explicit Implicit\nCUDA Implicit(Explicit) Implicit(Explicit)\nOpenCL Explicit/Implicit Explicit/Implicit\nApache Spark Implicit Implicit"
+  },
+  {
+    "page": 29,
+    "text": "Fabrizio Ferrandi\n29\nTECHNOLOGY Target Independent \nCode?\nDevelopment \nPlatforms\nVerilog/VHDL Yes (behavioral)\nNo (structural)\nMainly Linux\nMPI Yes All\nPThread Yes All \u2013 Windows \nthrough a wrapper\nOpenMP Yes All \u2013 Different \ncompilers\nCUDA Depend on CUDA \ncapabilities\nAll \nOpenCL Yes All \u2013 Different \ncompilers\nApache Spark Yes Mainly Linux\nProgramming support\n\u2751 Performance optimization usually requires \nknowledge of the target architecture"
+  },
+  {
+    "page": 30,
+    "text": "Fabrizio Ferrandi\n30Programming support\nTECHNOLOGY Compilation tool \nchain\nRuntime environment\nVerilog/VHDL Provided by HW \nvendor\nMPI Generic compilers / \nad-hoc compilers\nSupport for multi-\nprocesses \napplications\nPThread Generic compilers Support for multi-\nthreading applications\nOpenMP Compiler with \nOpenMP support\nDepends on OpenMP \nimplementation \nCUDA NVIDIA Toolkit Based on NVIDIA \ndrivers\nOpenCL Ad-hoc compilers Depends on the \ntarget architecture\nApache Spark Interpreter/Runtime \ncompilation\nComplex runtime \nsystem"
+  },
+  {
+    "page": 31,
+    "text": "Fabrizio Ferrandi\n31\nPros and Cons:\nVerilog/VHDL\n\u2751 Pros:\nComplete control on computation and memory\nNo overhead introduced in the computation\nProvides access to potentially large \ncomputational power\n\u2751 Cons:\nRequires specific Hardware (e.g., ASIC or FPGA) \nto implement functionality\nDifficult to learn: completely different \nprogramming language and programming \nparadigm\nDepends on the chosen target architecture"
+  },
+  {
+    "page": 32,
+    "text": "Fabrizio Ferrandi\n32\nPros and Cons:\nMPI\n\u2751 Pros:\nCan be adopted on different types of \narchitectures\nScalable solutions\nSynchronization and data communication are \nexplicitly managed\n\u2751 Cons:\nCommunication can introduce significant \noverhead\nProgramming paradigm more difficult than \nshared memory based ones\nStandard does not reflect immediately advances \nin architecture characteristics"
+  },
+  {
+    "page": 33,
+    "text": "Fabrizio Ferrandi\n33\nPros and Cons:\nPThread\n\u2751 Pros:\nCan be adopted on different architectures\nExplicit parallelism and full control over \napplication\n\u2751 Cons:\nTask management overhead can be significant\nNot easily scalable solutions\nLow level API"
+  },
+  {
+    "page": 34,
+    "text": "Fabrizio Ferrandi\n34\nPros and Cons:\nOpenMP\n\u2751 Pros:\nEasy to learn\nScalable solution\nParallel applications can also be executed \nsequentially\n\u2751 Cons:\nMainly focused on shared memory \nhomogeneous systems\nRequire small interaction between tasks"
+  },
+  {
+    "page": 35,
+    "text": "Fabrizio Ferrandi\n35\nPros and Cons:\nCUDA\n\u2751 Pros:\nProvides access to the computational power of \nGPUs\nWriting a CUDA kernel is quite easy\nAlready optimized libraries\n\u2751 Cons:\nTargets only NVIDIA GPUs\nDifficult to extract massive parallelism from \napplication\nDifficult to optimize CUDA kernel"
+  },
+  {
+    "page": 36,
+    "text": "Fabrizio Ferrandi\n36\nPros and Cons:\nOpenCL\n\u2751 Pros:\nTarget-independent standard\nHides architecture details\nSame programming infrastructure for very \nheterogeneous architecture: CPU + GPU \n(+FPGA)\n\u2751 Cons:\nDifficult programming paradigm for its \nheterogeneity \nHiding of architecture details makes difficult to \nobtain best performances"
+  },
+  {
+    "page": 37,
+    "text": "Fabrizio Ferrandi\n37\nPros and Cons:\nApache Spark\n\u2751 Pros:\nAPI for different languages\nExplicit parallelization and communication are \nnot required\nPreinstalled on cloud provider VMs\n\u2751 Cons:\nSuitable only for big data applications\nDoes not (yet) fully support GPUs"
+  },
+  {
+    "page": 38,
+    "text": "Fabrizio Ferrandi\n38\nMix of parallelism technologies:\nOpenMP + CUDA\n\u2751 Allows to exploit Multi-core CPU and GPU\n\u2751 CUDA is used to parallelize GPU code\n\u2751 OpenMP is used to parallelize CPU code"
+  },
+  {
+    "page": 39,
+    "text": "Fabrizio Ferrandi\n39\nMix of parallelism technologies:\nMPI + OpenMP\n\u2751 First scenario:\nMPI used to express coarser parallelism (Multi \nCPU)\nOpenMP used to express finer parallelism (Multi \ncore)\n\u2751 Second scenario:\nMPI used to implement communications \nOpenMP used to parallelize computation"
+  },
+  {
+    "page": 40,
+    "text": "Fabrizio Ferrandi\n40\nMix of parallelism technologies:\nOpenCL + Verilog/VHDL\n\u2751 In principle, hardware kernels (implemented for \nexample on FPGA) can be used as accelerators\n\u2751 OpenCL used to describe parallelism among \ndifferent processing elements\n\u2751 Verilog/VHDL used to describe hardware kernel\n\u2751 Example of target: Intel Xeon Scalable (Skylake + \nArria 10 FPGA) "
+  },
+  {
+    "page": 41,
+    "text": "Fabrizio Ferrandi\n41Domain specific languages: Halide\n\u2751 Separation of the algorithm being implemented \nfrom its execution schedule\n\u2751 Execution schedule:\n\u2751 loop nesting, parallelization, loop unrolling \nand vector instruction.\n\u2751 allows the programmer to experiment with \nscheduling and finding the most efficient \none. \n\u2751 Proposed for image processing first by \nMIT/Stanford/Google\n\u2751 Now it is used in deep learning applications"
+  },
+  {
+    "page": 42,
+    "text": "Fabrizio Ferrandi\n42\nReferences\n\u2751 Material taken from different sources:\nMarco Lattuada material\ntwo tutorials by Blaise Barney from the Lawrence \nLivermore National Laboratory and from slides of prof. \nLanzi and Ing. Loiacono (Algoritmi e Calcolo Parallelo)\nIntroduction to Parallel Computing \nBlaise Barney, Lawrence Livermore National Laboratory\nhttps://computing.llnl.gov/tutorials/parallel_comp/\nAlso available as Dr.Dobb\u2019s \u201cGo Parallel\u201d\nIntroduction to Parallel Computing: Part 2\nBlaise Barney, Lawrence Livermore National Laboratory\n\u201cStructured Parallel Programming: Patterns for Efficient \nComputation,\u201d Michael McCool,\nArch Robinson, James Reinders,\n1st edition, Morgan Kaufmann,\nISBN: 978-0-12-415993-8, 2012"
+  }
+]

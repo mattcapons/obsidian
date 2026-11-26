@@ -5,9 +5,31 @@ tags:
 ---
 # Advanced Algorithms and Parallel Programming
 
-Study collection for the fifteen currently available slide decks (577 PDF pages). Read the notes in lecture order; follow the cross-links when a later lecture reuses an earlier idea. No deck numbered 9 is supplied, so navigation continues from lecture 8 to lecture 10.
+The course is organized in two halves. The first-half exam has been taken; its existing slides and notes are archived. New work now belongs to the second half.
 
-## Lectures
+## Second half — current work
+
+- Put new slide decks in `Slides/` and Buzz lecture exports in `Transcripts/`.
+- Create second-half study notes in `Notes/`, alongside the `First Half/` archive folder.
+- Use the `study-notes` skill via [[AAPP Study Prompt]], with [[Study Configuration|AAPP study configuration]], to produce one logically organized note per deck, integrating lecture explanations, explanatory slide diagrams, and cited external sources.
+- All four supplied decks now have study notes, covering 173 physical PDF pages with 48 explanatory slide figures. Use the reading order below. Available speech is integrated; later transcripts should refine the same notes.
+
+| Deck | Study note | Main topics | Transcript coverage |
+|---|---|---|---|
+| [[01-Parallel AlgorithmsandParallelProgramming.pdf\|01 — Introduction]] | [[Parallel Programming Foundations]] | Independence, aliasing, parallelism levels, pipelines, infrastructure and Halide | [[first.txt]] — previous edition |
+| [[02-Parallel Design.pdf\|02 — Design]] | [[Designing Parallel Programs]] | PCAM, decomposition, communication, granularity, mapping and Fibonacci | [[second.txt]] — previous edition |
+| [[03-Patterns-a.pdf\|03a — Patterns A]] | [[Parallel Patterns - Dependencies and Map]] | Dependencies, loop transformations, structured patterns, map, fusion and SAXPY | [[third.txt]] and [[fourth.txt]] — current year |
+| [[03-Patterns-b.pdf\|03b — Patterns B]] | [[Parallel Patterns - Reduce and Scan]] | Reduction, associativity, numerical behavior, prefix scans, tiling and fusion | [[fourth.txt]] — current year; core topics covered |
+
+The curated `first.txt` and `second.txt` excerpts jointly replace **one** missing current-year recording. The current-year speech covers more than one deck: `fourth.txt` continues map and covers the core reduce/scan material. Application details are supplemented from the slides and cited sources. Sorting appears only in the supplied outline; the final spoken indexed-gather extension has no corresponding supplied deck. See [[University/Advanced Algorithms and Parallel Programming/Course Workflow#Second-half notes and source mapping — 2026-11-14|coverage and remaining source gaps]].
+
+## First half — archive
+
+The fifteen existing decks (577 PDF pages) are in `Slides/First Half/`; their fifteen study notes are in `Notes/First Half/`. The lecture table, study routes, and practice links below refer to this archived collection. Consult it for prerequisites when useful; it is not a queue of second-half work. Existing note and source filenames are preserved.
+
+Read the archived notes in lecture order and follow cross-links when a later lecture reuses an earlier idea. No deck numbered 9 was supplied, so navigation continues from lecture 8 to lecture 10.
+
+### Lectures
 
 | Lecture | Study note | Main topics | Slides |
 |---|---|---|---|
@@ -45,7 +67,7 @@ Study collection for the fifteen currently available slide decks (577 PDF pages)
 
 Course-specific source mapping, conventions, and outstanding gaps: [[University/Advanced Algorithms and Parallel Programming/Course Workflow|Course Workflow]].
 
-Reusable workflows: [[Study Note Prompts#Build and enhance a course collection|build notes for another course]] · [[Study Note Prompts#Continue when new slides arrive|add new slide material]].
+For new AAPP work, use [[AAPP Study Prompt|the second-half slides and transcripts prompt]]. Reusable workflows for other courses remain in [[Study Note Prompts]].
 
 1. Read an explanation and reproduce its worked example without looking.
 2. For each algorithm, identify the input, correctness argument, cost model, and complexity.
@@ -78,6 +100,8 @@ The notes have been reviewed against the supplied slides and checked with select
 The worked problems are original practice, not retrieved past-paper questions. The fifteen decks establish the current slide collection's boundaries; they do not establish that every announced exam topic has already been supplied. The introduction explicitly excludes CUDA from the current syllabus even though historical CUDA questions remain in the bank.
 
 ## Topics announced but not yet supplied
+
+*This section records gaps in the first-half slide collection at its 2026-11-01 review. It does not establish the second-half syllabus or add requirements after the completed exam.*
 
 Selection, primality/cryptosystems, treaps/skip lists, LCS, BDDs, dynamic-table amortization, and competitive/online methods now have dedicated notes. [[Competitive Analysis]] covers move-to-front and LRU versus offline MIN, including the paid/free list models and the distinct paging guarantee. Still awaiting lecture-specific decks for approximation, further string-matching topics, and the broader parallel tools and patterns announced by the introduction. The bank also contains disjoint-set and other questions beyond the currently supplied slide topics. A related note link does not certify complete coverage of every historical question.
 

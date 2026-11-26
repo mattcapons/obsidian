@@ -1,0 +1,114 @@
+[
+  {
+    "page": 1,
+    "text": "Parallel Patterns 2nd part\n095946 - Advanced Algorithms and Parallel Programming\nFabrizio Ferrandi\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione  e Bioingegneria\nfabrizio.ferrandi@polimi.it"
+  },
+  {
+    "page": 2,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n2\nReferences\n\u2751 \u201cStructured Parallel Programming: Patterns for \nEfficient Computation,\u201d Michael McCool,\nArch Robinson, James Reinders,\n1st edition, Morgan Kaufmann,\nISBN: 978-0-12-415993-8, 2012"
+  },
+  {
+    "page": 3,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n3\nOutline\n\u2751 What are Collectives?\n\u2751 Reduce Pattern\n\u2751 Scan Pattern\n\u2751 Sorting\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 4,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n4\nCollectives\n\u2751 Collective operations deal with a collection of data \nas a whole, rather than as separate elements\n\u2751 Collective patterns include: \nReduce \nScan \nPartition\nScatter\nGather\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 5,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n5\nCollectives\n\u2751 Collective operations deal with a collection of data \nas a whole, rather than as separate elements\n\u2751 Collective patterns include: \nReduce \nScan \nPartition\nScatter\nGather\nReduce and Scan \nwill be covered in \nthis lecture\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 6,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n6\nReduce\n\u2751 Reduce is used to combine a collection of elements \ninto one summary value\n\u2751 A combiner function combines elements pairwise\n\u2751 A combiner function only needs to be associative \nto be parallelizable\n\u2751 Example combiner functions:\nAddition\nMultiplication\nMaximum / Minimum\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 7,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n7\nReduce\nSerial Reduction Parallel Reduction\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 8,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n8\nReduce\n\u2751 Vectorization\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 9,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n9\nReduce\n\u2751 Tiling is used to break chunks of work up for \nworkers to reduce serially\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 10,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n10\nReduce \n\u2013\n \nAdd Example\n1 2 45 9 7 0 1\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 11,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n11\nReduce \n\u2013\n \nAdd Example\n1 2 45 9 7 0 1\n28\n12\n3\n8\n21\n29\n28\n29\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 12,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n12\nReduce \n\u2013\n \nAdd Example\n1 2 45 9 7 0 1\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 13,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n13\nReduce \n\u2013\n \nAdd Example\n1 2 45 9 7 0 1\n3 9 116\n12 17\n29\n29\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 14,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n14\nReduce\n\u2751 We can \u201cfuse\u201d the map and reduce patterns\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 15,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n15\nReduce\n\u2751 Precision can become a problem with reductions \non floating point data\n\u2751 Different orderings of floating-point data can \nchange the reduction value\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 16,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n16\nReduce Example: Dot Product\n\u2751 2 vectors of same length\n\u2751 Map (*) to multiply the components\n\u2751 Then reduce with (+) to get the final answer\nAlso: \nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 17,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n17\nDot Product \n\u2013\n \nExample Uses\n\u2751 Essential operation in physics, graphics, video \ngames,\u2026\n\u2751 Gaming analogy: in Mario Kart, there are \u201cboost pads\u201d \non the ground that increase your speed\nred vector is your speed (x and y direction)\nblue vector is the orientation of the boost pad (x and y \ndirection). Larger numbers are more power.\nPhoto source\nHow much boost will you get? For \nthe analogy, imagine the pad \nmultiplies your speed:\n\u2022 If you come in going 0, you\u2019ll get \nnothing\n\u2022 If you cross the pad perpendicularly, \nyou\u2019ll get 0 [just like the banana \nobliteration, it will give you 0x boost \nin the perpendicular direction]\nRef: http://betterexplained.com/articles/vector-calculus-understanding-the-dot-product/\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 18,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n18\nScan\n\u2751 The scan pattern produces partial reductions of \ninput sequence, generates new sequence\n\u2751 Trickier to parallelize than reduce\n\u2751 Inclusive scan vs. exclusive scan\nInclusive scan: includes current element in \npartial reduction\nExclusive scan: excludes current element in \npartial reduction, partial reduction is of all prior \nelements prior to current element\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 19,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n19\nScan \n\u2013\n \nExample Uses\n\u2751 Lexical comparison of strings \u2013 e.g., determine that \n\u201cstrategy\u201d should appear before \u201cstratification\u201d in a \ndictionary\n\u2751 Add multi-precision numbers (those that cannot be \nrepresented in a single machine word)\n\u2751 Evaluate polynomials\n\u2751 Implement radix sort or quicksort\n\u2751 Delete marked elements in an array\n\u2751 Dynamically allocate processors\n\u2751 Lexical analysis \u2013 parsing programs into tokens\n\u2751 Searching for regular expressions\n\u2751 Labeling components in 2-D images\n\u2751 Some tree algorithms \u2013 e.g., finding the depth of every \nvertex in a tree\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 20,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n20\nScan\nSerial Scan\nParallel Scan\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 21,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n21\nScan\n\u2751 One algorithm for parallelizing scan is to perform \nan \u201cup sweep\u201d and a \u201cdown sweep\u201d\n\u2751 Reduce the input on the up sweep\n\u2751 The down sweep produces the intermediate results\nUp sweep \u2013 compute \nreduction\nDown sweep \u2013 compute intermediate \nvalues\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 22,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n22\nPrefix Sum on \nPRAM\n22\na1 a2 a3 a4 a5 a6 a7 a8\ns1 s2 s3 s4 s5 s6 s7 s8\nCR\nCR\nCR"
+  },
+  {
+    "page": 23,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n23\nScan \n\u2013\n \nMaximum Example\n1 2 7 2 4 34 0\n1 2 7 2 4 34 0\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 24,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n24\nScan \n\u2013\n \nMaximum Example\n1 2 7 2 4 34 0\n1 2 7 2 4 34 0\n1 1\n4\n4\n4\n44\n4\n4\n4\n44\n4 2\n4\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n4\n777\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 25,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n25\nScan\n\u2751 Three phase scan with tiling \nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 26,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n26\nScan\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 27,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n27\nScan\n\u2751 Just like reduce, we can also fuse the map pattern \nwith the scan pattern\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  },
+  {
+    "page": 28,
+    "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n28\nScan\nIntroduction to Parallel Computing, University of Oregon, IPCC"
+  }
+]

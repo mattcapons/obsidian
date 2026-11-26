@@ -1,0 +1,576 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+  "source_sha256": "b85bbac0bc55466f16d01ec4177474f04d6b85477991dcb409d0a82372368f75",
+  "page_count": 70,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Parallel Patterns\n095946 - Advanced Algorithms and Parallel Programming\nFabrizio Ferrandi\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione  e Bioingegneria\nfabrizio.ferrandi@polimi.it\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 1
+    },
+    {
+      "physical_page": 2,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n2\nReferences\n❑“Structured Parallel Programming: Patterns for \nEfficient Computation,” Michael McCool,\nArch Robinson, James Reinders,\n1st edition, Morgan Kaufmann,\nISBN: 978-0-12-415993-8, 2012\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 3,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n3\nOutline\n❑Dependencies\n❑Structured programming patterns overview\nSerial / parallel control flow patterns\nSerial / parallel data management patterns\n❑Map pattern\nOptimizations\n• sequences of Maps\n• code Fusion\n• cache Fusion\nRelated Patterns\nExample: Scaled Vector Addition (SAXPY)\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 4,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n4\nParallelism, Correctness, and \nDependence\n❑Parallel execution, from any point of view, will be \nconstrained by the sequence of operations needed \nto be performed for a correct result\n❑Parallel execution must address control, data, and \nsystem dependences\n❑A dependency arises when one operation depends \non an earlier operation to complete and produce a \nresult before this later operation can be performed\n❑We extend this notion of dependency to resources \nsince some operations may depend on certain \nresources\nFor example, due to where data is located\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 5,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n5\nExecuting Two Statements in Parallel\n❑Want to execute two statements in parallel\n❑On one processor:\n  Statement 1;\n  Statement 2;\n❑On two processors:\nProcessor 1: \nProcessor 2:\n    Statement 1; \n    Statement 2;\n❑Fundamental (concurrent) execution assumption\nProcessors execute independent of each other\nNo assumptions made about speed of processor \nexecution\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 6,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n6\nSequential Consistency in Parallel \nExecution\n❑Case 1:\nProcessor 1: \nProcessor 2:\n  statement 1;\n  \n  statement 2;\n❑Case 2:\nProcessor 1: \nProcessor 2:\n   \n  statement 2; \n  statement 1;\n❑Sequential consistency\nStatements execution does not interfere with each \nother\nComputation results are the same (independent of \norder)\ntime\ntime\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 7,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n7\nIndependent versus Dependent\n❑In other words the execution of\n     statement1;\n     statement2;\nmust be equivalent to\n     statement2;\n     statement1;\n❑Their order of execution must not matter!\n❑If true, the statements are independent of each \nother\n❑Two statements are dependent when the order of \ntheir execution affects the computation outcome\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 8,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n8\nExamples\n❑Example 1\nS1: a=1;\nS2: b=1;\n❑Example 2\nS1: a=1;\nS2: b=a;\n❑Example 3\nS1: a=f(x);\nS2: a=b;\n❑Example 4\nS1: a=b;\nS2: b=1;\nStatements are independent\nDependent (true (flow) dependence)\nSecond is dependent on first\nCan you remove dependency?\nDependent (output dependence)\nSecond is dependent on first\nCan you remove dependency? How?\nDependent (anti-dependence)\nFirst is dependent on second\nCan you remove dependency? How?\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 9,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n9\nTrue Dependence and Anti-\nDependence\n❑Given statements S1 and S2,\n  S1;\n  S2;\n❑S2 has a true (flow) dependence on S1\n    if and only if\nS2 reads a value written by S1\n❑S2 has a anti-dependence on S1\n    if and only if\nS2 writes a value read by S1\nX =\n    = X\n...\n\n= X\nX =\n...\n-1\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 10,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n10\nOutput Dependence\n❑Given statements S1 and S2,\n  S1;\n  S2;\n❑S2 has an output dependence on S1\n    if and only if\nS2 writes a variable written by S1\n❑Anti- and output dependences are “name” \ndependencies\nAre they “true” dependences?\n❑How can you get rid of output dependences?\nAre there cases where you can not?\nX =\nX = \n...\n0\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 11,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n11\nStatement Dependency Graphs\n❑Can use graphs to show dependence relationships\n❑Example\nS1: a=1;\nS2: b=a;\nS3: a=b+1;\nS4: c=a;\n❑S2   S3   : S3 is flow-dependent on S2\n❑S1  0  S3  : S3 is output-dependent on S1\n❑S2  -1 S3 : S3 is anti-dependent on S2\nS1\nS2\nS3\nS4\nflow\nanti\noutput\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 13
+    },
+    {
+      "physical_page": 12,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n12\nWhen can two statements execute in \nparallel?\n❑Statements S1 and S2 can execute in parallel if \nand only if there are no dependences between S1 \nand S2\nTrue dependences\nAnti-dependences\nOutput dependences\n❑Some dependences can be removed by modifying \nthe program\nRearranging statements\nEliminating statements\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 13,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n13\nHow do you compute dependence?\n❑Data dependence relations can be found by \ncomparing the IN and OUT sets of each node\n❑The IN and OUT sets of a statement S are defined \nas:\nIN(S) : set of memory locations (variables) that \nmay be used in S\nOUT(S) : set of memory locations (variables) \nthat may be modified by S\n❑Note that these sets include all memory locations \nthat may be fetched or modified\n❑As such, the sets can be conservatively large\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 14,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n14\nIN / OUT Sets and Computing \nDependence\n❑Assuming that there is a path from S1 to S2 , the \nfollowing shows how to intersect the IN and OUT \nsets to test for data dependence\n𝑜𝑢𝑡𝑆1 ∩𝑖𝑛𝑆2 ≠∅ \n𝑆1 𝛿 𝑆2 flow dependence\n𝑖𝑛(𝑆1) ∩𝑜𝑢𝑡(𝑆2) ≠∅ \n𝑆1 𝛿−1 𝑆2 anti−dependence\n𝑜𝑢𝑡(𝑆1) ∩𝑜𝑢𝑡(𝑆2) ≠∅ 𝑆1 𝛿0𝑆2 output dependence\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 15,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n15\nLoop-Level Parallelism\n❑Significant parallelism can be identified within \nloops\n for (i=0; i<100; i++)\n    S1: a[i] = i;\n❑Dependencies?  What about i, the loop index?\n❑DOALL loop (a.k.a. foreach loop)\nAll iterations are independent of each other\nAll statements be executed in parallel at the \nsame time\n• Is this really true?\nfor (i=0; i<100; i++) {\n    S1: a[i] = i;\n    S2: b[i] = 2*i;\n}\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 16,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n16\nIteration Space\n❑Unroll loop into separate statements / iterations\n❑Show dependences between iterations\n for (i=0; i<100; i++)\n     S1: a[i] = i;\nS10\nS20\nfor (i=0; i<100; i++) {\n    S1: a[i] = i;\n    S2: b[i] = 2*i;\n}\nS11\nS21\nS199\nS299\nS10\nS11\nS199\n…\n…\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 14
+    },
+    {
+      "physical_page": 17,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n17\nMulti-Loop Parallelism\n❑Significant parallelism can be identified between \nloops\n for (i=0; i<100; i++) a[i] = i;\n for (i=0; i<100; i++) b[i] = i;\n❑Dependencies?\n❑How much parallelism is available?\n❑Given 4 processors, how much parallelism is \npossible?\n❑What parallelism is achievable with 50 processors?\nIntroduction to Parallel Computing, University of Oregon, IPCC\na[0]\na[1]\na[99]\n…\nb[0]\nb[1]\nb[99]\n…\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 18,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n18\nLoops with Dependencies\nCase 1:\n for (i=1; i<100; i++)\n     a[i] = a[i-1] + 100;\n❑Dependencies?\nWhat type?\n❑Is the Case 1 loop parallelizable?\n❑Is the Case 2 loop parallelizable?\nCase 2:\nfor (i=5; i<100; i++)\n    a[i-5] = a[i] + 100;\na[0]\na[1]\na[99]\n…\na[0]\na[5]\na[10] …\na[1]\na[6]\na[11] …\na[2]\na[7]\na[12] …\na[3]\na[8]\na[13] …\na[4]\na[9]\na[14] …\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 33
+    },
+    {
+      "physical_page": 19,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n19\nAnother Loop Example\nfor (i=1; i<100; i++)\n     a[i] = f(a[i-1]);\n❑Dependencies?\nWhat type?\n❑Loop iterations are not parallelizable\nWhy not?\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 20,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n20\nLoop Dependencies\n❑A loop-carried dependence is a dependence that is \npresent only if the statements are part of the \nexecution of a loop (i.e., between two statements \ninstances in two different iterations of a loop)\n❑Otherwise, it is loop-independent, including \nbetween two statements instances in the same \nloop iteration\n❑Loop-carried dependences can prevent loop \niteration parallelization\n❑The dependence is lexically forward if the source \ncomes before the target or lexically backward \notherwise\nUnroll the loop to see\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 21,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n21\nLoop Dependence Example\nfor (i=0; i<100; i++)\n     a[i+10] = f(a[i]);\n❑Dependencies?\nBetween a[10], a[20], …\nBetween a[11], a[21], …\n❑Some parallel execution is possible\nHow much?\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 22,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n22\nDependences Between Iterations \nfor (i=1; i<100; i++) {\n     S1: a[i] = …;\n     S2: … = a[i-1];\n    }\n❑Dependencies?\nBetween a[i] and a[i-1]\n❑Is parallelism possible?\nStatements can be executed in “pipeline” \nmanner\ni\n1\n2\n3\n4\n5\n6\nS1\nS2\n…\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 32
+    },
+    {
+      "physical_page": 23,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n23\nAnother Loop Dependence Example\nfor (i=0; i<100; i++)\n     for (j=1; j<100; j++)\n  \na[i][j] = f(a[i][j-1]);\n❑Dependencies?\nLoop-independent dependence on i\nLoop-carried dependence on j\n❑Which loop can be parallelized?\nOuter loop parallelizable\nInner loop cannot be parallelized\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 24,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n24\nStill Another Loop Dependence \nExample\nfor (j=1; j<100; j++)\n     for (i=0; i<100; i++)\n  \na[i][j] = f(a[i][j-1]);\n❑Dependencies?\nLoop-independent dependence on i\nLoop-carried dependence on j\n❑Which loop can be parallelized?\nInner loop parallelizable\nOuter loop cannot be parallelized\nLess desirable (why?)\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 25,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n25\nKey Ideas for Dependency Analysis\n❑To execute in parallel:\nStatement order must not matter\nStatements must not have dependences\n❑Some dependences can be removed\n❑Some dependences may not be obvious\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 26,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n26\nDependencies and Synchronization\n❑How is parallelism achieved when have \ndependencies?\nThink about concurrency\nSome parts of the execution are independent\nSome parts of the execution are dependent\n❑Must control ordering of events on different \nprocessors (cores)\nDependencies pose constraints on parallel event \nordering\nPartial ordering of execution action\n❑Use synchronization mechanisms\nNeed for concurrent execution too\nMaintains partial order\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 27,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n27\nParallel Patterns\n❑Parallel Patterns: A recurring combination of task \ndistribution and data access that solves a specific \nproblem in parallel algorithm design.\n❑Patterns provide us with a “vocabulary” for \nalgorithm design\n❑It can be useful to compare parallel patterns with \nserial patterns\n❑Patterns are universal – they can be used in any \nparallel programming system\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 28,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n28\nParallel Patterns\n❑Nesting Pattern\n❑Serial / Parallel Control Patterns\n❑Serial / Parallel Data Management Patterns\n❑Other Patterns\n❑Programming Model Support for Patterns\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 29,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n29\nNesting Pattern\n❑Nesting is the ability to hierarchically compose \npatterns\n❑This pattern appears in both serial and parallel \nalgorithms\n❑“Pattern diagrams” are used to visually show the \npattern idea where each “task block” is a location \nof general code in an algorithm\n❑Each “task block” can in turn be another pattern in \nthe nesting pattern\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 30,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n30\nNesting Pattern\nNesting Pattern: A compositional pattern. \nNesting allows other patterns to be composed \nin a hierarchy so that any task block in the \nabove diagram can be replaced with a pattern \nwith the same input/output and dependencies.\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 31,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n31\nSerial Control Patterns\n❑Structured serial programming is based on these \npatterns: sequence, selection, iteration, and \nrecursion\n❑The nesting pattern can also be used to \nhierarchically compose these four patterns\n❑Though you should be familiar with these, it’s \nextra important to understand these patterns \nwhen parallelizing serial algorithms based on these \npatterns\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 32,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n32\nSerial Control Patterns: Sequence\n❑Sequence: Ordered list of tasks that are executed \nin a specific order\n❑Assumption – program text ordering will be \nfollowed (obvious, but this will be important when \nparallelized)\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 33,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n33\nSerial Control Patterns: Selection\n❑Selection: condition c is first evaluated. Either task \na or b is executed depending on the true or false \nresult of c.\n❑Assumptions – a and b are never executed before \nc, and only a or b is executed - never both\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 34,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n34\nSerial Control Patterns: Iteration\n❑Iteration: a condition c is evaluated. If true, a is \nevaluated, and then c is evaluated again. This \nrepeats until c is false.\n❑Complication when parallelizing: potential for \ndependencies to exist between previous iterations\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 35,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n35\nSerial Control Patterns: Recursion\n❑Recursion: dynamic form of nesting allowing \nfunctions to call themselves\n❑Tail recursion is a special recursion that can be \nconverted into iteration – important for functional \nlanguages\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 36,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n36\nParallel Control Patterns\n❑Parallel control patterns extend serial control \npatterns\n❑Each parallel control pattern is related to at least \none serial control pattern, but relaxes assumptions \nof serial control patterns\n❑Parallel control patterns: fork-join, map, stencil, \nreduction, scan, recurrence \nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 37,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n37\nParallel Control Patterns: Fork-Join\n❑Fork-join: allows control flow to fork into multiple \nparallel flows, then rejoin later\n❑Cilk Plus implements this with spawn and sync\nThe call tree is a parallel call tree and functions \nare spawned instead of called\nFunctions that spawn another function call will \ncontinue to execute\nCaller syncs with the spawned function to join \nthe two\n❑A “join” is different than a “barrier\nSync – only one thread continues\nBarrier – all threads continue\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 38,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n38\nMap Pattern - Overview\n❑Map\n❑Optimizations\nSequences of Maps\nCode Fusion\nCache Fusion\n❑Related Patterns\n❑Example Implementation: Scaled Vector Addition \n(SAXPY)\nProblem Description\nVarious Implementations\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 39,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n39\nParallel Control Patterns: Map\n❑Map: performs a function over every element of a collection\n❑Map replicates a serial iteration pattern where each iteration \nis independent of the others, the number of iterations is \nknown in advance, and computation only depends on the \niteration count and data from the input collection\n❑The replicated function is referred to as an “elemental \nfunction”\nInput\nElemental \nFunction\nOutput\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 40,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n40\nMapping\n❑“Do the same thing many times”\n \n \nforeach i in foo:\n \n \n \ndo something\n❑Well-known higher order function in \nlanguages like ML, Haskell, Scala\n \n \nmap: \n \napplies a function each element in a list \nand returns a list of results\n\"ab.(a ®b)List a ® List b\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 41,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\nExample Maps\nAdd 1 to every item in an array\nDouble every item in an array\n0\n4\n5\n3\n1\n0\n0\n1\n2\n3\n4\n5\n1\n5\n6\n4\n2\n1\n3\n7\n0\n1\n4\n0\n6\n14\n0\n2\n8\n0\n0\n1\n2\n3\n4\n5\nKey Point: An operation is a map if it can be applied \nto each element without knowledge of neighbors.\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 38
+    },
+    {
+      "physical_page": 42,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n42\nKey Idea\n❑Map is a “foreach loop” where each iteration is \nindependent\nEmbarrassingly Parallel\nIndependence is a big win. We can run map completely in parallel.  \nSignificant speedups!  More precisely:             is O(1) plus implementation \noverhead that is O(log n)…so                                .\nT(¥)\nT(¥) Î O(logn)\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 43,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n43\nSequential Map\nfor(int n=0;\n \n n< array.length;\n \n ++n){\n \n \nprocess(array[n]);\n}\nTime\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 44,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n44\nParallel Map\nparallel_for_each(\n \nx in array){\n \n \nprocess(x);\n}\nTime\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 45,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n45\nComparing Maps\nSerial Map\nParallel Map\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 46,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n46\nComparing Maps\nSerial Map\nParallel Map\nSpeedup\nThe space here is speedup. With the \nparallel map, our program finished \nexecution early, while the serial map is \nstill running. \nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 47,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n47\nIndependence\n❑The key to (embarrasing) parallelism is \nindependence\n❑Modifying shared state breaks perfect independence\n❑Results of accidentally violating independence:\nnon-determinism\ndata-races\nundefined behavior\nsegfaults\nMap function should be “pure” (or “pure-ish”) and should not \nmodify shared states\nWarning: No shared state!\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 48,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n48\nImplementation and API\n❑OpenMP and CilkPlus contain a parallel for language \nconstruct\n❑Map is a mode of use of parallel for\n❑TBB uses higher order functions with lambda expressions/“funtors”\n❑Some languages (CilkPlus, Matlab, Fortran) provide array notation \nwhich makes some maps more concise\nA[:] = A[:]*5;\nis CilkPlus array notation for “multiply every element in A by 5”\nArray Notation\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 49,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n49\nUnary Maps\nSo far, we have only dealt with mapping over a single collection…\nUnary Maps\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 50,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\nMap with 1 Input, 1 Output\nx\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10 11\n6\n14\n0\n2\n8\n0\n0\n8\n10\n6\n2\n0\nresult\nint  oneToOne ( int x[12] ) {\n  \nreturn x*2; \n}\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 38
+    },
+    {
+      "physical_page": 51,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n51\nN-ary Maps\nBut, sometimes it makes sense to map over multiple collections at once…\nN-ary Maps\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 10,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 52,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\nMap with 2 Inputs, 1 Output\nx\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10 11\n5\n11\n2\n2\n12\n3\n9\n9\n10\n4\n3\n1\nresult\ny\n2\n4\n2\n1\n8\n3\n9\n5\n5\n1\n2\n1\nint  twoToOne ( int x[12], int y[12] ) {\n  \nreturn x+y; \n}\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 50
+    },
+    {
+      "physical_page": 53,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n53\nOptimization – Sequences of Maps\n❑Often several map operations \noccur in sequence\nVector math consists of \nmany small operations such \nas additions and \nmultiplications applied as \nmaps\n❑A naïve implementation may \nwrite each intermediate result \nto memory, wasting memory \nBW and likely overwhelming \nthe cache\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2021
+    },
+    {
+      "physical_page": 54,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n54\nOptimization – Code Fusion\n❑Can sometimes “fuse” \ntogether the operations \nto perform them at \nonce\n❑Adds arithmetic \nintensity, reduces \nmemory/cache usage\n❑Ideally, operations can \nbe performed using \nregisters alone\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2021
+    },
+    {
+      "physical_page": 55,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n55\nOptimization – Cache Fusion\n❑Sometimes impractical \nto fuse together the \nmap operations\n❑Can instead break the \nwork into blocks, giving \neach CPU one block at \na time\n❑Hopefully, operations \nuse cache alone\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2385
+    },
+    {
+      "physical_page": 56,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n56\nRelated Patterns\nThree patterns related to map are discussed here:\nStencil\nWorkpile\nDivide-and-Conquer\nMore detail presented in a later lecture\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 57,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n57\nStencil\n❑Each instance of the map function accesses \nneighbors of its input, offset from its usual input\n❑Common in imaging and PDE solvers\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2498
+    },
+    {
+      "physical_page": 58,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n58\nWorkpile\n❑Work items can be added to the map while it is in \nprogress, from inside map function instances\n❑Work grows and is consumed by the map\n❑Workpile pattern terminates when no more work is \navailable\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 59,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n59\nDivide-and-Conquer\n❑Applies if a problem can be \ndivided into smaller \nsubproblems recursively until \na base case is reached that \ncan be solved serially\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2422
+    },
+    {
+      "physical_page": 60,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n60\nExample: Scaled Vector Addition \n(SAXPY)\n❑ \nScales vector x by a and adds it to vector y\nResult is stored in input vector y\n❑Comes from the BLAS (Basic Linear Algebra \nSubprograms) library\n❑Every element in vector x and vector y are \nindependent\ny ¬ax+ y\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 61,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n61\nWhat does                                look like?\na\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10 11\n11\n23\n8\n5\n36\n12\n36\n49\n50\n7\n9\n4\ny\ny\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\nx\n2\n4\n2\n1\n8\n3\n9\n5\n5\n1\n2\n1\n*\n+\ny ¬ax+ y\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 62
+    },
+    {
+      "physical_page": 62,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n62\nVisual:  \na\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10 11\n11\n23\n8\n5\n36\n12\n36\n49\n50\n7\n9\n4\ny\ny\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\nx\n2\n4\n2\n1\n8\n3\n9\n5\n5\n1\n2\n1\n*\n+\ny ¬ax+ y\nTwelve processors used → one for each element in \nthe vector\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 74
+    },
+    {
+      "physical_page": 63,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n63\nVisual:  \na\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10 11\n11\n23\n8\n5\n36\n12\n36\n49\n50\n7\n9\n4\ny\ny\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\nx\n2\n4\n2\n1\n8\n3\n9\n5\n5\n1\n2\n1\n*\n+\ny ¬ax+ y\nSix processors used → one for every two elements in \nthe vector\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 68
+    },
+    {
+      "physical_page": 64,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n64\nVisual:  \na\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10 11\n11\n23\n8\n5\n36\n12\n36\n49\n50\n7\n9\n4\ny\ny\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\nx\n2\n4\n2\n1\n8\n3\n9\n5\n5\n1\n2\n1\n*\n+\ny ¬ax+ y\nTwo processors used → one for every six elements \nin the vector\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 64
+    },
+    {
+      "physical_page": 65,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n65\nSerial SAXPY Implementation\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1833
+    },
+    {
+      "physical_page": 66,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n66\nTBB SAXPY Implementation\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1833
+    },
+    {
+      "physical_page": 67,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n67\nCilk Plus SAXPY Implementation\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1873
+    },
+    {
+      "physical_page": 68,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n68\nOpenCL SAXPY Implementation\n__kernel void\nsaxpy_opencl(\n  __constant float a,\n  __global float* x,\n  __global float* y\n) {\n  int i = get_global_id(0);\n  y[i] = a * x[i] + y[i];\n}\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 69,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n69\nOpenMP SAXPY Implentation\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2538
+    },
+    {
+      "physical_page": 70,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n70\nOpenMP SAXPY Performance\nVector size = 500,000,000\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png",
+    "contact-003.png",
+    "contact-004.png",
+    "contact-005.png",
+    "contact-006.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}

@@ -1,0 +1,49 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/01-Parallel AlgorithmsandParallelProgramming.pdf",
+  "source_sha256": "d84a9e22d17fed798ca98cdd219f8b75f548232a66c905d71f16015dd30b7e5c",
+  "page_count": 42,
+  "assets": [
+    {
+      "file": "aapp-h2-foundations-slide-003.png",
+      "physical_page": 3,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "ac0a01cf8b0f864d959a1e8fa3ac67a87dbee0f2f3849ed45a4798c9f11e4ad3"
+    },
+    {
+      "file": "aapp-h2-foundations-slide-005.png",
+      "physical_page": 5,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "2fd3275cd985f3323481f7121e75fa11c3be62eeaace4df32b3c0234a9df9d2a"
+    },
+    {
+      "file": "aapp-h2-foundations-slide-007.png",
+      "physical_page": 7,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "e60d3717c43c1384fb69d91e7e3107a46f900653be1e95776f58db63b7a3236a"
+    },
+    {
+      "file": "aapp-h2-foundations-slide-013.png",
+      "physical_page": 13,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "61b0431379c4ccebefbc4528eeaef32e7c8011027c70745184a58c966c5ef750"
+    },
+    {
+      "file": "aapp-h2-foundations-slide-014.png",
+      "physical_page": 14,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "0fc3dd3b089210443942cc3e430aca3ac02f4599a71dc0a634a4d86afa355d2a"
+    },
+    {
+      "file": "aapp-h2-foundations-slide-026.png",
+      "physical_page": 26,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "ef565b434cf8af3c9e1c848165b357141626e17c04140118ddf15d0250949363"
+    }
+  ]
+}

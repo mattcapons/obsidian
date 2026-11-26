@@ -1,0 +1,156 @@
+[
+  {
+    "file": "first.txt",
+    "topic": "automatic parallelization",
+    "character_offset": 1671,
+    "anchor": "is statement, you pass this thing to a compiler and you say automatically parallelize, at the end compiler brings you exactly the same things that it brings without any parametrization. It cannot do anything. Why? The intent of the programm",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "first.txt",
+    "topic": "pointer aliasing",
+    "character_offset": 2931,
+    "anchor": "to translate this into sequential. Why? Pointless. So in C, pointers A point to N. So it may happen that AND and OR will be overlapped in this case. I'm going to pass exactly the same address for AND and OR. and compilation is not safe to p",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "first.txt",
+    "topic": "restrict",
+    "character_offset": 3914,
+    "anchor": "d this new keyword was, sorry, was not keyword, keyword was restricted. So if you see, maybe you have seen, before the point of something like restrict, not written in this way, okay, if you have restricted means that restrict means to the ",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "first.txt",
+    "topic": "buffering",
+    "character_offset": 15820,
+    "anchor": "ou're going to have something that is going to decouple the buffer used by the producer and the consumer. So here you're going to have, for example, when you have double buffering, two buffers. So P1 is going to write in this place. P2 is g",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "first.txt",
+    "topic": "Halide (ASR: LIDE)",
+    "character_offset": 43790,
+    "anchor": "ges that are specific for a given input. Here, for example, LIDE have been to optimize the rendering of multimedia application. So if you have, for example, a picture and you would like to filter the picture, or if you have an audio and you",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "second.txt",
+    "topic": "PCAM roadmap",
+    "character_offset": 2179,
+    "anchor": "o the initial letter associated to four words. First one is partitioning. The second is communication. The third one is agglomeration. Fourth is going to be the mapping. So as we have said before, we would like to decompose the problem, try",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "second.txt",
+    "topic": "producer/consumer storage",
+    "character_offset": 8640,
+    "anchor": "ning in parallel to p2, it's just a matter to decompose the buffer they are working on. So for example, if p1 is producing something, it will be written in a buffer, in a part of the buffer, so we are going to write in this part, and p2 buf",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "second.txt",
+    "topic": "agglomeration",
+    "character_offset": 2239,
+    "anchor": "partitioning. The second is communication. The third one is agglomeration. Fourth is going to be the mapping. So as we have said before, we would like to decompose the problem, try to understand the relation between the instructions, the re",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "second.txt",
+    "topic": "Fibonacci",
+    "character_offset": 27631,
+    "anchor": "tion is possible. And the example is the computation of the Fibonacci sequence. I mean, it's very simple, so it's pretty easy to understand what is going to happen there. So for the sequential algorithm, you're going to have a recursive fun",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "second.txt",
+    "topic": "profiling",
+    "character_offset": 33314,
+    "anchor": " kind of things that is usually done for for an application profile as you did for the the primality test you need to execute the application try to understand the part of the algorithm that takes more because the faster one I mean if you a",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "third.txt",
+    "topic": "independence",
+    "character_offset": 4013,
+    "anchor": "ersa. It's pretty important that once you execute these two independent operations, you may execute in a given order. Maybe in sequential program, you have two statement. And usually, sequential programs are sequential code. So in the code,",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "third.txt",
+    "topic": "dependence analysis",
+    "character_offset": 1926,
+    "anchor": "to give you some framework and some definition about what a dependence is, how the pattern could be classified in terms of contour, in terms of data, in terms of serial pattern, in terms of parallel pattern. And then later, we will start to",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "third.txt",
+    "topic": "pure functions",
+    "character_offset": 24988,
+    "anchor": " what happened on the previous or next iteration. If f is a pure function, do you know what a pure function is? Or sometimes you may find constant function. Some language, a pure function or constant function is a function that takes inputs",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "third.txt",
+    "topic": "map",
+    "character_offset": 47570,
+    "anchor": "ctures, six minutes, I'm going to introduce the map. So the map pattern is something that you already have seen since so far. But I mean, beside that is one of the most common pattern. It's one of the most easy ones. So if you have a map, y",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "fourth.txt",
+    "topic": "map continuation",
+    "character_offset": 76,
+    "anchor": "rt from the last point. Are you with me? Yeah? OK, fine. So last time, we introduced the map pattern. So the map pattern pattern, it's pretty common. And it's going to happen any time you have a code that do some stuff on different things. ",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "fourth.txt",
+    "topic": "fusion",
+    "character_offset": 2362,
+    "anchor": "iting of the memory is fine. One thing is, for example, the fusion. So I just received some requests from some students and the students actually have been asked by the University of Berkeley California to optimize machine learning stuff an",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "fourth.txt",
+    "topic": "SAXPY (spoken formula)",
+    "character_offset": 17296,
+    "anchor": " matrix y. Or it could be a single values, but usually this y equals ax plus y are actually related to matrix or vector. This kind of pattern is pretty common because there are many functions that could be implemented by just using this. An",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "fourth.txt",
+    "topic": "associativity",
+    "character_offset": 33520,
+    "anchor": "on, the combiner function, so the things that put together, need to be associative. Why? So think to this example. So 1, 2, 3, 4, 5, 6, 7, 8. So in the serial one, you are combining 1 with 2. The results is going to be combined with 3. The ",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "fourth.txt",
+    "topic": "commutativity",
+    "character_offset": 35818,
+    "anchor": "do one, three, two, four, and stuff like that. Usually, the commutative property in reduction is not required, with some exception. There are some parallelization techniques that are changing the order in the way the combination is done, th",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "fourth.txt",
+    "topic": "scan",
+    "character_offset": 38640,
+    "anchor": "an a scan, including the item we are summing up. So it's an inclusive scan. So if you are including the current element, you have an exclusive scan. If you exclude, you have an exclusive scan. We are going to use quite much scan. It's a bui",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "fourth.txt",
+    "topic": "energy/work qualification",
+    "character_offset": 40328,
+    "anchor": " about this is that this one is not n log n as work. So the energy spent by these things is still n. Not n as the sequential one, but 2n. That it's completely different from n log n, OK? It's a different way to do the scan. Much more energy",
+    "method": "content locator, not a timestamp"
+  },
+  {
+    "file": "fourth.txt",
+    "topic": "indexed gather extension",
+    "character_offset": 42229,
+    "anchor": " be parallelized could be the data and data reorganization. Let's start with the gather. Then I'm going to stop. So gather in a serial way, OK, we have. It takes an input data collection and an output data collection. The intent of the gath",
+    "method": "content locator, not a timestamp"
+  }
+]

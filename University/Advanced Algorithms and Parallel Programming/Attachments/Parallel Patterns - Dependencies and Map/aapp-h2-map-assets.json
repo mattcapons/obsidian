@@ -1,0 +1,147 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-a.pdf",
+  "source_sha256": "b85bbac0bc55466f16d01ec4177474f04d6b85477991dcb409d0a82372368f75",
+  "page_count": 70,
+  "assets": [
+    {
+      "file": "aapp-h2-map-slide-011.png",
+      "physical_page": 11,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "2d54198ce2700279ce55d3d250ecbd7143875640b7a93616fd75b0c41993ab74"
+    },
+    {
+      "file": "aapp-h2-map-slide-016.png",
+      "physical_page": 16,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "ce395419910fc9604e221721f27f0476811aff201ee642118f9e67907ecb6607"
+    },
+    {
+      "file": "aapp-h2-map-slide-018.png",
+      "physical_page": 18,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "1c83fe3c3a6135af48b5cd3e0bd59ccae16a1c9fcba88148f0e0675cee514d76"
+    },
+    {
+      "file": "aapp-h2-map-slide-022.png",
+      "physical_page": 22,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "71b3c41bded36fff9bd024bd946cf13f072148a99f9b7531e3103571fe6d927d"
+    },
+    {
+      "file": "aapp-h2-map-slide-030.png",
+      "physical_page": 30,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "b75e32c1920e8df20a9329ef6f470b39634bc1194cca35c1f9b2b61156d00f95"
+    },
+    {
+      "file": "aapp-h2-map-slide-032.png",
+      "physical_page": 32,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "e7f5447b4b8a5be69375bba338b66e4b1fd533a55850d2524c426863fbfffecc"
+    },
+    {
+      "file": "aapp-h2-map-slide-033.png",
+      "physical_page": 33,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "4c29ecc7714c907b73509280475e800f97d59c25a2e589f097b986c5e5a6fe01"
+    },
+    {
+      "file": "aapp-h2-map-slide-034.png",
+      "physical_page": 34,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "52f0ddbdfffbebeea10e0ed10ca5f2e453fa44d05023369ef6340584cad32a68"
+    },
+    {
+      "file": "aapp-h2-map-slide-039.png",
+      "physical_page": 39,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "163480a87128fe7541b3ed9e1fd600f12559bf779cacf1277c4d2ecb07df1ae6"
+    },
+    {
+      "file": "aapp-h2-map-slide-041.png",
+      "physical_page": 41,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "0508bfd7785243f6b2d2f042141bd48dc6a089de7617ae84b13af547afa2e990"
+    },
+    {
+      "file": "aapp-h2-map-slide-046.png",
+      "physical_page": 46,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "482b64723db3383cc1a87da84ca8f63b9b2056ac74aa69d960743451766154b4"
+    },
+    {
+      "file": "aapp-h2-map-slide-052.png",
+      "physical_page": 52,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "630f2dcb7d05af392a6ca206149c6a0e2b98ce6cd00fd10d48c736f407740a93"
+    },
+    {
+      "file": "aapp-h2-map-slide-053.png",
+      "physical_page": 53,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "347b9fbe421ddee9c5b54460d777fb779be30eb880b3906935274de11bbfc709"
+    },
+    {
+      "file": "aapp-h2-map-slide-054.png",
+      "physical_page": 54,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "4c0a53c6075555faa1342b44f5e84848815c71cefcf15169b36dc17a5d83cb77"
+    },
+    {
+      "file": "aapp-h2-map-slide-055.png",
+      "physical_page": 55,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "709791247a79def604097b178488e54dbe24f4fabb8d8d1ecaa057034aaaee4f"
+    },
+    {
+      "file": "aapp-h2-map-slide-057.png",
+      "physical_page": 57,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "450c8e64a28912b36d7a484c60b3714543f6eb27d1bf723e8576f68e715b9413"
+    },
+    {
+      "file": "aapp-h2-map-slide-059.png",
+      "physical_page": 59,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "a6fa0a9c5aec13091327454df7f0caf6f00b1f29d7a1259ffe43f4c7821383df"
+    },
+    {
+      "file": "aapp-h2-map-slide-062.png",
+      "physical_page": 62,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "f55843e8a4ec21dcbd6b85db7370ef93931501e66d1b1c97c55cb601f5be15e8"
+    },
+    {
+      "file": "aapp-h2-map-slide-064.png",
+      "physical_page": 64,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "638c2b1cfd5b842868dc69cdb32f9efee346fbc8f014d644e45727b550af7e9b"
+    },
+    {
+      "file": "aapp-h2-map-slide-070.png",
+      "physical_page": 70,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "96f25fe4eede4e2110424937765162f400ca65cf90f5d5a976f6c5c594d86ad9"
+    }
+  ]
+}

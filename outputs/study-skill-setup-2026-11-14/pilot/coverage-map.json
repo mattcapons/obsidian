@@ -1,0 +1,124 @@
+{
+  "status": "Outline and figure-selection preview only; no completed lecture note",
+  "deck": "University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+  "source_sha256": "fa838e010cd3c1e1609b8d293b0d19cb33c36096848df12fd2b98f37863034f3",
+  "outline": [
+    {
+      "section": "Overview and design roadmap",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "figures": [
+        5
+      ]
+    },
+    {
+      "section": "Expose independent work",
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "figures": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "section": "Organize data exchange",
+      "pages": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "figures": [
+        14
+      ]
+    },
+    {
+      "section": "Choose task granularity",
+      "pages": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "figures": [
+        18
+      ]
+    },
+    {
+      "section": "Assign work to processors",
+      "pages": [
+        21,
+        22,
+        23
+      ],
+      "figures": []
+    },
+    {
+      "section": "Apply the complete method: Fibonacci",
+      "pages": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "figures": [
+        27,
+        28
+      ]
+    },
+    {
+      "section": "Identify hotspots and use tools",
+      "pages": [
+        31,
+        32
+      ],
+      "figures": []
+    },
+    {
+      "section": "Source provenance and references",
+      "pages": [
+        1,
+        33
+      ],
+      "figures": []
+    }
+  ],
+  "figure_omissions": [
+    {
+      "page": 26,
+      "reason": "Same recursive-call tree as page 27; page 27 additionally marks repeated subproblems with colors and is the selected representative."
+    }
+  ],
+  "visually_reviewed_contact_sheets": [
+    1,
+    2,
+    3
+  ],
+  "full_resolution_images_visually_checked": [
+    5,
+    10,
+    28
+  ],
+  "transcript_status": "Existing previous-edition second.txt mapping retained in course configuration; no transcript-content validation was performed for this setup pilot.",
+  "cropped_images_visually_checked": [
+    5,
+    10
+  ],
+  "crop_correction": "PCAM crop widened to x1=0.515 after visual inspection so the entire rightmost task cluster is retained."
+}

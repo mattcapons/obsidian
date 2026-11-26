@@ -1,0 +1,31 @@
+[
+  {
+    "arguments": [
+      "--pages",
+      "0"
+    ],
+    "exit_code": 2,
+    "message": "Page range 0 is outside 1-33."
+  },
+  {
+    "arguments": [
+      "--pages",
+      "34"
+    ],
+    "exit_code": 2,
+    "message": "Page range 34 is outside 1-33."
+  },
+  {
+    "arguments": [
+      "--pages",
+      "5",
+      "--crop",
+      "0.8",
+      "0.1",
+      "0.1",
+      "0.9"
+    ],
+    "exit_code": 2,
+    "message": "Crop must satisfy 0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1."
+  }
+]

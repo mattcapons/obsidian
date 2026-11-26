@@ -1,0 +1,19 @@
+{
+  "method": "Primary pages opened and read during drafting; local slide and speech sources remain the syllabus basis. No external images copied.",
+  "cited_and_accessible": [
+    {"url": "https://www.mcs.anl.gov/~itf/dbpp/text/node15.html", "supports": "Foster's PCAM design methodology and iterative design decisions"},
+    {"url": "https://www.mcs.anl.gov/~itf/dbpp/text/node18.html", "supports": "Agglomeration, message startup, locality, replication and concurrency tradeoffs"},
+    {"url": "https://gcc.gnu.org/onlinedocs/gcc/Restricted-Pointers.html", "supports": "C99 restrict versus GCC's G++ restricted-pointer extensions"},
+    {"url": "https://halide-lang.org/docs/tutorial/lesson_05_scheduling_1.html", "supports": "Separating function definitions from schedules, including loop reorder/split/vectorize/parallelize/tile"},
+    {"url": "https://www.openmp.org/spec-html/5.2/openmpse66.html", "supports": "Worksharing within a thread team and implied completion barrier unless nowait removes it"},
+    {"url": "https://registry.khronos.org/OpenCL/specs/unified/html/OpenCL_C.html", "supports": "OpenCL C address spaces and kernel-argument syntax, including scalar-by-value correction"},
+    {"url": "https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf", "supports": "Ordered prefix sums and work-efficient up-sweep/down-sweep construction"},
+    {"url": "https://docs.nvidia.com/cuda/floating-point/index.html", "supports": "Floating-point rounding, nonassociativity, dot products and fused multiply-add distinctions; historical hardware comparisons not adopted"}
+  ],
+  "candidate_access_failures_not_cited": [
+    {"url": "https://hpc-tutorials.llnl.gov/parallel_comp/", "result": "Unavailable through the web fetch during this run; used original supplied slides and accessible primary references instead"},
+    {"url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf", "result": "Web fetch and direct SSL fetch timed out; removed the draft citation and used accessible GCC documentation for the specific language distinction"},
+    {"url": "https://halide-lang.org/tutorials/tutorial_lesson_05_scheduling_1.html", "result": "Old path returned 404; current official /docs/tutorial/ path was read and cited"},
+    {"url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/memcpy.html", "result": "Candidate fetch returned 403; no citation or derived memcpy-specific claim retained"}
+  ]
+}

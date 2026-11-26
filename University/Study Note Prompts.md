@@ -8,15 +8,27 @@ aliases:
 ---
 # Study Note Prompts
 
-Reusable prompts for turning course slides into Obsidian study notes, annotating slides in their original order, keeping notes updated throughout the semester, and asking for explanations of material you do not yet understand.
+Use the reusable `study-notes` skill for recurring course-note generation and summaries. The copyable prompts below remain available for slide annotation, the original expanded-note workflow, and standalone tutoring.
 
 ## Quick access
 
+- [[#Reusable study workflow|Use the study-notes skill]]
+- [[AAPP Study Prompt|AAPP second half: use slides and Buzz lecture transcripts]]
 - [[#Annotate slides one at a time|Keep the slides and add brief comments]]
 - [[#Build and enhance a course collection|Start a new course collection]]
 - [[#Continue when new slides arrive|Update an existing collection]]
 - [[#Ask questions about a study note|Understand a note in a standalone chat]]
 - [[#How to use these prompts|Setup and placeholders]]
+
+## Reusable study workflow
+
+For a recurring course, ask the agent to use the `study-notes` skill and name the course folder. The skill is stored at `.agents/skills/study-notes/SKILL.md` relative to this vault; the vault's `AGENTS.md` routes relevant requests to it. If a chat does not list the new skill yet, the agent can read the file directly.
+
+The reusable method creates one coherent note per slide deck, integrates associated lecture transcripts, uses explanatory slide figures and authoritative external sources, and checks the result against the originals. Course-specific rules belong in that course's `Study Configuration.md`; source coverage and unresolved issues belong in its course workflow. Keep the detailed method in the skill rather than copying it into every course prompt.
+
+For AAPP, see [[AAPP Study Prompt]] and [[University/Advanced Algorithms and Parallel Programming/Study Configuration|AAPP study configuration]]. A normal request is: “Update the AAPP second-half notes from the new slides and transcripts using the study-notes skill.”
+
+For summaries, specify the notes and desired length; the agent keeps the detailed originals. Slide-by-slide annotation and standalone tutoring remain separate choices below.
 
 ## How to use these prompts
 
@@ -30,7 +42,9 @@ Copy the appropriate prompt below and replace these placeholders:
 | EXACT_COURSE_FOLDER_PATH | Absolute path of the course folder in the vault |
 | EXACT_SLIDES_FOLDER_PATH | Absolute path of its Slides folder |
 
-For AAPP:
+For AAPP, use [[AAPP Study Prompt]] for the second half: it already includes the paths below and adds the course-level `Transcripts/` folder. The completed first-half materials are archived in `Slides/First Half/` and `Notes/First Half/`; keep them outside active update scans. The generic prompts on this page remain reusable for other courses.
+
+AAPP paths:
 
 ```text
 COURSE_NAME:

@@ -1,0 +1,237 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-b.pdf",
+  "source_sha256": "57be9ecc4d1aaef62633c04e5d1cc85114963d6f87124896e3f85fd6266cfbd0",
+  "page_count": 28,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Parallel Patterns 2nd part\n095946 - Advanced Algorithms and Parallel Programming\nFabrizio Ferrandi\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione  e Bioingegneria\nfabrizio.ferrandi@polimi.it\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 1
+    },
+    {
+      "physical_page": 2,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n2\nReferences\n❑“Structured Parallel Programming: Patterns for \nEfficient Computation,” Michael McCool,\nArch Robinson, James Reinders,\n1st edition, Morgan Kaufmann,\nISBN: 978-0-12-415993-8, 2012\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 3,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n3\nOutline\n❑What are Collectives?\n❑Reduce Pattern\n❑Scan Pattern\n❑Sorting\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 4,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n4\nCollectives\n❑Collective operations deal with a collection of data \nas a whole, rather than as separate elements\n❑Collective patterns include: \nReduce \nScan \nPartition\nScatter\nGather\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 5,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n5\nCollectives\n❑Collective operations deal with a collection of data \nas a whole, rather than as separate elements\n❑Collective patterns include: \nReduce \nScan \nPartition\nScatter\nGather\nReduce and Scan \nwill be covered in \nthis lecture\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 6,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n6\nReduce\n❑Reduce is used to combine a collection of elements \ninto one summary value\n❑A combiner function combines elements pairwise\n❑A combiner function only needs to be associative \nto be parallelizable\n❑Example combiner functions:\nAddition\nMultiplication\nMaximum / Minimum\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 7,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n7\nReduce\nSerial Reduction\nParallel Reduction\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 8,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n8\nReduce\n❑Vectorization\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 9,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n9\nReduce\n❑Tiling is used to break chunks of work up for \nworkers to reduce serially\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 10,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n10\nReduce – Add Example\n1\n2\n4\n5\n9\n7\n0\n1\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 11,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n11\nReduce – Add Example\n1\n2\n4\n5\n9\n7\n0\n1\n28\n12\n3\n8\n21\n29\n28\n29\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 12,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n12\nReduce – Add Example\n1\n2\n4\n5\n9\n7\n0\n1\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 13,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n13\nReduce – Add Example\n1\n2\n4\n5\n9\n7\n0\n1\n3\n9\n1\n16\n12\n17\n29\n29\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 14,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n14\nReduce\n❑We can “fuse” the map and reduce patterns\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 15,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n15\nReduce\n❑Precision can become a problem with reductions \non floating point data\n❑Different orderings of floating-point data can \nchange the reduction value\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 16,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n16\nReduce Example: Dot Product\n❑2 vectors of same length\n❑Map (*) to multiply the components\n❑Then reduce with (+) to get the final answer\nAlso: \nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 17,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n17\nDot Product – Example Uses\n❑Essential operation in physics, graphics, video \ngames,…\n❑Gaming analogy: in Mario Kart, there are “boost pads” \non the ground that increase your speed\nred vector is your speed (x and y direction)\nblue vector is the orientation of the boost pad (x and y \ndirection). Larger numbers are more power.\nPhoto source\nHow much boost will you get? For \nthe analogy, imagine the pad \nmultiplies your speed:\n•\nIf you come in going 0, you’ll get \nnothing\n•\nIf you cross the pad perpendicularly, \nyou’ll get 0 [just like the banana \nobliteration, it will give you 0x boost \nin the perpendicular direction]\nRef: http://betterexplained.com/articles/vector-calculus-understanding-the-dot-product/\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 10,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 18,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n18\nScan\n❑The scan pattern produces partial reductions of \ninput sequence, generates new sequence\n❑Trickier to parallelize than reduce\n❑Inclusive scan vs. exclusive scan\nInclusive scan: includes current element in \npartial reduction\nExclusive scan: excludes current element in \npartial reduction, partial reduction is of all prior \nelements prior to current element\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 19,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n19\nScan – Example Uses\n❑Lexical comparison of strings – e.g., determine that \n“strategy” should appear before “stratification” in a \ndictionary\n❑Add multi-precision numbers (those that cannot be \nrepresented in a single machine word)\n❑Evaluate polynomials\n❑Implement radix sort or quicksort\n❑Delete marked elements in an array\n❑Dynamically allocate processors\n❑Lexical analysis – parsing programs into tokens\n❑Searching for regular expressions\n❑Labeling components in 2-D images\n❑Some tree algorithms – e.g., finding the depth of every \nvertex in a tree\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 20,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n20\nScan\nSerial Scan\nParallel Scan\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 21,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n21\nScan\n❑One algorithm for parallelizing scan is to perform \nan “up sweep” and a “down sweep”\n❑Reduce the input on the up sweep\n❑The down sweep produces the intermediate results\nUp sweep – compute \nreduction\nDown sweep – compute intermediate \nvalues\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 22,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n22\nPrefix Sum on PRAM\n22\na1\na2\na3\na4\na5\na6\na7\na8\ns1\ns2\ns3\ns4\ns5\ns6\ns7\ns8\nCR\nCR\nCR\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 25
+    },
+    {
+      "physical_page": 23,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n23\nScan – Maximum Example\n1\n2\n7\n2\n4\n3\n4\n0\n1\n2\n7\n2\n4\n3\n4\n0\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 24,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n24\nScan – Maximum Example\n1\n2\n7\n2\n4\n3\n4\n0\n1\n2\n7\n2\n4\n3\n4\n0\n1\n1\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n4\n2\n4\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n4\n7\n7\n7\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 25,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n25\nScan\n❑Three phase scan with tiling \nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 26,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n26\nScan\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 27,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n27\nScan\n❑Just like reduce, we can also fuse the map pattern \nwith the scan pattern\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 28,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n28\nScan\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png",
+    "contact-003.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}

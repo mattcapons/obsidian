@@ -1,0 +1,277 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/02-Parallel Design.pdf",
+  "source_sha256": "fa838e010cd3c1e1609b8d293b0d19cb33c36096848df12fd2b98f37863034f3",
+  "page_count": 33,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Parallel Programming: Design Guidelines\n095946 - Advanced Algorithms and Parallel Programming\nFabrizio Ferrandi\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione e Bioingegneria \nfabrizio.ferrandi@polimi.it\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 2,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "2\nParallel Algorithms and Parallel \nPrograms\n❑Designing parallel algorithms is not an easy task\n❑There is not an algorithm to design parallel \nalgorithms\n❑These are some rules which can help in the design\n❑Design of parallel programs have more specific \nrules but they depend on the particular chosen  \nlanguage/architecture\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 3,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "3\nParallel Algorithms and Parallel \nPrograms\n❑Most problems have several possible parallel \nsolutions\n❑A good approach is to start from machine-\nindependent issues (concurrency) and delay \ntarget-specific aspects as much as possible\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 4,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "4\nParallel Algorithms and Parallel \nPrograms\n1. Design a parallel algorithm:\n• Understand the problem to be solved\n• Analyze data dependences\n• Partition the solution \n2. Design a parallel program:\n⚫Analyze the target architecture(s)\n⚫Select best parallel programming language\n⚫Analyze the communications (cost, latency, \nbandwidth, visibility, synchronization, etc.)\n• => PCAM methodology\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 5,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "5\nPCAM Design Methodology\n❑Partitioning => \ntask/data decomposition\n❑Communication => task \nexecution coordination\n❑Agglomeration => \nevaluation of the \nstructure\n❑Mapping => resource \nassignment\n❑In practice, these steps \nare often overlapping\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 6,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "6\nPartitioning\n❑Partitioning stage is intended to expose \nopportunities for parallel execution in the given \nproblem\n❑Focus on defining large number of small tasks to \nyield a fine-grained decomposition of the problem\n❑A good partition divides into small pieces both the \ncomputational tasks associated with a problem and \nthe data on which the tasks operate, without \nreplications\n❑There are two approaches to partitioning:\n⚫Domain decomposition\n⚫Functional decomposition\n❑Mixing domain/functional decomposition is possible\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 7,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "7\nDomain (data) Decomposition\n❑The data associated with a problem is decomposed\n❑Each parallel task then works on a portion of the \ndata\n❑When possible, portions should be small and of \nequal size\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 8,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "8\nFunctional Decomposition\n❑The focus is on the computation that is to be \nperformed rather than on the data manipulated by \nthe computation\n❑The problem is decomposed according to the work \nthat must be done\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 9,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "9\nFunctional Decomposition: \nEcosystem Modeling \n❑Each task calculates the population of a group, \nwhose growth depends on that of its neighbors\n❑As time progresses, each process calculates its \ncurrent state, then exchanges information with the \nneighbor populations\n❑All tasks then progress to calculate the state at the \nnext time step\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 10,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "10\nFunctional Decomposition: Signal \nProcessing\n❑An audio signal data set is passed through four \ndistinct computational filters\n❑The first segment of data must pass through the \nfirst filter before progressing to the second. When \nit does, the second segment of data passes \nthrough the first filter. By the time the fourth \nsegment of data is in the first filter, all four tasks \nare busy\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 11,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "11\nPartitioning\n❑Checklist:\n❑Does your partition define at least an order of \nmagnitude more tasks than there are processors \nin your target computer? If not, may lose design flexibility.\n❑Does your partition avoid redundant computation \nand storage requirements? If not, may not be scalable.\n❑Are tasks of comparable size? If not, it may be hard to \nallocate each processor equal amounts of work.\n❑Does the number of tasks scale with problem size? \nIf not, may not be able to solve larger problems with more \nprocessors\n❑Have you identified several alternative partitions?\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 12,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "12\nCommunication\n❑Tasks generated by a partition must interact to allow \nthe computation to proceed\n⚫Information flow: channel and message\n❑Types of communication\n⚫Local vs. Global: small set of neighbors or many \ntasks (possibly at the same time)\n⚫Structured vs. Unstructured: regular (tree, grid) or \narbitrary communication patterns\n⚫Static vs. Dynamic: identity of communication \npartners can be determined by runtime conditions\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 13,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "13\nCommunication\nThey mainly depend on the characteristics of the \ntarget architecture\nVisibility:\nExplicit communication (e.g., message passing)\nImplicit communication (e.g., shared memory)\nSynchronization\nSynchronous (i.e., requiring handshaking and \nblocking)\nAsynchronous (tasks transfer data independently)\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 14,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "14\nCommunication\n❑Point-to-point - involves two tasks with one task \nacting as the sender/producer of data, and the \nother acting as the receiver/consumer. Unfeasible \nfor global communications!\n❑Collective - involves\ndata communication\nbetween more than two \ntasks, which are often\nspecified as being \nmember of a common\ngroup, or collective. \n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 15,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "15\nCommunication\n❑When we move to the architecture-dependent \nimplementation phases, communication is \nprobably the most critical aspect\n❑Communication overhead cost can nullify the \nbenefits of the parallelization itself\n❑Overhead is due to:\nTransmission\nSynchronization\n❑Try to minimize the number of channels and \norganize communication to allow concurrent \nexecution\nOverlap communication and computation\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 16,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "16\nCommunication\n❑Checklist:\n❑Is the distribution of communications equal \namong tasks? Unbalanced communication may limit scalability\n❑What is the communication locality? Many point-to-\npoint communications are expensive\n❑What is the degree of communication \nconcurrency? Communication operations may be parallelized\n❑Is computation associated with different tasks \nable to proceed concurrently? Can communication \nbe overlapped with computation? Try to reorder \ncomputation and communication to expose opportunities for \nparallelism\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 17,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "17\nAgglomeration\n❑Move from parallel abstractions to real \nimplementation\n❑Revisit partitioning and communication to get \nefficiency on a particular parallel architecture\n❑Reduce number of tasks, combine them into larger \nones (increased granularity, reduced \ncommunication)\n❑Replicate data and/or computation if it can be useful\n❑Maintain flexibility to allow scalability, portability and \nfuture mapping decisions\n⚫Load balancing\n⚫Computation/communication overlapping\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 18,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "18\nAgglomeration\n❑Agglomeration \nexamples:\n•\nreduce the dimension of the \npartitioning\n•\ncombine adjacent tasks\n•\ncoalesce sub-trees\n•\ncombine nodes\n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 19,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "19\nAgglomeration\n❑Agglomeration changes important algorithm and \nperformance ratios\n⚫Consider that also task creation has an overhead\n⚫Reduce the number of messages where the size of \ntransferred data can’t be reduced\n❑Surface-to-volume: increase in task size, reduction in \ncommunication\n⚫Communication/computation ratio decreases\n⚫Efficiency increases\n⚫Parallelism decreases\n⚫Agglomerate in all dimensions!\n⚫Always beneficial if there are tasks that cannot \nexecute concurrently\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 20,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "20\nAgglomeration\n❑Checklist:\n❑Has increased locality reduced communication \ncosts?\n❑Is replicated computation worth it? Does data \nreplication compromise scalability?\n❑Are tasks still balanced in terms of computation \nand communication?\n❑Does the number of tasks still scale with problem \nsize?\n❑Is there still sufficient concurrency?\n❑Is there room for more agglomeration?\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 21,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "21\nMapping\n❑Specify where each task shall be executed\n⚫Less of a concern on shared-memory systems\n❑Attempt to minimize execution time\n⚫Place concurrent tasks on different processors to \nenhance physical concurrency (parallelism)\n⚫Place communicating tasks on same processor, or \non processors close to each other, to increase \nlocality\n⚫Strategies can conflict!\n⚫Possible resource limitations\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 22,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "22\nMapping\n❑Mapping problem is NP-complete, heuristics needed\n❑Load balancing (partitioning) algorithms\n⚫Static or dynamic\n❑Task-based (task scheduling) algorithms\n⚫Used when functional decomposition yields many \ntasks with weak locality requirements\n⚫Use task assignment to keep processors busy \ncomputing\n⚫Consider centralized and decentralized schemes\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 23,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "23\nMapping\n❑Checklist:\n❑Is static mapping too restrictive and non-\nresponsive?\n❑Is dynamic mapping too costly in overhead?\n❑Does centralized scheduling lead to bottlenecks?\n❑Do dynamic load-balancing schemes require too \nmuch coordination to re-balance the load?\n❑What is the tradeoff of dynamic scheduling \ncomplexity versus performance improvement?\n❑Are there enough tasks to achieve high levels of \nconcurrency? If not, processors may idle.\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 24,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Marco Lattuada\n24\nSequential Version of Fibonacci\n❑Fibonacci sequence is defined as:\n0,1,1,2,3,5,8,13,21,...\nint fib (int n){\n  if(n<2)\nreturn n;\nreturn fib(n-1)+fib(n-2);\n}\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 25,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Marco Lattuada\n25\nParallel Version of Fibonacci\nint fibonacci(int n){\n  if(n<2)\nreturn n;\nint a, b;\n#pragma omp parallel sections\n{\n#pragma omp section\n{a=fib(n-1);}\n#pragma omp section\n{b=fib(n-2);}\n}\nreturn a+b;\n}\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 26,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Marco Lattuada\n26\nParallel Version of Fibonacci\n1\n0\n2\n1\n3\n2\n1\n0\n4\n1\n0\n2\n1\n3\n5\n1\n0\n2\n1\n1\n0\n3\n2\n4\n6\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 51
+    },
+    {
+      "physical_page": 27,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Marco Lattuada\n27\nParallel Version of Fibonacci\n1\n0\n2\n1\n3\n2\n1\n0\n4\n1\n0\n2\n1\n3\n5\n1\n0\n2\n1\n1\n0\n3\n2\n4\n6\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 51
+    },
+    {
+      "physical_page": 28,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Marco Lattuada\n28\nLinear Sequential Version of \nFibonacci\n1\n2\n3\n4\n5\n6\n0\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 19
+    },
+    {
+      "physical_page": 29,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Marco Lattuada\n29\nLinear Sequential Version of \nFibonacci\nBetter than parallel:\n❑No repeated operations\n❑No overhead\nint fib (int n){\nint prev1=0, prev2=1;\nint i=0;\nfor(i=0;i<n;i++){\nint savePrev1 = prev1;\nprev1 = prev2;\nprev2 = savePrev1+prev2;\n}\nreturn prev1;\n}\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 30,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Marco Lattuada\n30\nUnderstand the Problem\n1. Analyze the data dependences of the problem to \nidentify if it can be parallelized\nExample: chain of dependences in Fibonacci \nnumber computation prevents from efficiently \nparallelize it\n2. Evaluate different sequential algorithms\nMost of parallel algorithms are formulated \nstarting from sequential versions\nDesign a parallel algorithm completely from \nscratch can be a very hard task\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 31,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Marco Lattuada\n31\nUnderstand the Algorithm\n❑Identify hotspots\nKnow where most of the real work is being done\nFocus on parallelizing these parts\n❑A hotspot can be a bottleneck if it can not be \nparallelized\nIdentify if this part actually can not be \nparallelized (e.g., reading a sequence of input)\nAnalyze if this part can be restructured in order \nto be parallelized\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 32,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Marco Lattuada\n32\nAutomatic tool support\n❑Design of parallel algorithms and developing of \nparallel programs is a mainly manual activity\n❑Automatic tools can however help the designer in:\nidentifying hotspots\nanalyzing sequential implementations to provide \nhints on the parallelization\nverifying correctness of produced solutions\n• E.g.: verifying that parallel tasks actually do \nnot write the same data\nestimating the performance of produced \nsolutions\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 33,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "33\nReferences\n❑Material prepared by Serena Curzel and Marco \nLattuada for previous editions of this course\n❑I.Foster, “Designing and Building Parallel \nPrograms”, Addison-Wesley, 1995 (available \nonline)\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 2
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png",
+    "contact-003.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}

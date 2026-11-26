@@ -1,0 +1,26 @@
+[
+  {
+    "file": "first.txt",
+    "sha256": "43abfeaf68a4b49ddef772fb40e23ef677302e332b1ee70fdd7985f6791fa128",
+    "characters": 44866,
+    "timestamps": false
+  },
+  {
+    "file": "fourth.txt",
+    "sha256": "4308395ded96e28868780516c09300a8bf34055300362d2eb224c47b788056ee",
+    "characters": 47727,
+    "timestamps": false
+  },
+  {
+    "file": "second.txt",
+    "sha256": "997aeab1a2101a2c87019ef2e7999b2d1ac6e8ba38bac9d4055b6dc7b252fbb7",
+    "characters": 34194,
+    "timestamps": false
+  },
+  {
+    "file": "third.txt",
+    "sha256": "d67ef293c3775b6aef9ea4cf7e6f1bc6e06cacc1e31cad6558f09b8a658ab84d",
+    "characters": 52086,
+    "timestamps": false
+  }
+]

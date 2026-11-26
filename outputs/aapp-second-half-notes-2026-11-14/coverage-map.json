@@ -1,0 +1,649 @@
+[
+  {
+    "deck": "01-Parallel AlgorithmsandParallelProgramming.pdf",
+    "note": "Parallel Programming Foundations.md",
+    "figure_folder": "Parallel Programming Foundations",
+    "figure_prefix": "aapp-h2-foundations",
+    "figure_pages": [
+      3,
+      5,
+      7,
+      13,
+      14,
+      26
+    ],
+    "sections": [
+      {
+        "physical_pages": [
+          1,
+          2
+        ],
+        "section": "Overview"
+      },
+      {
+        "physical_pages": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "section": "Why parallelization needs a design"
+      },
+      {
+        "physical_pages": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "section": "Choose the level of parallelism"
+      },
+      {
+        "physical_pages": [
+          17,
+          18
+        ],
+        "section": "Turn available parallelism into performance"
+      },
+      {
+        "physical_pages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "section": "Choose a programming model and infrastructure"
+      },
+      {
+        "physical_pages": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "section": "Choose a programming model and infrastructure"
+      },
+      {
+        "physical_pages": [
+          41
+        ],
+        "section": "Separate algorithm and schedule with Halide"
+      },
+      {
+        "physical_pages": [
+          42
+        ],
+        "section": "Overview",
+        "role": "Reference/credit page; source provenance, no separate technical topic."
+      }
+    ],
+    "source_sha256": "d84a9e22d17fed798ca98cdd219f8b75f548232a66c905d71f16015dd30b7e5c",
+    "status": "source-checked: all supplied slide topics covered; speech provenance and source gaps disclosed",
+    "page_count": 42,
+    "transcripts": [
+      {
+        "file": "first.txt",
+        "edition": "previous edition",
+        "approximate_physical_page_range": null,
+        "scope": "Whole curated excerpt: introduction through Halide; jointly with second.txt replaces one missing current-year recording.",
+        "timestamps_available": false
+      }
+    ],
+    "figure_omissions": [
+      {
+        "physical_pages": [
+          6
+        ],
+        "reason": "The crossed-out automatic route repeats page 3; the failure is explained with the aliasing figure on page 5."
+      },
+      {
+        "physical_pages": [
+          16
+        ],
+        "reason": "The restrict code is explained in prose, including the language contract, beside the pointer example; another whole-slide code image would repeat it."
+      },
+      {
+        "physical_pages": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "reason": "Language catalogues, architecture/support tables, and technology combinations are consolidated in the chapter tables and prose; historical details are qualified."
+      }
+    ],
+    "figure_inspection": "All exported figures decoded and visually inspected on 850-pixel-wide reading proofs; whole-slide exports preserve the full page.",
+    "note_sha256": "1b0117a6ce56b6c712913b711b23cf571891dd4445612a14e08f501e04748611"
+  },
+  {
+    "deck": "02-Parallel Design.pdf",
+    "note": "Designing Parallel Programs.md",
+    "figure_folder": "Designing Parallel Programs",
+    "figure_prefix": "aapp-h2-design",
+    "figure_pages": [
+      5,
+      7,
+      8,
+      9,
+      10,
+      14,
+      18,
+      27,
+      28
+    ],
+    "sections": [
+      {
+        "physical_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "section": "Overview and design roadmap"
+      },
+      {
+        "physical_pages": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "section": "Expose independent work"
+      },
+      {
+        "physical_pages": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "section": "Organize communication"
+      },
+      {
+        "physical_pages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "section": "Choose task granularity"
+      },
+      {
+        "physical_pages": [
+          21,
+          22,
+          23
+        ],
+        "section": "Map tasks onto processors"
+      },
+      {
+        "physical_pages": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "section": "Apply the method to Fibonacci"
+      },
+      {
+        "physical_pages": [
+          31,
+          32
+        ],
+        "section": "Identify hotspots and verify the design"
+      },
+      {
+        "physical_pages": [
+          33
+        ],
+        "section": "Overview and design roadmap",
+        "role": "Reference/credit page; source provenance, no separate technical topic."
+      }
+    ],
+    "source_sha256": "fa838e010cd3c1e1609b8d293b0d19cb33c36096848df12fd2b98f37863034f3",
+    "status": "source-checked: all supplied slide topics covered; speech provenance and source gaps disclosed",
+    "page_count": 33,
+    "transcripts": [
+      {
+        "file": "second.txt",
+        "edition": "previous edition",
+        "approximate_physical_page_range": null,
+        "scope": "Whole curated excerpt: design and PCAM through profiling; jointly with first.txt replaces one missing current-year recording.",
+        "timestamps_available": false
+      }
+    ],
+    "figure_omissions": [
+      {
+        "physical_pages": [
+          24,
+          25
+        ],
+        "reason": "Fibonacci source code is explained with an explicit wrapper-versus-recursion qualification and a typed iterative algorithm."
+      },
+      {
+        "physical_pages": [
+          26
+        ],
+        "reason": "The same recursion tree is included in its more informative colored state on page 27."
+      },
+      {
+        "physical_pages": [
+          29,
+          30
+        ],
+        "reason": "The final collapsed graph is included on page 28; the sequential algorithm and its invariant are written out in the same section."
+      }
+    ],
+    "figure_inspection": "All exported figures decoded and visually inspected on 850-pixel-wide reading proofs; whole-slide exports preserve the full page.",
+    "note_sha256": "edeb8a5b94e063c888386526692f7340e8b6749c353d2dca1fafbdbd2f655cb7"
+  },
+  {
+    "deck": "03-Patterns-a.pdf",
+    "note": "Parallel Patterns - Dependencies and Map.md",
+    "figure_folder": "Parallel Patterns - Dependencies and Map",
+    "figure_prefix": "aapp-h2-map",
+    "figure_pages": [
+      11,
+      16,
+      18,
+      22,
+      30,
+      32,
+      33,
+      34,
+      39,
+      41,
+      46,
+      52,
+      53,
+      54,
+      55,
+      57,
+      59,
+      62,
+      64,
+      70
+    ],
+    "sections": [
+      {
+        "physical_pages": [
+          1,
+          2,
+          3
+        ],
+        "section": "Overview"
+      },
+      {
+        "physical_pages": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "section": "Establish legal reordering"
+      },
+      {
+        "physical_pages": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "section": "Analyze loops and preserve their partial order"
+      },
+      {
+        "physical_pages": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "section": "Build algorithms from structured patterns"
+      },
+      {
+        "physical_pages": [
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "section": "Use map for independent elements"
+      },
+      {
+        "physical_pages": [
+          53,
+          54,
+          55
+        ],
+        "section": "Reduce data movement with fusion"
+      },
+      {
+        "physical_pages": [
+          56,
+          57,
+          58,
+          59
+        ],
+        "section": "Recognize related patterns"
+      },
+      {
+        "physical_pages": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70
+        ],
+        "section": "Apply map to SAXPY"
+      }
+    ],
+    "source_sha256": "b85bbac0bc55466f16d01ec4177474f04d6b85477991dcb409d0a82372368f75",
+    "status": "source-checked: all supplied slide topics covered; speech provenance and source gaps disclosed",
+    "page_count": 70,
+    "transcripts": [
+      {
+        "file": "third.txt",
+        "edition": "current year",
+        "approximate_physical_page_range": [
+          4,
+          52
+        ],
+        "scope": "Dependencies through unary/n-ary map; title/outline pages do not require separate speech.",
+        "timestamps_available": false
+      },
+      {
+        "file": "fourth.txt",
+        "edition": "current year",
+        "approximate_physical_page_range": [
+          53,
+          70
+        ],
+        "scope": "Opening continuation: map fusion, related patterns, and SAXPY.",
+        "timestamps_available": false
+      }
+    ],
+    "figure_omissions": [
+      {
+        "physical_pages": [
+          5,
+          6,
+          9,
+          10
+        ],
+        "reason": "Small scalar conflict examples are represented by the typed RAW/WAR/WAW comparison and the combined dependency graph on page 11."
+      },
+      {
+        "physical_pages": [
+          12
+        ],
+        "reason": "Renaming is explained with a complete typed version trace; the retained-flow limitation is shown in page 11."
+      },
+      {
+        "physical_pages": [
+          17
+        ],
+        "reason": "The expanded independent-loop allocation is explained numerically beside the representative iteration-space diagram on page 16."
+      },
+      {
+        "physical_pages": [
+          19,
+          20,
+          21
+        ],
+        "reason": "Related loop variants are analyzed in prose, including purity and ten true-dependence chains, beside the distinct source schematics on pages 18 and 22."
+      },
+      {
+        "physical_pages": [
+          23,
+          24
+        ],
+        "reason": "The two nested-loop arrangements are compared in a typed table with the actual recurrence and row-major locality conditions."
+      },
+      {
+        "physical_pages": [
+          43,
+          44,
+          45
+        ],
+        "reason": "Intermediate serial/parallel timeline states are consolidated in the complete comparison on page 46."
+      },
+      {
+        "physical_pages": [
+          50
+        ],
+        "reason": "The doubling example repeats the already included map example on page 41; array-return notation is explicitly qualified."
+      },
+      {
+        "physical_pages": [
+          61,
+          63
+        ],
+        "reason": "The scalar and intermediate six-worker SAXPY states repeat the table shown with one-column and six-column groups on pages 62 and 64; arithmetic corrections apply to all repeated states."
+      },
+      {
+        "physical_pages": [
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "reason": "Source-code implementations are explained as domain/body organizations; typed OpenMP and corrected OpenCL examples retain readable code rather than duplicate screenshots."
+      }
+    ],
+    "figure_inspection": "All exported figures decoded and visually inspected on 850-pixel-wide reading proofs; whole-slide exports preserve the full page.",
+    "note_sha256": "9f9d02670ee44738d084370b0bef7e36120020a6a655a1cf0538a32216a0431e"
+  },
+  {
+    "deck": "03-Patterns-b.pdf",
+    "note": "Parallel Patterns - Reduce and Scan.md",
+    "figure_folder": "Parallel Patterns - Reduce and Scan",
+    "figure_prefix": "aapp-h2-scan",
+    "figure_pages": [
+      7,
+      8,
+      9,
+      11,
+      13,
+      14,
+      16,
+      20,
+      21,
+      22,
+      24,
+      26,
+      28
+    ],
+    "sections": [
+      {
+        "physical_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "section": "Overview and collective patterns"
+      },
+      {
+        "physical_pages": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "section": "Reduce an ordered collection"
+      },
+      {
+        "physical_pages": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "section": "Fuse map and reduce and control numerical error"
+      },
+      {
+        "physical_pages": [
+          18,
+          19
+        ],
+        "section": "Define scan and its applications"
+      },
+      {
+        "physical_pages": [
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "section": "Build parallel scans"
+      },
+      {
+        "physical_pages": [
+          25,
+          26,
+          27,
+          28
+        ],
+        "section": "Tile and fuse scan"
+      }
+    ],
+    "source_sha256": "57be9ecc4d1aaef62633c04e5d1cc85114963d6f87124896e3f85fd6266cfbd0",
+    "status": "source-checked: all supplied slide topics covered; speech provenance and source gaps disclosed",
+    "page_count": 28,
+    "transcripts": [
+      {
+        "file": "fourth.txt",
+        "edition": "current year",
+        "approximate_physical_page_range": [
+          4,
+          28
+        ],
+        "scope": "After the collective-pattern introduction: core reduce/scan, numerical behavior, tiling, and fusion. Not every numeric step or application is narrated.",
+        "timestamps_available": false
+      }
+    ],
+    "figure_omissions": [
+      {
+        "physical_pages": [
+          10,
+          12
+        ],
+        "reason": "Empty/intermediate animation states are consolidated in completed serial and tree traces on pages 11 and 13."
+      },
+      {
+        "physical_pages": [
+          17
+        ],
+        "reason": "The boost-pad image is a motivational game illustration, not an additional algorithmic scheme; its directional-projection point is explained beside the dot-product formula on page 16."
+      },
+      {
+        "physical_pages": [
+          23
+        ],
+        "reason": "The uncompleted maximum-scan state is consolidated in the completed comparison on page 24."
+      },
+      {
+        "physical_pages": [
+          25,
+          27
+        ],
+        "reason": "The final tiled scan and fusion schemes are retained on pages 26 and 28."
+      }
+    ],
+    "figure_inspection": "All exported figures decoded and visually inspected on 850-pixel-wide reading proofs; whole-slide exports preserve the full page.",
+    "note_sha256": "1481ef86f33b607b17792ea763bf32bfbb36c29632724cf79ec35027cdd65927",
+    "source_gaps": [
+      "Sorting is outline-only; no developed sorting slides are supplied.",
+      "The application list is not developed in available speech.",
+      "Final indexed gather is a labelled transcript extension without corresponding supplied slides."
+    ]
+  }
+]

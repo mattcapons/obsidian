@@ -2,5 +2,6 @@
   "copilot",
   "obsidian-git",
   "obsidian-latex-suite",
-  "jupyter-notebook"
+  "jupyter-notebook",
+  "agent-client"
 ]

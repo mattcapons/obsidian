@@ -1,0 +1,152 @@
+[
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture1-Intro-Course2026-2027.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture1-Intro-Course2026-2027.pdf",
+    "sha256": "cbc5b0e85419a296ed8f541b15efdc10a4fbbf872158fb76c169500aa0d7a4db"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture10PrimalityTest.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture10PrimalityTest.pdf",
+    "sha256": "c3c017fd35ec1fa597297bd3872c5905f421a9daf62a809c8492a60c050bedda"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture11RandomDataStructures.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture11RandomDataStructures.pdf",
+    "sha256": "36276b6eaa48462988bf9722905b8452e8203accb6d28def208bb672f20d4fcc"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture2-AlgorithmAsRecipe.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture2-AlgorithmAsRecipe.pdf",
+    "sha256": "fdffc1b9019ed970eadda01f2fa79757105317400beb6115a3217a146747e35b"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture3-DandC.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture3-DandC.pdf",
+    "sha256": "cd5d3c5a5355456236397fde05e0b97e49923b2d2de24482f918103c98ebff3e"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture4-PRAM.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture4-PRAM.pdf",
+    "sha256": "487c574dfa68dbf84b8282086c1ce2be827f9b3066ff780020d36ca99181399b"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture4b-ISPC.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture4b-ISPC.pdf",
+    "sha256": "bb8174f6cef2edf0d9c03739cbef1b0cf210ab88223ac2cf5dbe3f701064b0b4"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture5-Randomization.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture5-Randomization.pdf",
+    "sha256": "616d6de645ad213ee44a40a0029342e760b6b9e7e852aebc043283dd1b385665"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture6-MinCut.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture6-MinCut.pdf",
+    "sha256": "ca12b64251a6de0e63669432feb8d0cf05a3a1bb8eadd1fc9c3db0911f11f23a"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture7-Sort.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture7-Sort.pdf",
+    "sha256": "c9c24973d1304f754ee850d59623fb1c0e3895908da1773938bec62f241dbc11"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lecture8-Select-ith.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lecture8-Select-ith.pdf",
+    "sha256": "05641bcccc89a040da4b30162298d292d4841902a6a72cbd96f7215e05e7fc2c"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lezione12DynamicProgramming.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione12DynamicProgramming.pdf",
+    "sha256": "6c80e80ff8ef6372922583770866e71b9121932db3bbe373531dc37fd091f3ee"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lezione13Dynamic ProgrammingBDD.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione13Dynamic ProgrammingBDD.pdf",
+    "sha256": "03b96d51d49da627677172503be004657e522b44e6ebc6477e90bdaff20fbe56"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lezione14AmortizedAnalysis.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione14AmortizedAnalysis.pdf",
+    "sha256": "3303255e49ba9a6c6992d77237c233168e1acbb408e3aaabfb942f830a48283a"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Slides/lezione15CompetitiveAnalysis.pdf",
+    "to": "University/Advanced Algorithms and Parallel Programming/Slides/First Half/lezione15CompetitiveAnalysis.pdf",
+    "sha256": "7a80acec8eff38796d3b498fc99efedba95b6e0c403e06113813507c2db239ee"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Algorithm as recipes.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Algorithm as recipes.md",
+    "sha256": "a2c4eaf93eb19971a1ccee8a409a327a8bd484d963da17d7f32ccbe25bfdb39d"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Amortized Analysis.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Amortized Analysis.md",
+    "sha256": "fba8b35f768f4457a892363e93e1ba21106c976ee83ab1e87c5e9d6be4a72cef"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Binary Decision Diagrams.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Binary Decision Diagrams.md",
+    "sha256": "1067a1801b5ec415b1cc431001d2227cd409f67952f9895c533f104c085e25d3"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Competitive Analysis.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Competitive Analysis.md",
+    "sha256": "b79487f6c33135acb3408501f7ae5d303dc6673c5efdc8991706bf01d96c557a"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Course Introduction.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Course Introduction.md",
+    "sha256": "2c76aa5313965ac3cbda1090216120b60211f1be5deb7c71bca555490660f16e"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Divide and Conquer.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Divide and Conquer.md",
+    "sha256": "2430dda72b08d460ac7ae6b5cfd789dc33aa98ada9a183bcc531ce5ad1e14c4c"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Dynamic Programming and LCS.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Dynamic Programming and LCS.md",
+    "sha256": "eff841062429551a7ca6784016c0c35f615d594aceab68e6b47162530387d6b8"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/ISPC.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/ISPC.md",
+    "sha256": "94134e4f04bc5304a8c9be7d2af5c266f1421986bf5d024ffd70f74e0efe6f3b"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Minimum Cut.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Minimum Cut.md",
+    "sha256": "9327408112e52347a293502d20b02c0b3acf80fa025ceec01a2de4894934846a"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/PRAM.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/PRAM.md",
+    "sha256": "d185e3ce1146f40fa6c3203376e91aeaebb211045e3884557804def7965e2cc6"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Primality Testing and Cryptosystems.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Primality Testing and Cryptosystems.md",
+    "sha256": "ff7d00d71161dcc19a118104a67a59acfaa4340adb5095cfb70dbf4fd874221b"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Randomized Algorithms.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Algorithms.md",
+    "sha256": "78d22e47894417d95d64913649545ed29d4f9a2491f21da31c02bbfb4d1092ab"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Randomized Data Structures.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Randomized Data Structures.md",
+    "sha256": "ed074358e1555e895807ec11d6054a03a3ebd66efe0526715fda7d40bfc4b388"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Selection and Order Statistics.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Selection and Order Statistics.md",
+    "sha256": "f9157b0dfa6c58eaf48b6d5b316e33eb8e0f39b1c0625d6e118b04a618c36e6d"
+  },
+  {
+    "from": "University/Advanced Algorithms and Parallel Programming/Notes/Sorting.md",
+    "to": "University/Advanced Algorithms and Parallel Programming/Notes/First Half/Sorting.md",
+    "sha256": "45ec6e8401dfd908da0533106c8313884d15ed78e741f91646bf3f6793bf91ae"
+  }
+]
