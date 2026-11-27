@@ -1,0 +1,205 @@
+[
+  {
+    "file": "Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt",
+    "topic": "gather handoff",
+    "character_offset": 64,
+    "anchor": "Now, is it working? OK, thank you very much. So let's start. So last time, we started to discuss getter pattern. It's related to pattern used to data transfer, data manipulation. We have started from a very simple description of this pattern, d",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt",
+    "topic": "scatter random writes",
+    "character_offset": 5647,
+    "anchor": " previous one. So we have random read in the gather, exclusive write, With scatter, we have random write. And potentially, we may have something like X group read. But the important thing is about the write, always. Because the write are defining if ",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt",
+    "topic": "PageRank",
+    "character_offset": 18391,
+    "anchor": "sion implemented by using scatter. And since last time we speak about page rank, why not discussing page rank? So just for, I mean, as I said last time, I'm not an expert of page rank. But I mean, just to present the problem. So we have network. So i",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt",
+    "topic": "pack",
+    "character_offset": 31912,
+    "anchor": "tter one. OK, fine. Other example of better scatter are, for example, pack pattern. Pack pattern are different example of pack pattern. In case the pack, specific pattern, parallel pattern, is taking an input collection of data that you would like to",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt",
+    "topic": "split",
+    "character_offset": 40073,
+    "anchor": "pattern of the data structure, how the things are implemented. So the first one is the split. So the split is not filtering out, as it happened for the pack, but it is reordering the things. So we have two clusters now. So the split is splitting the ",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt",
+    "topic": "AoS/SoA",
+    "character_offset": 50246,
+    "anchor": " things, I mean, I'm going to take just three minutes' time, is about array of structure and structure of arrays. So what happened there? And potentially, the two are the same. So they are storing that with different layout. So here you have a struct",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt",
+    "topic": "average parallelism",
+    "character_offset": 6735,
+    "anchor": " can run in parallel. If I divide the dot choose r, it means that the average parallelism is 1.8, which means that even if I have 100 cores, on average, just 1.8 cores will not be a little higher. So that doesn't mean that given this property which i",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt",
+    "topic": "process model",
+    "character_offset": 20662,
+    "anchor": "ead write as you wish and you are sure that there are no problems. So what is a process? Basically when you compile your file, so you have a window which is called main.exe. In the file, if you open with a, let's say, battery in the editor, it's basi",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt",
+    "topic": "thread signature",
+    "character_offset": 35991,
+    "anchor": "rameter is function. The first is the function of a function. The The signature of the function should be standard, which means it's a function that takes as input what's up, so a pointer to whatever you want. And the return value will be a pointer t",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt",
+    "topic": "atomic-task exercise",
+    "character_offset": 41690,
+    "anchor": "understand, if everything is clear, this is just a simple, let's say, code that does nothing, does nothing useful. It's just a way to make it useful with creating a terminating router. That's just how. So, OK, the entry point will be the main functio",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt",
+    "topic": "barrier",
+    "character_offset": 55490,
+    "anchor": "after this other, just due to the serial part of the threads. Now the first construct that we knock now what we do we just create thread and join thread There are other construction to synchronize solution and the first one is the barrier the barrier",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt",
+    "topic": "mutex",
+    "character_offset": 59185,
+    "anchor": " variable, which I guess that everybody knows, maybe, is a mutex. The mutex is a similar concept, but it solves another problem. So again, for the mutex, the association is two. You have to initialize the mutex, but it's not important. The important ",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+    "topic": "deadlock",
+    "character_offset": 5265,
+    "anchor": "u the guarantee that there there is mutual exclusion. But introduce a possibility to the locker, which means that since a call it's waiting, it's possible that more threads are waiting for each other. So here each in a state where is not possible to ",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+    "topic": "condition variable",
+    "character_offset": 7838,
+    "anchor": "ion if you really need them. The second function, which is the second construct to synchronize equals it is called the condition variable. How many of you know about condition variable? Way less. OK, the idea is that the concept is kind of similar bu",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+    "topic": "Monte Carlo",
+    "character_offset": 17125,
+    "anchor": "st 1. And in this application we would like to compute the Pi using a Monte Carlo approach. So the idea, what is the idea is that you can from geometry, you know that the area of this sphere called this sphere of this square is basically four times s",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+    "topic": "double buffering",
+    "character_offset": 27316,
+    "anchor": " problem. One strategy to solve this problem is to use what is called double buffering, which means that I don't use just one single buffer, I just use two different buffer. Now how it works? The idea is that the producer will start to fill this buff",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+    "topic": "queue waiting",
+    "character_offset": 34060,
+    "anchor": "ible to use different synchronization mechanism to do the same thing, this one would be inefficient because each time the tribe will continuously prove that the variable check it is finished, it is empty, it is empty, so it is basically wasting resou",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+    "topic": "OpenMP introduction",
+    "character_offset": 36060,
+    "anchor": "more true like that. But the idea it is that you can use open MP. Now open MP is composed by several part. Most of the part is compiler directive which means that our preprocessing directive which means that the compiler. The opening P is an extensio",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+    "topic": "scheduling",
+    "character_offset": 49240,
+    "anchor": " of a loop among threads? The easiest and simpler way of doing is the static schedule. Static means that if I have 100 of iteration, I have two trads. I split the iteration evening among the trads. It can be 5050 but it can also be 10, which means th",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+    "topic": "firstprivate",
+    "character_offset": 66932,
+    "anchor": "t the previous value of the variable. Please don't define as private. Define as first private. First private is the same as private with the only difference that it will retain the previous value. So if here people was equal, Pluto was equal to 5. If",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "topic": "memory model",
+    "character_offset": 1830,
+    "anchor": "irst private, okay. Then it's time to start speaking about the OpenMP memory model. Why? Because you have some memory which is private to the thread which basically are all the function that you declare inside the pragma, or the one that you state as",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "topic": "volatile",
+    "character_offset": 4291,
+    "anchor": "ne thread execute application. That's why you see you have to add the volatile property. If you have to exchange information between thread, there is a qualifier of a variable which is called volatile. And the reason is that it has the compiler, this",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "topic": "nested team count",
+    "character_offset": 11259,
+    "anchor": "tional threads. Then this will be the code which has been executed by three times two threads, so by six code. And then, when we reach the end of the second parallel region, there will be the synchronization point to the join of the thread, again, re",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "topic": "integral",
+    "character_offset": 19709,
+    "anchor": "the idea is that you would like to approximate the computation of the integral of that function over the others and we'll return them. So the idea is that you approximate each point with interval source to a rectangle, and in this case, since the fun",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "topic": "false sharing",
+    "character_offset": 27410,
+    "anchor": "ry so the CPU so since there is a mechanism there is something called false sharing meaning that you are not actually parallelizing because all the rights happen to be secret because there is the cache system the continuously performance job no I kno",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "topic": "weighted DAG",
+    "character_offset": 30827,
+    "anchor": "ll be serial. Now one part will be task 1, task 2, task 5 and task 6. Task 1 is 100, task 2 is 90, task 5 is 70 so 260 and then task 6 is 300. So the idea is that we have three possible part so t1, t2, t5 and t6 which are basically plus 160. We have ",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "topic": "cancellation",
+    "character_offset": 37721,
+    "anchor": "ithin a single team of threads in OpenMPs. But now, there is also the problem of cancellation. Why? In most algorithms, it may happen that you don't want to reach the end of your algorithm. You thought that you are find an element, or you are impleme",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "topic": "tasking",
+    "character_offset": 41777,
+    "anchor": "ually is able to dynamically create new work for the threads. And the idea is called tasking. So the idea is that instead of partitioning iteration and starting formation, you can imagine that your system has a queue of tasks to do. \n\nThis queue is t",
+    "timing": "character locator only; not a timestamp"
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "topic": "recording ending",
+    "character_offset": 50261,
+    "anchor": "y of doing the same mechanism the one is pragma and p task weight the other one is task group the main difference is that task wait for the completion of only the child. So which means is that in this case with the task wait, it wait the thread insid",
+    "timing": "character locator only; not a timestamp"
+  }
+]

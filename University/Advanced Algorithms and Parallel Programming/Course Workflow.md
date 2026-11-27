@@ -5,7 +5,7 @@ tags:
 ---
 # Course Workflow
 
-[[AAPP Index|Course index]] · Last second-half note review: 2026-11-14 · Last first-half collection review: 2026-11-01
+[[AAPP Index|Course index]] · Last second-half note review: 2026-11-27 · Last first-half collection review: 2026-11-01
 
 ## Active scope — second half
 
@@ -13,9 +13,52 @@ The user has completed the first-half exam. On 2026-11-14, all fifteen existing 
 
 New second-half decks belong in `Slides/` outside `First Half/`; new notes belong in `Notes/` outside `First Half/`. Buzz exports belong in the course-level `Transcripts/` folder. The active workflow is [[AAPP Study Prompt]], which combines slides with the lecturer's explanations and records transcript sources and available timestamps. First-half material may be consulted for prerequisites; do not modify or regenerate it unless requested.
 
-No second-half source decks, transcripts, or study notes were present at the initial folder setup. Four decks and four transcript files have since been supplied; their notes and current mapping appear below. Match later sources by content as well as filenames, and enrich existing second-half notes when transcripts arrive. Preserve raw transcripts. Record missing or ambiguous material rather than inventing speech, recording dates, or timestamps.
+No second-half source decks, transcripts, or study notes were present at the initial folder setup. Seven decks and eight transcript files are now supplied; the current mapping is in the 2026-11-27 section below. Earlier dated sections record the collection state at those dates. Match later sources by content as well as filenames, and enrich existing second-half notes when transcripts arrive. Preserve raw transcripts. Record missing or ambiguous material rather than inventing speech, recording dates, or timestamps.
 
 The archive boundary follows the user's completed study period, including the existing PRAM and ISPC material; do not reclassify files based on their topics. Attachments, notebooks, old exams, the question bank, and recap retain their existing locations.
+
+### Transcript continuation and new decks — 2026-11-27
+
+Four newly supplied recordings are identified by their **recording** dates: 17, 19, 24 and 26 November 2026. Three encode YYYYMMDD inside longer names; the 24 November filename uses YYYY-MM-DD. The later “transcribed on” date records export creation, not the lesson date. None of these plain-text exports contains passage timestamps. All eight transcript files retain their original names, formats and contents; no Markdown transcript copies were made.
+
+The end of `fourth.txt` had already started indexed gather, corresponding to the opening gather material of Patterns C. The 17 November recording resumes that same discussion—output ownership and index-driven reads—then proceeds through shifts/zip/unzip, scatter and collision rules, PageRank, packing/grouping, expand and layouts. Consolidate that overlap in one gather section. The original short gather extension in [[Parallel Patterns - Reduce and Scan#Lecture extension: indexed gather]] now points into the supplied Patterns C chapter; its previously missing slide-source gap is resolved.
+
+Three new one-deck notes were created with dependency-ordered concepts, source figures beside their explanations, worked derivations and revision practice. All 243 newly supplied physical pages are mapped to sections; 72 new slide-page figures bring the active second-half collection to **seven notes, 416 pages and 120 figures**. The four previously mapped PDFs are byte-for-byte unchanged.
+
+| Source deck | Pages | Note | Current speech mapping |
+|---|---|---|---|
+| [[01-Parallel AlgorithmsandParallelProgramming.pdf]] | 42 | [[Parallel Programming Foundations]] | [[first.txt]], previous edition |
+| [[02-Parallel Design.pdf]] | 33 | [[Designing Parallel Programs]] | [[second.txt]], previous edition |
+| [[03-Patterns-a.pdf]] | 70 | [[Parallel Patterns - Dependencies and Map]] | [[third.txt]] and [[fourth.txt]], current year |
+| [[03-Patterns-b.pdf]] | 28 | [[Parallel Patterns - Reduce and Scan]] | [[fourth.txt]], current-year core reduce/scan |
+| [[03-Patterns-c.pdf]] | 98 | [[Parallel Patterns - Data Movement and Layout]] | Closing [[fourth.txt]] gather introduction, continued by [[Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt\|17 November]] through the deck's core topics |
+| [[lecture 16 - OpenMP 1.pdf]] | 79 | [[OpenMP - Foundations and POSIX Threads]] | [[Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt\|19 November]]: work/span and threads through barrier/mutex introduction; [[Advanced_Algorithms_2026-11-24_transcript.txt\|24 November]]: synchronization examples and OpenMP through data scope; opening [[Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt\|26 November]]: memory model, pages 70–77 |
+| [[lecture 17 - OpenMP 2.pdf]] | 66 | [[OpenMP - Runtime, Tasks and SIMD]] | [[Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt\|26 November]] through physical page 36: runtime/nesting, integral/false sharing, weighted graph, cancellation and basic task synchronization |
+
+The 26 November recording ends after comparing `taskwait` and `taskgroup`. It does **not** cover OpenMP 2 pages 37–65: task dependencies/priority, taskloop, the second graph, SIMD and offloading. Those sections are explicitly slide/specification-based under the established full-slide policy. Later speech should refine this note in place. Page 66 is credits, not missing lecture content. The two older previous-edition excerpts still jointly replace one missing current-year recording; none of the newly dated files changes that provenance.
+
+Important source qualifications are integrated into the corresponding concepts:
+
+- Patterns C's pack-code label on page 66 names the already packed input, unlike its full source diagram; the note uses the full original input for packing. Split/unsplit's unconditional last-prefix-plus-one formula works only when the final mask bit is zero. The general total and empty-input case are supplied. Expand reserves complete output intervals, rather than treating its schematic CopyOf as one scalar assignment.
+- PageRank's graph has no dangling nodes. The histogram, exclusive scan, incoming-adjacency construction, first rank iteration and amortization condition are worked explicitly. Parallel preprocessing can still need atomic slot reservation; repeated iteration ownership changes from scatter to gather.
+- Patterns C page 79's 2 GiB/K=6 “takeover” annotation is not supported by that row's timing inequality. Its crossover and OOM statements remain specific supplied measurements. The layout discussion distinguishes illustrative padding from ABI requirements and explains that array addressing does not inherently require division or power-of-two records.
+- OpenMP 1's atomic-task exercise uses the displayed D1+=4, rather than the spoken arithmetic detour. It is analyzed under an explicit task-action abstraction; the unsynchronized code is not thereby made valid C. Work/span ratios are not hard processor-count limits. Pthreads barriers, resource lifetimes, condition predicates and joins remain distinct mechanisms.
+- OpenMP guided scheduling is request-based, and OMP_SCHEDULE governs runtime-scheduled loops. Private pointers do not deep-copy data; volatile and flush do not generally prevent races. The two-flag sequential-consistency illustration permits zero calls as well as one. Correct synchronization provides the publication guarantee.
+- OpenMP 2 tasks may execute immediately or later. Child-only waits are distinguished from taskgroup descendants; depend constraints require the appropriate sibling-task relationship and live matching storage. Page 44's num_tasks/grainsize combination is corrected. SIMD safety does not prove arbitrary inter-thread independence. Target placement, device parallelism and data mapping are treated separately; the SAXPY sketch needs initialized inputs.
+
+Primary clarification uses OpenMP 5.2's actual construct/clauses and memory model, POSIX interfaces reproduced in the Programmer's Manual and Linux man-pages, GCC's volatile documentation, Intel's vectorization guide, and Blelloch's prefix-sum chapter. Citations accompany the relevant claims; these versioned references do not claim to be the latest release. The Colab example link in OpenMP 1 page 35 and Google Drive exercise link in OpenMP 2 page 13 were inaccessible through the fetch tool. Their unseen contents are not reconstructed. No notebooks, device builds or performance benchmarks were executed.
+
+New full-file PDF SHA-256 baseline:
+
+```text
+e5177b95e567ec77f37705e66d30427342f3bcc6a6dccf5c5946ac50304b36dd  03-Patterns-c.pdf
+7a888812d971e5823f00ce9c3def2487093905aff10f7df2d11ee6c8c281d51e  lecture 16 - OpenMP 1.pdf
+ca9bed1f80ceef821fad420c6ad5b3d08d9dafdd5c5ca4a239c6b5243b18c94f  lecture 17 - OpenMP 2.pdf
+```
+
+The current run is `outputs/aapp-transcript-update-2026-11-27/`: pre-edit snapshots, complete slide inventories/contact sheets, the section/physical-page outline, continuation map, all transcript hashes and passage locators, figure manifests/omission reasons, reading-size image proofs, and verification results. Finished figures are in `Attachments/<new note topic>/`. Historical 2026-11-14 artifacts remain the earlier baseline; their note hashes describe that earlier state rather than the new gather-navigation update.
+
+Verification passed for all seven active notes and three course documents: 634 internal references, including 89 heading/block targets and 158 physical-PDF-page links. All 120 embedded figures decode; the 72 new exports match their source hashes, page bounds and manifests and were visually inspected at reading size. Frontmatter, tables, code fences and math delimiters passed. Forty-two named calculation/model checks passed, including all 511 Boolean masks through length eight for stable split addressing/inversion and both weighted-DAG traces. The existing reduce/scan edit is confined to navigation and its gather handoff. All 246 protected pre-existing files outside the three intended document updates remain byte-identical, including every PDF, all eight transcript exports, the first-half archive, old figures, question bank, recap and notebooks. The first-half index and historical source-mapping sections are unchanged. These checks supplement source review; no racy C, benchmark, notebook or device code was executed.
 
 ### Transcript curation — 2026-11-14
 

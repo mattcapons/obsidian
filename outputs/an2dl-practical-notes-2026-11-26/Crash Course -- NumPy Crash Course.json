@@ -1,0 +1,487 @@
+{
+  "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/NumPy Crash Course.ipynb",
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPxFXPwF7Y9LBrDfIMxhtR4"
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell": 0,
+      "type": "markdown",
+      "source": "# **Introduction to NumPy**\n\nA comprehensive introduction to NumPy (Numerical Python), the fundamental library for scientific computing in Python. NumPy provides efficient multi-dimensional array operations and mathematical functions that serve as the foundation for the entire Python data science ecosystem.\n\n## **Key Features:**\n- **N-dimensional arrays**: Efficient, homogeneous data structures for numerical computation\n- **Broadcasting**: Element-wise operations across arrays of different but compatible shapes\n- **Vectorisation**: High-performance operations on entire arrays without explicit loops\n- **Mathematical functions**: Comprehensive library of optimised mathematical operations\n- **Linear algebra**: Matrix operations and decompositions for scientific applications",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 1,
+      "type": "code",
+      "source": "import numpy as np",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 2,
+      "type": "markdown",
+      "source": "## **Section 1: One-Dimensional Array Creation**\n\nNumPy arrays (ndarrays) are homogeneous, fixed-size containers for numerical data. One-dimensional arrays represent vectors and serve as building blocks for higher-dimensional structures.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 3,
+      "type": "code",
+      "source": "# Create 1D array from Python list\narr1d = np.array([1, 2, 3, 4, 5])\n\n# Display the 1-dimensional array\nprint(\"1-dimensional array:\")\nprint(arr1d)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 4,
+      "type": "markdown",
+      "source": "## **Section 2: Two-Dimensional Array Creation**\n\nTwo-dimensional arrays represent matrices and are fundamental for linear algebra operations and data manipulation tasks.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 5,
+      "type": "code",
+      "source": "# Create 2D array from nested Python lists\narr2d = np.array([[1, 2, 3],\n                  [4, 5, 6],\n                  [7, 8, 9]])\n\n# Display the 2-dimensional array\nprint(\"2-dimensional array:\")\nprint(arr2d)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 6,
+      "type": "markdown",
+      "source": "## **Section 3: Array Properties and Attributes**\n\nNumPy arrays possess essential metadata attributes that describe their structure, data type, and dimensionality characteristics.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 7,
+      "type": "code",
+      "source": "# Create sample 2D array for property demonstration\narr = np.array([[1, 2, 3],\n                [4, 5, 6],\n                [7, 8, 9]])\n\n# Display array shape (rows, columns)\nprint(\"Shape:\", arr.shape)\n\n# Display element data type\nprint(\"Data Type:\", arr.dtype)\n\n# Display total number of elements\nprint(\"Size:\", arr.size)\n\n# Display number of dimensions\nprint(\"Number of Dimensions:\", arr.ndim)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 8,
+      "type": "markdown",
+      "source": "## **Section 4: Basic Array Indexing**\n\nArray indexing enables access to individual elements using zero-based positioning and negative indices for reverse access.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 9,
+      "type": "code",
+      "source": "# Create simple 1D array for indexing demonstration\narr = np.array([10, 20, 30, 40, 50])\n\n# Access first element (index 0)\nprint(\"First element:\", arr[0])\n\n# Access last element using negative indexing\nprint(\"Last element:\", arr[-1])",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 10,
+      "type": "markdown",
+      "source": "## **Section 5: Array Slicing Operations**\n\nSlicing extracts subarrays using start:stop:step notation, enabling efficient data subset selection without memory copying.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 11,
+      "type": "code",
+      "source": "# Slice elements from index 1 to 3 (exclusive)\nprint(\"Elements from index 1 to 3:\", arr[1:4])\n\n# Slice from beginning up to index 2 (exclusive)\nprint(\"Elements up to index 2:\", arr[:3])\n\n# Slice from index 2 to end\nprint(\"Elements from index 2 onwards:\", arr[2:])\n\n# Extract every second element\nprint(\"Every second element:\", arr[::2])",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 12,
+      "type": "markdown",
+      "source": "## **Section 6: Element-wise Arithmetic Operations**\n\nNumPy enables vectorised arithmetic operations that apply mathematical functions simultaneously across corresponding array elements.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 13,
+      "type": "code",
+      "source": "# Create two arrays for arithmetic operations\narr1 = np.array([1, 2, 3])\narr2 = np.array([4, 5, 6])\n\n# Element-wise addition\nresult_add = arr1 + arr2\nprint(\"Element-wise addition:\", result_add)\n\n# Element-wise subtraction\nresult_sub = arr1 - arr2\nprint(\"Element-wise subtraction:\", result_sub)\n\n# Element-wise multiplication\nresult_mul = arr1 * arr2\nprint(\"Element-wise multiplication:\", result_mul)\n\n# Element-wise division\nresult_div = arr2 / arr1\nprint(\"Element-wise division:\", result_div)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 14,
+      "type": "markdown",
+      "source": "## **Section 7: Mathematical Universal Functions**\n\nUniversal functions (ufuncs) provide optimised, element-wise mathematical operations that operate efficiently on entire arrays.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 15,
+      "type": "code",
+      "source": "# Create array for universal function demonstration\narr = np.array([1, 2, 3, 4, 5])\n\n# Calculate square root of each element\nsqrt_result = np.sqrt(arr)\nprint(\"Square root of each element:\", sqrt_result)\n\n# Apply exponential function (e^x) to each element\nexp_result = np.exp(arr)\nprint(\"Exponential of each element:\", exp_result)\n",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 16,
+      "type": "markdown",
+      "source": "## **Section 8: Trigonometric Functions**\n\nNumPy provides comprehensive trigonometric functions for scientific and engineering computations.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 17,
+      "type": "code",
+      "source": "# Calculate sine of each element\nsin_result = np.sin(arr)\nprint(\"Sine of each element:\", sin_result)\n\n# Calculate cosine of each element\ncos_result = np.cos(arr)\nprint(\"Cosine of each element:\", cos_result)\n\n# Calculate tangent of each element\ntan_result = np.tan(arr)\nprint(\"Tangent of each element:\", tan_result)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 18,
+      "type": "markdown",
+      "source": "## **Section 9: Statistical Aggregation Functions**\n\nAggregation functions compute summary statistics by reducing arrays along specified axes or across all elements.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 19,
+      "type": "code",
+      "source": "# Create array for statistical operations\narr = np.array([1, 2, 3, 4, 5])\n\n# Calculate sum of all elements\nsum_result = np.sum(arr)\nprint(\"Sum of all elements:\", sum_result)\n\n# Calculate arithmetic mean\nmean_result = np.mean(arr)\nprint(\"Mean of all elements:\", mean_result)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 20,
+      "type": "markdown",
+      "source": "## **Section 10: Extrema Identification Functions**\n\nExtrema functions identify minimum and maximum values within arrays, essential for data analysis and optimisation problems.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 21,
+      "type": "code",
+      "source": "# Find minimum element\nmin_result = np.min(arr)\nprint(\"Minimum element:\", min_result)\n\n# Find maximum element\nmax_result = np.max(arr)\nprint(\"Maximum element:\", max_result)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 22,
+      "type": "markdown",
+      "source": "## **Section 11: Scalar Broadcasting Operations**\n\nBroadcasting enables operations between arrays and scalars by automatically expanding the scalar across all array elements.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 23,
+      "type": "code",
+      "source": "# Create array for scalar broadcasting\narr = np.array([1, 2, 3])\n\n# Add scalar to each element via broadcasting\nresult = arr + 10\nprint(\"Broadcasting scalar with array:\", result)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 24,
+      "type": "markdown",
+      "source": "## **Section 12: Array-to-Array Broadcasting**\n\nAdvanced broadcasting extends operations to arrays of different shapes following NumPy's broadcasting rules for compatible dimensions.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 25,
+      "type": "code",
+      "source": "# Create 1D array for broadcasting\narr1 = np.array([1, 2, 3])\n\n# Create 2D array for broadcasting\narr2 = np.array([[10, 20, 30],\n                 [40, 50, 60]])\n\n# Broadcast 1D array with 2D array\nresult = arr1 + arr2\nprint(\"Broadcasting 1D array with 2D array:\")\nprint(result)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 26,
+      "type": "markdown",
+      "source": "## **Section 13: Array Reshaping Operations**\n\nReshaping modifies array dimensions whilst preserving total element count, enabling data structure transformations.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 27,
+      "type": "code",
+      "source": "# Create 1D array for reshaping\narr = np.array([1, 2, 3, 4, 5, 6])\n\n# Reshape into 2x3 matrix\nreshaped_arr = arr.reshape(2, 3)\nprint(\"Reshaped array:\")\nprint(reshaped_arr)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 28,
+      "type": "markdown",
+      "source": "## **Section 14: Array Concatenation**\n\nConcatenation combines multiple arrays along specified axes, enabling data aggregation and structure building.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 29,
+      "type": "code",
+      "source": "# Create arrays for concatenation\narr1 = np.array([1, 2, 3])\narr2 = np.array([4, 5, 6])\n\n# Concatenate arrays along axis 0\nconcatenated_arr = np.concatenate((arr1, arr2))\nprint(\"Concatenated array:\", concatenated_arr)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 30,
+      "type": "markdown",
+      "source": "## **Section 15: Array Splitting Operations**\n\nSplitting divides arrays into multiple subarrays, facilitating data partitioning and parallel processing workflows.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 31,
+      "type": "code",
+      "source": "# Create array for splitting demonstration\narr = np.array([1, 2, 3, 4, 5, 6])\n\n# Split array into three equal parts\nsplit_arr = np.split(arr, 3)\nprint(\"Split array:\")\nprint(split_arr)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 32,
+      "type": "markdown",
+      "source": "## **Section 16: Boolean Mask Creation**\n\nBoolean arrays serve as masks for conditional element selection based on logical criteria and comparison operations.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 33,
+      "type": "code",
+      "source": "# Create array for boolean indexing\narr = np.array([10, 20, 30, 40, 50])\n\n# Create boolean mask for elements greater than 30\nmask = arr > 30\nprint(\"Boolean mask:\", mask)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 34,
+      "type": "markdown",
+      "source": "## **Section 17: Boolean Array Indexing**\n\nBoolean indexing uses logical masks to extract elements satisfying specific conditions, enabling data filtering operations.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 35,
+      "type": "code",
+      "source": "# Use boolean mask to select elements\nprint(\"Elements greater than 30:\", arr[mask])\n\n# Create boolean array for direct indexing\nbool_arr = np.array([True, False, True, False, True])\n\n# Use boolean array for element selection\nprint(\"Elements selected by boolean array:\", arr[bool_arr])",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 36,
+      "type": "markdown",
+      "source": "## **Section 18: Random Integer Generation**\n\nNumPy's random module provides functions for generating pseudorandom integers within specified ranges and distributions.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 37,
+      "type": "code",
+      "source": "# Generate random integers between 1 and 10 (inclusive)\nrandom_integers = np.random.randint(1, 11, size=5)\nprint(\"Random integers between 1 and 10:\", random_integers)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 38,
+      "type": "markdown",
+      "source": "## **Section 19: Random Distribution Sampling**\n\nStatistical distribution sampling generates random values following specific probability distributions for simulation and testing.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 39,
+      "type": "code",
+      "source": "# Generate samples from standard normal distribution\nrandom_normal_samples = np.random.randn(5)\nprint(\"Random samples from standard normal distribution:\", random_normal_samples)\n",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 40,
+      "type": "markdown",
+      "source": "## **Section 20: Matrix Multiplication**\n\nMatrix operations implement linear algebra computations essential for scientific computing, machine learning, and engineering applications.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 41,
+      "type": "code",
+      "source": "# Create matrices for multiplication\nmatrix_A = np.array([[1, 2], [3, 4]])\nmatrix_B = np.array([[5, 6], [7, 8]])\n\n# Perform matrix multiplication using dot product\nmatrix_product = np.dot(matrix_A, matrix_B)\nprint(\"Matrix product:\")\nprint(matrix_product)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 42,
+      "type": "markdown",
+      "source": "## **Section 21: Matrix Transpose Operations**\n\nMatrix transposition swaps rows and columns, fundamental for linear algebra transformations and optimisation algorithms.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 43,
+      "type": "code",
+      "source": "# Calculate transpose of matrix_A\nmatrix_transpose = matrix_A.T\nprint(\"Transpose of matrix_A:\")\nprint(matrix_transpose)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 44,
+      "type": "markdown",
+      "source": "## **Section 22: Linear Algebra Operations**\n\nAdvanced linear algebra functions provide determinant calculation and matrix inversion for solving systems of linear equations.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 45,
+      "type": "code",
+      "source": "# Calculate determinant of matrix_A\nmatrix_determinant = np.linalg.det(matrix_A)\nprint(\"Determinant of matrix_A:\")\nprint(matrix_determinant)\n\n# Calculate inverse of matrix_A\nmatrix_inverse = np.linalg.inv(matrix_A)\nprint(\"Inverse of matrix_A:\")\nprint(matrix_inverse)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 46,
+      "type": "markdown",
+      "source": "## **Section 23: Fancy Indexing Operations**\n\nFancy indexing uses integer arrays to select arbitrary element combinations, enabling complex data extraction patterns.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 47,
+      "type": "code",
+      "source": "# Create multi-dimensional array for advanced indexing\narr = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\n\n# Define indices for fancy indexing\nindices = np.array([[0, 2], [1, 1]])\n\n# Perform fancy indexing to select specific elements\nselected_elements = arr[indices]\nprint(\"Fancy indexing result:\")\nprint(selected_elements)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 48,
+      "type": "markdown",
+      "source": "## **Section 24: Conditional Array Indexing**\n\nConditional indexing combines boolean logic with array selection for sophisticated data filtering and analysis operations.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 49,
+      "type": "code",
+      "source": "# Create condition for elements greater than 4\ncondition = arr > 4\n\n# Apply conditional indexing\nselected_by_condition = arr[condition]\nprint(\"Conditional indexing result:\")\nprint(selected_by_condition)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 50,
+      "type": "markdown",
+      "source": "## **Section 25: Multi-dimensional Broadcasting**\n\nAdvanced broadcasting extends scalar operations to multi-dimensional arrays, enabling complex mathematical transformations across tensor structures.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 51,
+      "type": "code",
+      "source": "# Create 2D array for multi-dimensional broadcasting\narr_2d = np.array([[1, 2, 3], [4, 5, 6]])\n\n# Define scalar for broadcasting\nscalar = 10\n\n# Perform broadcasting with scalar across 2D array\nresult = arr_2d + scalar\nprint(\"Broadcasting 2D array with scalar:\")\nprint(result)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 52,
+      "type": "markdown",
+      "source": "## **Section 26: Three-Dimensional Broadcasting**\n\nComplex broadcasting operations handle tensor mathematics for scientific computing and machine learning applications.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 53,
+      "type": "code",
+      "source": "# Create 3D array for advanced broadcasting\narr_3d = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])\n\n# Create 2D array for broadcasting compatibility\narr_2d_broadcast = np.array([[10, 20], [30, 40]])\n\n# Perform broadcasting along specific dimensions\nresult = arr_3d + arr_2d_broadcast\nprint(\"Broadcasting 3D array with 2D array:\")\nprint(result)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 54,
+      "type": "markdown",
+      "source": "## **Section 27: Performance Comparison**\n\nVectorisation comparison demonstrates NumPy's computational efficiency advantages over traditional Python loop-based approaches.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 55,
+      "type": "code",
+      "source": "# Import time module for performance measurement\nimport time\n\n# Create large array for performance comparison\narr = np.arange(1, 10001)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 56,
+      "type": "code",
+      "source": "# Measure loop-based computation time\nstart_time = time.time()\nsum_of_squares = 0\nfor num in arr:\n    sum_of_squares += num ** 2\nend_time = time.time()\n\n# Display loop method results\nprint(\"Sum of squares using loops:\", sum_of_squares)\nprint(\"Time taken (loops):\", end_time - start_time, \"seconds\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 57,
+      "type": "code",
+      "source": "# Measure vectorised computation time\nstart_time = time.time()\nsum_of_squares = np.sum(arr ** 2)\nend_time = time.time()\n\n# Display vectorised method results\nprint(\"Sum of squares using vectorised operation:\", sum_of_squares)\nprint(\"Time taken (vectorised):\", end_time - start_time, \"seconds\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 58,
+      "type": "markdown",
+      "source": "#  \n<img src=\"https://airlab.deib.polimi.it/wp-content/uploads/2019/07/airlab-logo-new_cropped.png\" width=\"350\">\n\n##### Connect with us:\n- <img src=\"https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg\" width=\"14\"> **LinkedIn:**  [AIRLab Polimi](https://www.linkedin.com/company/airlab-polimi/)\n- <img src=\"https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg\" width=\"14\"> **Instagram:** [airlab_polimi](https://www.instagram.com/airlab_polimi/)\n\n##### Contributors:\n- **Eugenio Lomurno**: eugenio.lomurno@polimi.it\n- **Alberto Archetti**: alberto.archetti@polimi.it\n- **Roberto Basla**: roberto.basla@polimi.it\n- **Carlo Sgaravatti**: carlo.sgaravatti@polimi.it\n\n```\n   Copyright 2026 Eugenio Lomurno, Alberto Archetti, Roberto Basla, Carlo Sgaravatti\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n```",
+      "output_types": [],
+      "image_outputs": 0
+    }
+  ]
+}

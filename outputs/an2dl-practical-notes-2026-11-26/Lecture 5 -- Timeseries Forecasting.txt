@@ -1,0 +1,801 @@
+SOURCE: University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 5/Timeseries Forecasting.ipynb
+METADATA: {"colab": {"provenance": [], "gpuType": "T4"}, "kernelspec": {"name": "python3", "display_name": "Python 3"}, "language_info": {"name": "python"}, "accelerator": "GPU"}
+
+CELL 0 [markdown]
+# **Artificial Neural Networks and Deep Learning**
+
+---
+
+## **Lecture 5: Timeseries Forecasting**
+
+<img src="https://drive.google.com/uc?export=view&id=1Tdbd2fz2WOWwMfne6Bx91luI1QmInYHi" width="500"/>
+
+CELL 1 [markdown]
+### 🌐 **Google Drive Connection**
+
+CELL 2 [code]
+from google.colab import drive
+drive.mount("/gdrive")
+current_dir = "/gdrive/My\\ Drive/[2026-2027]\\ AN2DL/Lecture\\ 5"
+%cd $current_dir
+
+CELL 3 [markdown]
+### ⚙️ **Libraries Import**
+
+CELL 4 [code]
+# Install the libraries that are not preinstalled on Colab
+!pip install -q torchinfo torchview
+
+# Set seed for reproducibility
+SEED = 42
+
+import os
+import re
+import copy
+import time
+import random
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from IPython.display import clear_output
+
+import torch
+from torch import nn
+from torch.utils.data import TensorDataset, DataLoader
+from torchinfo import summary
+from torchview import draw_graph
+
+# Trained weights are saved in this folder, one file per model
+MODELS_DIR = 'models/Timeseries Forecasting'
+os.makedirs(MODELS_DIR, exist_ok=True)
+
+
+def weights_path(name):
+    """File where the weights of the model called `name` are saved."""
+    return f"{MODELS_DIR}/{re.sub(r'[^A-Za-z0-9]+', '_', name).strip('_').lower()}.pt"
+
+
+# Seed the Python, NumPy and PyTorch random number generators
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+
+# Use the GPU when available; cuDNN then picks the fastest algorithms for the fixed input sizes
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+torch.backends.cudnn.benchmark = True
+print(f"PyTorch version: {torch.__version__}")
+print(f"Device: {device}")
+
+# Shared plot style: colour-blind-safe palette, light grid
+PALETTE = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948']
+sns.set_theme(style='whitegrid', palette=PALETTE, font_scale=1.2,
+              rc={'grid.color': '#e1e0d9', 'axes.edgecolor': '#c3c2b7', 'lines.linewidth': 2})
+
+CELL 5 [markdown]
+### ⏳ **Data Loading**
+
+Five years of hourly weather measurements, 43,800 hours: dew point and temperature (°C) and air pressure (hPa). The task is to forecast all three for the next 50 hours.
+
+CELL 6 [code]
+# Download the dataset once; later runs reuse the local copy
+DATASET_NAME = "air_quality.csv"
+DATASET_ID = "1RQZbTbSsj-rL2Xc960VRge4cDmV0ByNf"
+if not os.path.exists(DATASET_NAME):
+    !gdown -q {DATASET_ID} -O {DATASET_NAME}
+
+# One row per hour, one column per variable
+dataset = pd.read_csv(DATASET_NAME).astype(np.float32)
+TARGET_LABELS = list(dataset.columns)
+print(f"Dataset shape: {dataset.shape}")
+
+CELL 7 [markdown]
+### 🔎 **Exploration and Data Analysis**
+
+CELL 8 [code]
+dataset.head()
+
+CELL 9 [code]
+# Each variable over the five years (left) and over the first two weeks (right)
+fig, axes = plt.subplots(len(TARGET_LABELS), 2, figsize=(16, 8), gridspec_kw={'width_ratios': [3, 1]})
+for row, (colour, column) in enumerate(zip(PALETTE, TARGET_LABELS)):
+    axes[row, 0].plot(dataset[column].values, color=colour, linewidth=0.5)
+    axes[row, 1].plot(dataset[column].values[:24 * 14], color=colour, linewidth=1.2)
+    axes[row, 0].set(ylabel=column)
+axes[0, 0].set_title('Five years')
+axes[0, 1].set_title('First two weeks')
+axes[-1, 0].set_xlabel('Hour')
+axes[-1, 1].set_xlabel('Hour')
+plt.tight_layout()
+plt.show()
+
+CELL 10 [markdown]
+Dew point and temperature follow the seasons over the year and a **daily cycle** within each day; pressure changes more slowly, with the passing of weather fronts.
+
+CELL 11 [markdown]
+### 🔄 **Data Preprocessing**
+
+CELL 12 [code]
+# Chronological split: the last 2,850 hours (about four months) for testing, the 2,850 before for validation
+VAL_SIZE = 2850
+TEST_SIZE = 2850
+train_raw = dataset.iloc[:-VAL_SIZE - TEST_SIZE]
+val_raw = dataset.iloc[-VAL_SIZE - TEST_SIZE:-TEST_SIZE]
+test_raw = dataset.iloc[-TEST_SIZE:]
+
+# Min-max scaling with the statistics of the training period only
+low, high = train_raw.min(), train_raw.max()
+train_data, val_data, test_data = [((part - low) / (high - low)).values.astype(np.float32)
+                                   for part in (train_raw, val_raw, test_raw)]
+print(f"Training set:   {train_data.shape}")
+print(f"Validation set: {val_data.shape}")
+print(f"Test set:       {test_data.shape}")
+
+CELL 13 [code]
+# The three periods of each scaled variable
+fig, axes = plt.subplots(len(TARGET_LABELS), 1, figsize=(16, 7), sharex=True)
+start = 0
+for part, name, colour in zip((train_data, val_data, test_data), ['Training', 'Validation', 'Test'], PALETTE):
+    hours = np.arange(start, start + len(part))
+    for ax, column, values in zip(axes, TARGET_LABELS, part.T):
+        ax.plot(hours, values, color=colour, linewidth=0.5, label=name)
+        ax.set(ylabel=column)
+    start += len(part)
+# Thicker lines in the legend, so that the colours can be told apart
+legend = axes[0].legend(loc='upper left', ncol=3)
+for line in legend.get_lines():
+    line.set_linewidth(3)
+axes[-1].set_xlabel('Hour')
+plt.tight_layout()
+plt.show()
+
+CELL 14 [markdown]
+The networks forecast from **windows**: each input is `WINDOW_SIZE` consecutive hours of the three variables, and its target the `TELESCOPE` hours that follow. Training windows start every `STRIDE` hours; validation and test windows every hour, to evaluate on all of them.
+
+CELL 15 [code]
+def build_sequences(data, window, telescope, stride):
+    """Input windows of `window` hours and the `telescope` hours that follow each, a new pair every `stride` hours."""
+    starts = range(0, len(data) - window - telescope + 1, stride)
+    X = np.stack([data[start:start + window] for start in starts])
+    y = np.stack([data[start + window:start + window + telescope] for start in starts])
+    return X, y
+
+CELL 16 [code]
+# 800 hours of input (about a month), 50 hours to forecast
+WINDOW_SIZE = 800
+TELESCOPE = 50
+STRIDE = 5
+
+X_train, y_train = build_sequences(train_data, WINDOW_SIZE, TELESCOPE, STRIDE)
+X_val, y_val = build_sequences(val_data, WINDOW_SIZE, TELESCOPE, 1)
+X_test, y_test = build_sequences(test_data, WINDOW_SIZE, TELESCOPE, 1)
+print(f"Training windows:   {X_train.shape} -> {y_train.shape}")
+print(f"Validation windows: {X_val.shape} -> {y_val.shape}")
+print(f"Test windows:       {X_test.shape} -> {y_test.shape}")
+
+# The last 800 hours of the dataset: the input for a forecast beyond its end
+future = ((dataset.iloc[-WINDOW_SIZE:] - low) / (high - low)).values.astype(np.float32)[None]
+
+CELL 17 [markdown]
+`plot_forecast` draws the end of an input window, the true continuation and any number of forecasts.
+
+CELL 18 [code]
+def plot_forecast(X, y, forecasts, idx, history=200, title=None):
+    """Last `history` hours of input window `idx`, its true continuation (if given) and the forecasts, one panel per variable."""
+    fig, axes = plt.subplots(len(TARGET_LABELS), 1, figsize=(16, 8), sharex=True)
+    # Input hours up to 0, the forecast origin; forecast hours from 1 on
+    past = np.arange(-history + 1, 1)
+    ahead = np.arange(1, next(iter(forecasts.values())).shape[1] + 1)
+    for i, (ax, column) in enumerate(zip(axes, TARGET_LABELS)):
+        ax.plot(past, X[idx, -history:, i], color='#2b2a26', linewidth=1.2, label='Input')
+        if y is not None:
+            ax.plot(ahead, y[idx, :, i], color='#898781', linewidth=2.5, label='Truth')
+        for colour, (name, forecast) in zip(PALETTE, forecasts.items()):
+            ax.plot(ahead, forecast[idx, :, i], color=colour, linewidth=1.8, label=name)
+        ax.axvline(0, color='#c3c2b7', linewidth=1)
+        ax.set(ylabel=column)
+    axes[0].legend(loc='upper left', ncol=len(forecasts) + 2, fontsize=10)
+    axes[0].set_title(title)
+    axes[-1].set_xlabel('Hours from the forecast origin')
+    plt.tight_layout()
+    plt.show()
+
+CELL 19 [markdown]
+### 📚 **Naive Baselines**
+
+Before training anything: how good are forecasts that need no learning at all? Two classic baselines:
+- **persistence** repeats the last observed values over the whole horizon;
+- **seasonal naive** repeats the last observed day, since hourly weather has a daily period of 24 hours.
+
+Their errors set the bar: a network is useful only if it beats them. The error is the root mean squared error (RMSE) over all hours of the horizon and all three variables, on the scaled data.
+
+CELL 20 [code]
+def persistence(X, telescope):
+    """Repeat the last observed values over the whole horizon."""
+    return np.repeat(X[:, -1:, :], telescope, axis=1)
+
+
+def seasonal_naive(X, telescope, period=24):
+    """Repeat the last observed period (a day of hourly values) over the horizon."""
+    last_period = X[:, -period:, :]
+    return np.concatenate([last_period] * (telescope // period + 1), axis=1)[:, :telescope]
+
+
+def rmse(y_true, y_pred):
+    """Root mean squared error over all windows, hours and variables."""
+    return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))
+
+CELL 21 [code]
+# Validation forecasts of every method, filled in part by part
+val_forecasts = {'Persistence': persistence(X_val, TELESCOPE), 'Seasonal naive': seasonal_naive(X_val, TELESCOPE)}
+for name, forecast in val_forecasts.items():
+    print(f"{name:15s} validation RMSE {rmse(y_val, forecast):.4f}")
+
+# The same validation window is shown for every method
+rng = np.random.default_rng(SEED)
+SHOW = int(rng.integers(len(X_val)))
+plot_forecast(X_val, y_val, val_forecasts, SHOW, title='Naive baselines on a validation window')
+
+CELL 22 [markdown]
+### 🧮 **Hyperparameters**
+
+CELL 23 [code]
+# Shared by the three strategies
+LEARNING_RATE = 1e-3
+EPOCHS = 400
+PATIENCE = 50
+BATCH_SIZE = 128
+
+# Recurrent layers
+RNN_TYPE = 'LSTM'
+HIDDEN_LAYERS = 1
+HIDDEN_SIZE = 256
+
+# Mean squared error as the loss; its square root, the RMSE, as the monitored metric
+criterion = nn.MSELoss()
+
+CELL 24 [markdown]
+### 🧠 **Model Training**
+
+From this lecture on, training uses **automatic mixed precision** (AMP):
+- inside `torch.autocast`, operations that tolerate it, such as matrix multiplications, run in 16-bit floating point, with half the memory and, on GPUs with dedicated hardware, faster; the others stay in 32 bits;
+- 16-bit numbers cannot represent very small values, so small gradients would round to zero. `GradScaler` multiplies the loss by a large factor before the backward pass, and divides the gradients back before the update, skipping it if any gradient overflowed.
+
+On a CPU both are switched off, and training runs in 32 bits as before.
+
+The training loop also becomes a regression loop: the loss is the mean squared error, and `train_one_epoch` and `evaluate` return its square root, the RMSE, in the same units as the scaled data (lower is better). Two more additions:
+- `teacher_forcing`, used by the sequence-to-sequence model of Part 3, which also receives the targets during training;
+- a **learning-rate scheduler**: `ReduceLROnPlateau` divides the learning rate by 10 when the validation RMSE has not improved for a while, to refine the weights with smaller steps.
+
+CELL 25 [markdown]
+`train_one_epoch`: forward pass under autocast, backward pass on the scaled loss, and the RMSE as the result.
+
+CELL 26 [code]
+def train_one_epoch(model, loader, criterion, optimizer, scaler, device, teacher_forcing=None):
+    """Run one training epoch with mixed precision; return the RMSE."""
+    model.train()
+    total_loss = 0.0
+
+    for x, y in loader:
+        x, y = x.to(device), y.to(device)
+
+        # Forward pass in mixed precision (on the GPU only); a sequence-to-sequence model
+        # also receives the targets, for teacher forcing
+        with torch.autocast(device_type=device.type, enabled=device.type == 'cuda'):
+            predictions = model(x) if teacher_forcing is None else model(x, y, teacher_forcing)
+            loss = criterion(predictions, y)
+
+        # Backward pass on the scaled loss; the scaler unscales the gradients before the update
+        optimizer.zero_grad()
+        scaler.scale(loss).backward()
+        scaler.step(optimizer)
+        scaler.update()
+        total_loss += loss.item() * x.size(0)
+
+    return float(np.sqrt(total_loss / len(loader.dataset)))
+
+CELL 27 [markdown]
+`evaluate`: the RMSE on a loader, under autocast as well, without updating the weights.
+
+CELL 28 [code]
+def evaluate(model, loader, criterion, device):
+    """Return the RMSE on a loader, without updating the weights."""
+    model.eval()
+    total_loss = 0.0
+    with torch.no_grad(), torch.autocast(device_type=device.type, enabled=device.type == 'cuda'):
+        for x, y in loader:
+            x, y = x.to(device), y.to(device)
+            total_loss += criterion(model(x), y).item() * x.size(0)
+    return float(np.sqrt(total_loss / len(loader.dataset)))
+
+CELL 29 [markdown]
+The other helpers are collapsed in the next cell: `fit` creates the gradient scaler, monitors the validation RMSE and steps the scheduler, `plot_history` shows the learning rate in its own panel, and `predict` returns the forecasts for an array of windows.
+
+CELL 30 [code]
+# @title Training and evaluation helpers
+
+def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, patience=0, scheduler=None,
+        teacher_forcing=None, verbose=10, live=0, track_parameters=0):
+    """Train a forecaster for up to `epochs` epochs with mixed precision and return the history.
+
+    The monitored metric is the validation RMSE (lower is better). With patience > 0, stop after
+    `patience` epochs without improvement and restore the weights of the best epoch. A scheduler,
+    if given, is stepped on the validation RMSE. Monitoring options as in the previous lectures.
+    """
+    history = {'train_rmse': [], 'val_rmse': [], 'lr': []}
+    if track_parameters:
+        history['parameters'] = {'epochs': [], 'values': {}, 'gradients': {}}
+    best_score, best_state, wait = np.inf, None, 0
+    log, start = [], time.time()
+
+    # Gradient scaler for mixed precision, active only on the GPU
+    scaler = torch.amp.GradScaler(enabled=device.type == 'cuda')
+
+    for epoch in range(1, epochs + 1):
+        train_rmse = train_one_epoch(model, train_loader, criterion, optimizer, scaler, device, teacher_forcing)
+        val_rmse = evaluate(model, val_loader, criterion, device)
+        history['train_rmse'].append(train_rmse)
+        history['val_rmse'].append(val_rmse)
+        history['lr'].append(optimizer.param_groups[0]['lr'])
+        if scheduler is not None:
+            scheduler.step(val_rmse)
+        if track_parameters and (epoch == 1 or epoch % track_parameters == 0):
+            record_parameters(model, history['parameters'], epoch)
+
+        # Keep a copy of the best weights seen so far
+        if val_rmse < best_score:
+            best_score, wait = val_rmse, 0
+            history['best_epoch'] = epoch
+            best_state = copy.deepcopy(model.state_dict())
+        else:
+            wait += 1
+        stop = patience > 0 and wait >= patience
+
+        # Which of the log line and the live plots are due at this epoch
+        last = epoch == epochs or stop
+        line = (f"Epoch {epoch:3d}/{epochs} | Train: rmse {train_rmse:.4f} | Val: rmse {val_rmse:.4f} | "
+                f"lr {history['lr'][-1]:.0e}")
+        log_now = verbose > 0 and (epoch == 1 or epoch % verbose == 0 or last)
+        live_now = live > 0 and (epoch == 1 or epoch % live == 0 or last)
+        if log_now:
+            log.append(line)
+            if not live:
+                print(line)
+
+        # Redraw the plots in place, with the log below ending on the current epoch
+        if live_now:
+            clear_output(wait=True)
+            plot_history(history, max_epochs=epochs)
+            print('\n'.join(log if log_now else log + [line]))
+        if stop:
+            if verbose:
+                print(f"Early stopping at epoch {epoch}")
+            break
+
+    # With early stopping, go back to the weights of the best epoch
+    if patience > 0:
+        model.load_state_dict(best_state)
+    history['seconds'] = time.time() - start
+    if verbose:
+        kept = 'weights restored' if patience > 0 else 'weights of the last epoch kept'
+        print(f"Best epoch {history['best_epoch']} | val rmse {best_score:.4f} ({kept})")
+    return history
+
+
+def plot_history(history, max_epochs=None):
+    """Plot training and validation RMSE and, in a separate panel, the learning rate; mark the best epoch."""
+    fig, axes = plt.subplots(1, 2, figsize=(16, 4.5), gridspec_kw={'width_ratios': [2, 1]})
+    epochs = range(1, len(history['train_rmse']) + 1)
+
+    axes[0].plot(epochs, history['train_rmse'], color=PALETTE[0], label='Training')
+    axes[0].plot(epochs, history['val_rmse'], color=PALETTE[1], label='Validation')
+    axes[1].plot(epochs, history['lr'], color=PALETTE[2], label='Learning rate')
+    for ax in axes:
+        if 'best_epoch' in history:
+            ax.axvline(history['best_epoch'], color='#898781', linestyle='--', linewidth=1, label='Best epoch')
+        ax.set(xlabel='Epoch', xlim=(1, max_epochs or len(epochs)))
+        ax.legend()
+    axes[0].set(title='RMSE')
+    axes[1].set(title='Learning rate', yscale='log')
+
+    plt.tight_layout()
+    plt.show()
+
+
+def predict(model, X, device, batch_size=256):
+    """Forecasts of a model for an array of input windows, computed in batches."""
+    model.eval()
+    with torch.no_grad():
+        return np.concatenate([model(torch.from_numpy(X[i:i + batch_size]).to(device)).float().cpu().numpy()
+                               for i in range(0, len(X), batch_size)])
+
+
+def record_parameters(model, record, epoch, max_values=10_000):
+    """Append the output layer's weights and bias and the gradients of every layer (at most `max_values` each).
+
+    Layers are the linear and recurrent modules, in the order they are defined; the output layer is the last linear one.
+    """
+    layers = [module for module in model.modules() if isinstance(module, (nn.Linear, nn.RNNBase))]
+    output_layer = [module for module in layers if isinstance(module, nn.Linear)][-1]
+
+    def sample(tensor):
+        # Copy, so that later in-place weight updates do not change the stored values; drop inf and NaN
+        tensor = tensor.detach().flatten()
+        tensor = tensor[torch.isfinite(tensor)]
+        return tensor[::max(1, tensor.numel() // max_values)].cpu().numpy().copy()
+
+    record['epochs'].append(epoch)
+    for name, param in (('Output layer weights', output_layer.weight), ('Output layer bias', output_layer.bias)):
+        record['values'].setdefault(name, []).append(sample(param))
+    for i, layer in enumerate(layers, start=1):
+        grad = torch.cat([param.grad.flatten() for param in layer.parameters() if param.grad is not None])
+        record['gradients'].setdefault(f'Layer {i} ({type(layer).__name__})', []).append(sample(grad))
+
+
+def plot_histograms(tensors, epochs, kind='values'):
+    """TensorBoard-style histograms of each tensor over the recorded epochs, the oldest at the back.
+
+    For gradients, exact zeros are left out and the axis covers the central 98% of the values.
+    """
+    ramp = ['#cde2fb', '#0d366b'] if kind == 'values' else ['#fbd6c4', '#7a2a0a']
+    colours = sns.blend_palette(ramp, as_cmap=True)
+    kernel = np.exp(-0.5 * np.linspace(-2, 2, 9) ** 2)
+    fig, axes = plt.subplots(1, len(tensors), figsize=(4.5 * len(tensors), 5), squeeze=False)
+
+    for ax, (name, slices) in zip(axes[0], tensors.items()):
+        if kind == 'gradients':
+            # Exact zeros (neurons inactive on the batch) would dwarf the rest: leave them out
+            slices = [values[values != 0] for values in slices]
+        pooled = np.concatenate(slices)
+        n = len(slices)
+
+        # Values: the full range; gradients: the central 98%, so that a few outliers do not squeeze the plot.
+        # The range is widened by 15% on each side so the smoothed tails are not clipped
+        low, high = (pooled.min(), pooled.max()) if kind == 'values' else np.percentile(pooled, [1, 99])
+        margin = 0.15 * (high - low) + 1e-8
+        bins = np.linspace(low - margin, high + margin, 81)
+        centres = (bins[:-1] + bins[1:]) / 2
+
+        # Histogram of each slice, smoothed with a small Gaussian into a curve
+        counts = np.stack([np.convolve(np.histogram(values, bins)[0], kernel, mode='same') for values in slices])
+        heights = 5 * counts / max(counts.max(), 1)
+
+        # One ridge per slice, from the oldest (top, back) to the newest (bottom, front)
+        for k, height in enumerate(heights):
+            ax.fill_between(centres, n - 1 - k, n - 1 - k + height, facecolor=colours(k / max(1, n - 1)),
+                            edgecolor='white', linewidth=0.6, zorder=k)
+
+        ticks = range(0, n, max(1, round(n / 5)))   # about five evenly spaced epoch labels
+        ax.set_yticks([n - 1 - k for k in ticks], [epochs[k] for k in ticks])
+        ax.yaxis.tick_right()
+        ax.yaxis.set_label_position('right')
+        ax.set(title=name, xlabel='Value' if kind == 'values' else 'Gradient', ylabel='Epoch',
+               xlim=(bins[0], bins[-1]))
+        # A few ticks in scientific notation, so that small gradients stay readable
+        ax.xaxis.set_major_locator(plt.MaxNLocator(5))
+        ax.ticklabel_format(axis='x', style='sci', scilimits=(-2, 3))
+        ax.grid(False)
+
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_parameters(history):
+    """Histograms of the output layer's weights and bias, then of the gradients of every layer."""
+    record = history['parameters']
+    plot_histograms(record['values'], record['epochs'], kind='values')
+    plot_histograms(record['gradients'], record['epochs'], kind='gradients')
+
+CELL 31 [code]
+# Trained models and their histories, one entry per strategy
+models, histories = {}, {}
+
+CELL 32 [markdown]
+## 🧩 **Part 1: Direct Forecasting**
+
+One network forecasts the whole horizon at once: the recurrent layer summarises the 800 input hours in its final hidden state, and a linear layer maps that summary to all 50 × 3 future values.
+
+CELL 33 [code]
+class RecurrentForecaster(nn.Module):
+    """Recurrent layers (RNN, LSTM or GRU), then a linear layer from the last hidden state to the whole forecast."""
+
+    def __init__(self, input_size, hidden_size, num_layers, output_steps, output_features, rnn_type='LSTM'):
+        super().__init__()
+        self.rnn_type, self.output_steps, self.output_features = rnn_type, output_steps, output_features
+        rnn_class = {'RNN': nn.RNN, 'LSTM': nn.LSTM, 'GRU': nn.GRU}[rnn_type]
+        self.rnn = rnn_class(input_size, hidden_size, num_layers, batch_first=True)
+
+        # Output layer: every future value at once
+        self.forecaster = nn.Linear(hidden_size, output_steps * output_features)
+
+    def forward(self, x):
+        # x: (batch, time steps, features); hidden: (layers, batch, hidden size)
+        _, hidden = self.rnn(x)
+        if self.rnn_type == 'LSTM':
+            hidden = hidden[0]   # an LSTM returns (hidden state, cell state)
+        forecast = self.forecaster(hidden[-1])
+        return forecast.view(-1, self.output_steps, self.output_features)
+
+CELL 34 [code]
+# Loaders of the 50-hour windows
+train_loader = DataLoader(TensorDataset(torch.from_numpy(X_train), torch.from_numpy(y_train)),
+                          batch_size=BATCH_SIZE, shuffle=True)
+val_loader = DataLoader(TensorDataset(torch.from_numpy(X_val), torch.from_numpy(y_val)), batch_size=BATCH_SIZE)
+
+torch.manual_seed(SEED)
+direct_model = RecurrentForecaster(len(TARGET_LABELS), HIDDEN_SIZE, HIDDEN_LAYERS, TELESCOPE, len(TARGET_LABELS),
+                                   RNN_TYPE).to(device)
+summary(direct_model, input_size=(BATCH_SIZE, WINDOW_SIZE, len(TARGET_LABELS)))
+
+CELL 35 [code]
+%%time
+optimizer = torch.optim.Adam(direct_model.parameters(), lr=LEARNING_RATE)
+scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, factor=0.1, patience=PATIENCE // 2, min_lr=1e-6)
+history = fit(direct_model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, patience=PATIENCE,
+              scheduler=scheduler, verbose=20, live=5)
+models['Direct'], histories['Direct'] = direct_model, history
+torch.save(direct_model.state_dict(), weights_path('Direct'))
+
+CELL 36 [code]
+val_forecasts['Direct'] = predict(direct_model, X_val, device)
+print(f"Direct validation RMSE {rmse(y_val, val_forecasts['Direct']):.4f}")
+plot_forecast(X_val, y_val, {name: val_forecasts[name] for name in ['Persistence', 'Seasonal naive', 'Direct']},
+              SHOW, title='Direct forecast on the validation window')
+
+CELL 37 [markdown]
+## 🧩 **Part 2: Autoregressive Forecasting**
+
+A network trained to forecast only the next 10 hours, then applied repeatedly: each forecast is appended to the input window, whose oldest 10 hours are dropped, until the 50-hour horizon is covered. Each forecast is shorter and easier, but later steps are built on earlier forecasts, so errors can accumulate.
+
+CELL 38 [code]
+# Training and validation windows with a 10-hour target
+AR_TELESCOPE = 10
+X_train_ar, y_train_ar = build_sequences(train_data, WINDOW_SIZE, AR_TELESCOPE, STRIDE)
+X_val_ar, y_val_ar = build_sequences(val_data, WINDOW_SIZE, AR_TELESCOPE, 1)
+train_loader_ar = DataLoader(TensorDataset(torch.from_numpy(X_train_ar), torch.from_numpy(y_train_ar)),
+                             batch_size=BATCH_SIZE, shuffle=True)
+val_loader_ar = DataLoader(TensorDataset(torch.from_numpy(X_val_ar), torch.from_numpy(y_val_ar)),
+                           batch_size=BATCH_SIZE)
+print(f"Training windows: {X_train_ar.shape} -> {y_train_ar.shape}")
+
+torch.manual_seed(SEED)
+ar_model = RecurrentForecaster(len(TARGET_LABELS), HIDDEN_SIZE, HIDDEN_LAYERS, AR_TELESCOPE, len(TARGET_LABELS),
+                               RNN_TYPE).to(device)
+
+CELL 39 [code]
+%%time
+optimizer = torch.optim.Adam(ar_model.parameters(), lr=LEARNING_RATE)
+scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, factor=0.1, patience=PATIENCE // 2, min_lr=1e-6)
+history = fit(ar_model, train_loader_ar, val_loader_ar, criterion, optimizer, device, EPOCHS, patience=PATIENCE,
+              scheduler=scheduler, verbose=20, live=5)
+models['Autoregressive'], histories['Autoregressive'] = ar_model, history
+torch.save(ar_model.state_dict(), weights_path('Autoregressive'))
+
+CELL 40 [markdown]
+`autoregressive_forecast` feeds the network its own forecasts until the horizon is covered.
+
+CELL 41 [code]
+def autoregressive_forecast(model, X, horizon, device, batch_size=256):
+    """Forecast `horizon` steps by appending the model's forecasts to its input window, again and again."""
+    model.eval()
+    outputs = []
+    with torch.no_grad():
+        for i in range(0, len(X), batch_size):
+            window = torch.from_numpy(X[i:i + batch_size]).to(device)
+            steps = []
+            while sum(step.shape[1] for step in steps) < horizon:
+                step = model(window)
+                steps.append(step)
+                # Slide the window: drop the oldest hours, append the forecast ones
+                window = torch.cat([window[:, step.shape[1]:], step], dim=1)
+            outputs.append(torch.cat(steps, dim=1)[:, :horizon].float().cpu().numpy())
+    return np.concatenate(outputs)
+
+CELL 42 [code]
+# Evaluated on the same 50-hour validation windows as the other methods
+val_forecasts['Autoregressive'] = autoregressive_forecast(ar_model, X_val, TELESCOPE, device)
+print(f"Autoregressive validation RMSE {rmse(y_val, val_forecasts['Autoregressive']):.4f}")
+plot_forecast(X_val, y_val, {name: val_forecasts[name] for name in ['Persistence', 'Seasonal naive', 'Autoregressive']},
+              SHOW, title='Autoregressive forecast on the validation window')
+
+CELL 43 [markdown]
+## 🧩 **Part 3: Sequence-to-Sequence Forecasting with Attention**
+
+<img src="https://ar5iv.labs.arxiv.org/html/1409.0473/assets/rnnsearch.svg" width="300"/>
+
+An **encoder** reads the input window; a **decoder** then produces the forecast one hour at a time, each output becoming the next input. At every step, **attention** lets the decoder look back at the whole encoded window: it scores each input hour against its current state, turns the scores into weights with a softmax, and reads the weighted average of the encoder outputs.
+
+During training, **teacher forcing** feeds the decoder the true value of the previous hour instead of its own forecast, half of the time (`teacher_forcing=0.5`): learning tends to be faster, while the other half keeps the decoder used to its own forecasts, the only thing it has at inference time.
+
+CELL 44 [code]
+class Seq2SeqForecaster(nn.Module):
+    """Recurrent encoder, additive attention, and a recurrent decoder that forecasts one step at a time."""
+
+    def __init__(self, input_size, hidden_size, num_layers, output_steps, output_features, rnn_type='LSTM',
+                 attention_size=64):
+        super().__init__()
+        self.rnn_type, self.output_steps, self.output_features = rnn_type, output_steps, output_features
+        rnn_class = {'RNN': nn.RNN, 'LSTM': nn.LSTM, 'GRU': nn.GRU}[rnn_type]
+        self.encoder = rnn_class(input_size, hidden_size, num_layers, batch_first=True)
+
+        # Additive attention: score = v · tanh(W_keys · encoder output + W_query · decoder state)
+        self.attention_keys = nn.Linear(hidden_size, attention_size)
+        self.attention_query = nn.Linear(hidden_size, attention_size, bias=False)
+        self.attention_score = nn.Linear(attention_size, 1, bias=False)
+
+        # The decoder reads the previous value and the context read by attention
+        self.decoder = rnn_class(output_features + hidden_size, hidden_size, num_layers, batch_first=True)
+
+        # Output layer: the values of one hour
+        self.fc_out = nn.Linear(hidden_size, output_features)
+
+    def forward(self, x, target=None, teacher_forcing=0.0):
+        # Encode the window: one output per input hour, and the final state that starts the decoder
+        encoder_outputs, state = self.encoder(x)
+        keys = self.attention_keys(encoder_outputs)
+
+        decoder_input = x[:, -1:, :self.output_features]   # the last observed values
+        outputs = []
+        for t in range(self.output_steps):
+            # Attention weights over the input hours, from the current decoder state
+            query = (state[0] if self.rnn_type == 'LSTM' else state)[-1]
+            scores = self.attention_score(torch.tanh(keys + self.attention_query(query).unsqueeze(1)))
+            attention = torch.softmax(scores, dim=1)
+            context = (attention * encoder_outputs).sum(dim=1, keepdim=True)
+
+            # One decoder step on the previous value and the context
+            decoder_output, state = self.decoder(torch.cat([decoder_input, context], dim=2), state)
+            prediction = self.fc_out(decoder_output)
+            outputs.append(prediction)
+
+            # Teacher forcing: sometimes the true value, otherwise the forecast, as the next input
+            use_truth = target is not None and torch.rand(1).item() < teacher_forcing
+            decoder_input = target[:, t:t + 1] if use_truth else prediction
+
+        return torch.cat(outputs, dim=1)
+
+CELL 45 [code]
+torch.manual_seed(SEED)
+seq2seq_model = Seq2SeqForecaster(len(TARGET_LABELS), HIDDEN_SIZE, HIDDEN_LAYERS, TELESCOPE, len(TARGET_LABELS),
+                                  RNN_TYPE).to(device)
+# The decoder layers run once per forecast hour: each is listed once, with the shapes of a single step
+summary(seq2seq_model, input_size=(BATCH_SIZE, WINDOW_SIZE, len(TARGET_LABELS)), depth=1,
+        row_settings=('var_names', 'hide_recursive_layers'))
+
+CELL 46 [markdown]
+Unlike the networks so far, the seq2seq model is not a chain of layers: the decoder runs once per forecast hour, and at every step attention reads the encoder outputs again. Its graph is drawn for a model that forecasts only two hours, so that the loop appears twice instead of fifty times: follow the encoder outputs into each attention step, and each forecast back into the decoder.
+
+CELL 47 [code]
+# The same architecture, with a horizon of two hours: the graph unrolls the decoder loop
+draw_graph(Seq2SeqForecaster(len(TARGET_LABELS), HIDDEN_SIZE, HIDDEN_LAYERS, 2, len(TARGET_LABELS), RNN_TYPE),
+           input_size=(1, WINDOW_SIZE, len(TARGET_LABELS)), depth=1).visual_graph
+
+CELL 48 [code]
+%%time
+optimizer = torch.optim.Adam(seq2seq_model.parameters(), lr=LEARNING_RATE)
+scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, factor=0.1, patience=PATIENCE // 2, min_lr=1e-6)
+history = fit(seq2seq_model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, patience=PATIENCE,
+              scheduler=scheduler, teacher_forcing=0.5, verbose=20, live=5)
+models['Seq2seq'], histories['Seq2seq'] = seq2seq_model, history
+torch.save(seq2seq_model.state_dict(), weights_path('Seq2seq'))
+
+CELL 49 [code]
+val_forecasts['Seq2seq'] = predict(seq2seq_model, X_val, device)
+print(f"Seq2seq validation RMSE {rmse(y_val, val_forecasts['Seq2seq']):.4f}")
+plot_forecast(X_val, y_val, {name: val_forecasts[name] for name in ['Persistence', 'Seasonal naive', 'Seq2seq']},
+              SHOW, title='Sequence-to-sequence forecast on the validation window')
+
+CELL 50 [markdown]
+### 📈 **Results Comparison**
+
+All the methods on the validation windows: the overall RMSE, and the RMSE at each hour of the horizon, averaged over the windows and the three variables.
+
+CELL 51 [code]
+def rmse_by_hour(y_true, y_pred):
+    """RMSE at each hour of the horizon, over all windows and variables."""
+    return np.sqrt(np.mean((y_true - y_pred) ** 2, axis=(0, 2)))
+
+
+fig, axes = plt.subplots(1, 2, figsize=(18, 4.8), gridspec_kw={'width_ratios': [3, 2]})
+hours = np.arange(1, TELESCOPE + 1)
+for colour, (name, forecast) in zip(PALETTE, val_forecasts.items()):
+    dashes = '--' if name in ('Persistence', 'Seasonal naive') else '-'
+    axes[0].plot(hours, rmse_by_hour(y_val, forecast), color=colour, linestyle=dashes, label=name)
+axes[0].set(title='Validation RMSE at each forecast hour', xlabel='Forecast hour', ylabel='RMSE')
+axes[0].legend()
+
+# Overall validation RMSE of each method
+overall = {name: rmse(y_val, forecast) for name, forecast in val_forecasts.items()}
+axes[1].barh(list(overall), list(overall.values()), color=PALETTE[:len(overall)], height=0.6)
+for i, value in enumerate(overall.values()):
+    axes[1].text(value, i, f" {value:.4f}", va='center')
+axes[1].invert_yaxis()
+axes[1].set(title='Validation RMSE', xlabel='RMSE', xlim=(0, max(overall.values()) * 1.25))
+axes[1].grid(axis='y', visible=False)
+plt.tight_layout()
+plt.show()
+
+CELL 52 [code]
+plot_forecast(X_val, y_val, val_forecasts, SHOW, title='All the methods on the validation window')
+
+CELL 53 [markdown]
+### 🕹️ **Inference**
+
+Every method on the test windows, the networks loaded from the weights saved after their training, then a forecast beyond the end of the dataset, where no truth is available: the band around the best network on the validation set is its test RMSE at each forecast hour, a rough measure of uncertainty.
+
+CELL 54 [code]
+# The three networks, built again and loaded with the weights saved after their training
+direct_model = RecurrentForecaster(len(TARGET_LABELS), HIDDEN_SIZE, HIDDEN_LAYERS, TELESCOPE, len(TARGET_LABELS),
+                                   RNN_TYPE).to(device)
+ar_model = RecurrentForecaster(len(TARGET_LABELS), HIDDEN_SIZE, HIDDEN_LAYERS, AR_TELESCOPE, len(TARGET_LABELS),
+                               RNN_TYPE).to(device)
+seq2seq_model = Seq2SeqForecaster(len(TARGET_LABELS), HIDDEN_SIZE, HIDDEN_LAYERS, TELESCOPE, len(TARGET_LABELS),
+                                  RNN_TYPE).to(device)
+for name, model in [('Direct', direct_model), ('Autoregressive', ar_model), ('Seq2seq', seq2seq_model)]:
+    model.load_state_dict(torch.load(weights_path(name), map_location=device))
+
+CELL 55 [code]
+# Test forecasts of every method
+test_forecasts = {'Persistence': persistence(X_test, TELESCOPE), 'Seasonal naive': seasonal_naive(X_test, TELESCOPE),
+                  'Direct': predict(direct_model, X_test, device),
+                  'Autoregressive': autoregressive_forecast(ar_model, X_test, TELESCOPE, device),
+                  'Seq2seq': predict(seq2seq_model, X_test, device)}
+pd.DataFrame({'Validation RMSE': {name: rmse(y_val, forecast) for name, forecast in val_forecasts.items()},
+              'Test RMSE': {name: rmse(y_test, forecast) for name, forecast in test_forecasts.items()}}).round(4)
+
+CELL 56 [code]
+# Forecast of the 50 hours after the end of the dataset
+future_forecasts = {'Direct': predict(direct_model, future, device),
+                    'Autoregressive': autoregressive_forecast(ar_model, future, TELESCOPE, device),
+                    'Seq2seq': predict(seq2seq_model, future, device)}
+best_name = min(future_forecasts, key=lambda name: rmse(y_val, val_forecasts[name]))
+
+# Test RMSE of the best network at each forecast hour and for each variable, as an uncertainty band
+band = np.sqrt(np.mean((y_test - test_forecasts[best_name]) ** 2, axis=0))
+
+fig, axes = plt.subplots(len(TARGET_LABELS), 1, figsize=(16, 8), sharex=True)
+hours = np.arange(1, TELESCOPE + 1)
+for i, (ax, column) in enumerate(zip(axes, TARGET_LABELS)):
+    ax.plot(np.arange(-199, 1), future[0, -200:, i], color='#2b2a26', linewidth=1.2, label='Last 200 hours')
+    for colour, (name, forecast) in zip(PALETTE[2:], future_forecasts.items()):
+        ax.plot(hours, forecast[0, :, i], color=colour, linewidth=1.8, label=name)
+    best = future_forecasts[best_name][0, :, i]
+    ax.fill_between(hours, best - band[:, i], best + band[:, i], color=PALETTE[2 + list(future_forecasts).index(best_name)],
+                    alpha=0.2, label=f'{best_name} ± test RMSE')
+    ax.axvline(0, color='#c3c2b7', linewidth=1)
+    ax.set(ylabel=column)
+axes[0].legend(loc='lower left', ncol=5, fontsize=10)
+axes[0].set_title('Forecast beyond the end of the dataset')
+axes[-1].set_xlabel('Hours from the end of the dataset')
+plt.tight_layout()
+plt.show()
+
+CELL 57 [markdown]
+#  
+<img src="https://airlab.deib.polimi.it/wp-content/uploads/2019/07/airlab-logo-new_cropped.png" width="350">
+
+##### Connect with us:
+- <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" width="14"> **LinkedIn:**  [AIRLab Polimi](https://www.linkedin.com/company/airlab-polimi/)
+- <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" width="14"> **Instagram:** [airlab_polimi](https://www.instagram.com/airlab_polimi/)
+
+##### Contributors:
+- **Eugenio Lomurno**: eugenio.lomurno@polimi.it
+- **Alberto Archetti**: alberto.archetti@polimi.it
+- **Roberto Basla**: roberto.basla@polimi.it
+- **Carlo Sgaravatti**: carlo.sgaravatti@polimi.it
+
+```
+   Copyright 2026 Eugenio Lomurno, Alberto Archetti, Roberto Basla, Carlo Sgaravatti
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```

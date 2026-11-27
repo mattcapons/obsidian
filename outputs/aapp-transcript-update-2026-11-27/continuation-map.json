@@ -1,0 +1,15 @@
+{
+  "prior_file": "fourth.txt",
+  "prior_ending_topic": "Indexed gather definition and ideal PRAM complexity, Patterns C pp.6\u201322, with overlap in the next recording.",
+  "continuation_file": "Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt",
+  "continuation_start": "Gather recap, sequential output ownership, and index-driven reads; then shifts, zip/unzip, scatter and subsequent Patterns C topics.",
+  "openmp_part_1": {
+    "2026-11-19": "pp.2\u201332: work/span, architectures, threads, lifecycle, the atomic-task exercise, barrier and mutex introduction",
+    "2026-11-24": "pp.33\u201369: mutex details, condition variables, examples, OpenMP teams/work sharing/data scope",
+    "2026-11-26": "pp.70\u201377: memory model; brief recap overlaps earlier fundamentals"
+  },
+  "openmp_part_2": {
+    "2026-11-26": "pp.2\u201336: runtime/nesting, integration/false sharing, weighted DAG, cancellation, tasks through taskwait/taskgroup"
+  },
+  "not_yet_narrated": "OpenMP Part 2 pp.37\u201365: depend/priority, taskloop, second DAG exercise, SIMD and target offloading; cover from slides plus primary specifications and mark as awaiting speech."
+}

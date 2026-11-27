@@ -1,0 +1,838 @@
+SOURCE: University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 6/Convolutional Neural Networks.ipynb
+METADATA: {"colab": {"provenance": [], "gpuType": "T4"}, "kernelspec": {"name": "python3", "display_name": "Python 3"}, "language_info": {"name": "python"}, "accelerator": "GPU"}
+
+CELL 0 [markdown]
+# **Artificial Neural Networks and Deep Learning**
+
+---
+
+## **Lecture 6: Convolutional Neural Networks**
+
+<img src="https://drive.google.com/uc?export=view&id=1ctmb-z-2rqg7_SVQCYH6uBv5llOs9NGC" width="500"/>
+
+CELL 1 [markdown]
+### 🌐 **Google Drive Connection**
+
+CELL 2 [code]
+from google.colab import drive
+drive.mount("/gdrive")
+current_dir = "/gdrive/My\\ Drive/[2026-2027]\\ AN2DL/Lecture\\ 6"
+%cd $current_dir
+
+CELL 3 [markdown]
+### ⚙️ **Libraries Import**
+
+CELL 4 [code]
+# Install the libraries that are not preinstalled on Colab
+!pip install -q torchinfo torchview
+
+# Set seed for reproducibility
+SEED = 42
+
+import os
+import re
+import copy
+import time
+import random
+import warnings
+from fractions import Fraction
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from IPython.display import clear_output
+from sklearn.datasets import load_sample_image
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+
+import torch
+import torch.nn.functional as F
+from torch import nn
+from torch.utils.data import TensorDataset, DataLoader
+from torchinfo import summary
+from torchview import draw_graph
+import torchvision
+
+# Trained weights are saved in this folder, one file per model
+MODELS_DIR = 'models/Convolutional Neural Networks'
+os.makedirs(MODELS_DIR, exist_ok=True)
+
+
+def weights_path(name):
+    """File where the weights of the model called `name` are saved."""
+    return f"{MODELS_DIR}/{re.sub(r'[^A-Za-z0-9]+', '_', name).strip('_').lower()}.pt"
+
+
+# Seed the Python, NumPy and PyTorch random number generators
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+
+# Use the GPU when available; cuDNN then picks the fastest algorithms for the fixed input sizes
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+torch.backends.cudnn.benchmark = True
+print(f"PyTorch version: {torch.__version__}")
+print(f"Device: {device}")
+
+# Shared plot style: colour-blind-safe palette, light grid
+PALETTE = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948']
+sns.set_theme(style='whitegrid', palette=PALETTE, font_scale=1.2,
+              rc={'grid.color': '#e1e0d9', 'axes.edgecolor': '#c3c2b7', 'lines.linewidth': 2})
+
+CELL 5 [markdown]
+### ⏳ **Data Loading**
+
+CIFAR-10: 50,000 training and 10,000 test images of 32×32 pixels in 10 classes.
+
+CELL 6 [code]
+# Download the dataset once; later runs reuse the local copy
+DATASET_URL = "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz"
+if not os.path.exists('data/cifar-10-batches-py'):
+    !mkdir -p data && wget -q {DATASET_URL} -O data/cifar-10.tar.gz && tar -xzf data/cifar-10.tar.gz -C data
+
+# The files were pickled by an old NumPy, which recent versions warn about while loading them.
+# The arrays are (images, height, width, channels), with values from 0 to 255
+with warnings.catch_warnings():
+    warnings.simplefilter('ignore', np.exceptions.VisibleDeprecationWarning)
+    train_val_set = torchvision.datasets.CIFAR10(root='data', train=True)
+    test_set = torchvision.datasets.CIFAR10(root='data', train=False)
+X_train_val, y_train_val = train_val_set.data, np.array(train_val_set.targets)
+X_test, y_test = test_set.data, np.array(test_set.targets)
+
+class_names = [name.capitalize() for name in train_val_set.classes]
+num_classes = len(class_names)
+print(f"Training and validation images: {X_train_val.shape}, test images: {X_test.shape}")
+
+CELL 7 [markdown]
+### 🔎 **Exploration and Data Analysis**
+
+CELL 8 [code]
+# Two random images of each class
+rng = np.random.default_rng(SEED)
+fig, axes = plt.subplots(2, num_classes, figsize=(18, 4.2))
+for k, name in enumerate(class_names):
+    for row, idx in enumerate(rng.choice(np.flatnonzero(y_train_val == k), 2, replace=False)):
+        axes[row, k].imshow(X_train_val[idx])
+        axes[row, k].axis('off')
+    axes[0, k].set_title(name, fontsize=12)
+plt.tight_layout()
+plt.show()
+
+CELL 9 [code]
+# Images per class: the dataset is balanced, so accuracy is the metric
+pd.Series(y_train_val).map(dict(enumerate(class_names))).value_counts().reindex(class_names).to_frame('Images').T
+
+CELL 10 [markdown]
+### 📚 **What is a Convolution?**
+
+<img src="https://miro.medium.com/v2/format:webp/1*oB3S5yHHhvougJkPXuc8og.gif" width="500">
+
+A **kernel** slides over the input: at each position its values multiply those underneath and the products are summed, giving one value of the output **feature map**.
+
+<img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*LkBTMMY49OTF-I84yESMjQ.png" width="500">
+
+<img src="https://courses.cs.washington.edu/courses/cse446/21au/sections/08/correlation.png" width="400">
+
+Libraries actually compute a cross-correlation: the kernel is not flipped.
+
+<img src="https://miro.medium.com/v2/resize:fit:750/format:webp/0*0Mukvf3OWXtmFJp3" width="350">
+
+**Convolutional layer**: a set of trainable kernels. The **stride** is the step of the kernel, the **padding** a frame of zeros around the input.
+
+<img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*AS6aFoW8sq7kt5vAiP_5bA.png" width="500">
+
+<img src="https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Tq_lyA2uRy4BTBpYlbKTTQ.gif" width="650">
+
+**Pooling layer**: reduces height and width without parameters, taking the maximum or the average over small windows.
+
+<img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*-3-9b0tAakAsdozzhNlEww.png" width="600">
+
+**Flatten layer**: unrolls the last feature maps into a vector for the linear layers.
+
+<img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*IWUxuBpqn2VuV-7Ubr01ng.png" width="500">
+
+CELL 11 [markdown]
+#### **Convolution by Hand**
+
+Famous kernels written by hand and applied with `F.conv2d` to a greyscale photograph: image ∗ kernel = feature map.
+
+CELL 12 [code]
+# A greyscale photograph as a batch of one: (1, 1, 160, 240), values in [0, 1]
+image = torch.tensor(load_sample_image('china.jpg'), dtype=torch.float32).mean(dim=2) / 255
+image = F.interpolate(image[None, None], size=(160, 240), mode='area')
+
+kernels = {
+    'Box blur': torch.full((3, 3), 1 / 9),
+    'Gaussian blur': torch.tensor([[1., 2, 1], [2, 4, 2], [1, 2, 1]]) / 16,
+    'Sharpen': torch.tensor([[0., -1, 0], [-1, 5, -1], [0, -1, 0]]),
+    'Sobel x (vertical edges)': torch.tensor([[-1., 0, 1], [-2, 0, 2], [-1, 0, 1]]),
+    'Sobel y (horizontal edges)': torch.tensor([[-1., -2, -1], [0, 0, 0], [1, 2, 1]]),
+    'Laplacian (all edges)': torch.tensor([[0., 1, 0], [1, -4, 1], [0, 1, 0]]),
+}
+
+fig, axes = plt.subplots(len(kernels), 5, figsize=(13, 2.9 * len(kernels)),
+                         gridspec_kw={'width_ratios': [3, 0.4, 1.9, 0.4, 3]})
+for row, (name, kernel) in zip(axes, kernels.items()):
+    # F.conv2d takes the kernel as (output channels, input channels, height, width)
+    output = F.conv2d(image, kernel[None, None])[0, 0]
+    row[0].imshow(image[0, 0], cmap='gray')
+    row[1].text(0.5, 0.5, '∗', fontsize=34, ha='center', va='center')
+    labels = [[str(Fraction(value).limit_denominator(16)) for value in line] for line in kernel.tolist()]
+    # Grey scale as for the images: 0 in the middle, positive values lighter, negative darker
+    limit = kernel.abs().max().item()
+    sns.heatmap(kernel.numpy(), annot=labels, fmt='', cmap='gray', vmin=-limit, vmax=limit, cbar=False, square=True,
+                linewidths=1.5, linecolor='#898781', annot_kws={'fontsize': 13}, ax=row[2])
+    row[2].set_title(name, fontsize=13)
+    row[3].text(0.5, 0.5, '=', fontsize=30, ha='center', va='center')
+    # Kernels that sum to 1 keep the brightness of the image; those that sum to 0 respond only to changes
+    row[4].imshow(output, cmap='gray', **({'vmin': 0, 'vmax': 1} if kernel.sum() > 0.5 else {}))
+    for ax in row:
+        ax.axis('off')
+axes[0, 0].set_title('Image', fontsize=13)
+axes[0, 4].set_title('Feature map', fontsize=13)
+plt.tight_layout()
+plt.show()
+
+CELL 13 [markdown]
+#### **Output Shape and Parameters**
+
+<div style="font-family: monospace; font-weight: 700; font-size: 1.05em; line-height: 1.8;">
+<em>class</em> torch.nn.<span style="color: #912583;">Conv2d</span>(<em>in_channels</em>, <em>out_channels</em>, <em>kernel_size</em>, <em>stride<span style="font-weight: 400; opacity: 0.75;">=1</span></em>, <em>padding<span style="font-weight: 400; opacity: 0.75;">=0</span></em>, <em>bias<span style="font-weight: 400; opacity: 0.75;">=True</span></em>)
+<a href="https://github.com/pytorch/pytorch/blob/main/torch/nn/modules/conv.py" style="float: right; color: #ee4c2c; text-decoration: underline;">[source]</a>
+</div>
+<div style="background: rgba(128, 128, 128, 0.12); font-weight: 700; padding: 2px 8px; margin-top: 10px;">Parameters:</div>
+<ul>
+<li><strong>in_channels</strong> (<a href="https://docs.python.org/3/library/functions.html#int" style="color: #ee4c2c; text-decoration: underline;"><em>int</em></a>) – Number of channels in the input image</li>
+<li><strong>out_channels</strong> (<a href="https://docs.python.org/3/library/functions.html#int" style="color: #ee4c2c; text-decoration: underline;"><em>int</em></a>) – Number of channels produced by the convolution</li>
+<li><strong>kernel_size</strong> (<a href="https://docs.python.org/3/library/functions.html#int" style="color: #ee4c2c; text-decoration: underline;"><em>int</em></a> <em>or</em> <a href="https://docs.python.org/3/library/stdtypes.html#tuple" style="color: #ee4c2c; text-decoration: underline;"><em>tuple</em></a>) – Size of the convolving kernel</li>
+<li><strong>stride</strong> (<a href="https://docs.python.org/3/library/functions.html#int" style="color: #ee4c2c; text-decoration: underline;"><em>int</em></a> <em>or</em> <a href="https://docs.python.org/3/library/stdtypes.html#tuple" style="color: #ee4c2c; text-decoration: underline;"><em>tuple</em></a><em>, optional</em>) – Stride of the convolution. Default: 1</li>
+<li><strong>padding</strong> (<a href="https://docs.python.org/3/library/functions.html#int" style="color: #ee4c2c; text-decoration: underline;"><em>int</em></a><em>,</em> <a href="https://docs.python.org/3/library/stdtypes.html#tuple" style="color: #ee4c2c; text-decoration: underline;"><em>tuple</em></a> <em>or</em> <a href="https://docs.python.org/3/library/stdtypes.html#str" style="color: #ee4c2c; text-decoration: underline;"><em>str</em></a><em>, optional</em>) – Padding added to all four sides of the input. Default: 0</li>
+<li><strong>bias</strong> (<a href="https://docs.python.org/3/library/functions.html#bool" style="color: #ee4c2c; text-decoration: underline;"><em>bool</em></a><em>, optional</em>) – If <code style="color: #912583; background: rgba(128, 128, 128, 0.12); border: 1px solid rgba(128, 128, 128, 0.3); border-radius: 3px; padding: 0 3px;">True</code>, adds a learnable bias to the output. Default: <code style="color: #912583; background: rgba(128, 128, 128, 0.12); border: 1px solid rgba(128, 128, 128, 0.3); border-radius: 3px; padding: 0 3px;">True</code></li>
+</ul>
+
+**Shape:**
+
+- Input: $(N, C_{in}, H_{in}, W_{in})$
+- Output: $(N, C_{out}, H_{out}, W_{out})$, where
+
+$$H_{out} = \left\lfloor \frac{H_{in} + 2 \times \text{padding}[0] - \text{kernel\_size}[0]}{\text{stride}[0]} + 1 \right\rfloor$$
+
+$$W_{out} = \left\lfloor \frac{W_{in} + 2 \times \text{padding}[1] - \text{kernel\_size}[1]}{\text{stride}[1]} + 1 \right\rfloor$$
+
+**Learnable parameters**, with bias 1 if `True` and 0 otherwise:
+
+$$\text{parameters} = (\text{kernel\_size}[0] \times \text{kernel\_size}[1] \times \text{in\_channels} + \text{bias}) \times \text{out\_channels}$$
+
+CELL 14 [code]
+# One change at a time; the formulas above give output shape and parameters, and PyTorch agrees
+rows = []
+for (in_channels, height, width), out_channels, kernel_size, stride, padding, bias in [
+    ((3, 32, 32), 16, (3, 3), 1, 0, True),
+    ((3, 32, 32), 16, (3, 3), 1, 1, True),
+    ((3, 32, 32), 16, (3, 3), 2, 1, True),
+    ((3, 32, 32), 16, (5, 5), 1, 2, True),
+    ((3, 32, 32), 16, (3, 5), 1, 1, True),
+    ((3, 32, 32), 32, (3, 3), 1, 1, True),
+    ((3, 64, 64), 16, (3, 3), 1, 1, True),
+    ((1, 32, 32), 16, (3, 3), 1, 1, True),
+    ((3, 32, 32), 16, (3, 3), 1, 1, False),
+]:
+    output_shape = (out_channels, (height + 2 * padding - kernel_size[0]) // stride + 1,
+                    (width + 2 * padding - kernel_size[1]) // stride + 1)
+    parameters = (kernel_size[0] * kernel_size[1] * in_channels + bias) * out_channels
+
+    layer = nn.Conv2d(in_channels, out_channels, kernel_size, stride=stride, padding=padding, bias=bias)
+    assert output_shape == tuple(layer(torch.zeros(1, in_channels, height, width)).shape[1:])
+    assert parameters == sum(param.numel() for param in layer.parameters())
+
+    rows.append({'Input shape': (in_channels, height, width), 'out_channels': out_channels, 'kernel_size': kernel_size,
+                 'stride': stride, 'padding': padding, 'bias': bias, 'Output shape': output_shape,
+                 'Parameters': parameters})
+pd.DataFrame(rows)
+
+CELL 15 [markdown]
+### 🔄 **Data Preprocessing**
+
+A stratified tenth of the training images for validation; pixels divided by 255, channels first.
+
+CELL 16 [code]
+X_train, X_val, y_train, y_val = train_test_split(X_train_val, y_train_val, test_size=0.1, random_state=SEED,
+                                                  stratify=y_train_val)
+
+def to_tensor(X):
+    """Images as float tensors in [0, 1], channels first."""
+    return torch.from_numpy(X).permute(0, 3, 1, 2).float() / 255
+
+train_ds = TensorDataset(to_tensor(X_train), torch.from_numpy(y_train))
+val_ds = TensorDataset(to_tensor(X_val), torch.from_numpy(y_val))
+test_ds = TensorDataset(to_tensor(X_test), torch.from_numpy(y_test))
+print(f"Training set:   {len(train_ds)} images")
+print(f"Validation set: {len(val_ds)} images")
+print(f"Test set:       {len(test_ds)} images")
+
+CELL 17 [code]
+# Number of images processed before each weight update
+BATCH_SIZE = 256
+
+# Shuffle only the training data; validation and test keep a fixed order
+train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True)
+val_loader = DataLoader(val_ds, batch_size=BATCH_SIZE)
+test_loader = DataLoader(test_ds, batch_size=BATCH_SIZE)
+
+# Inspect one training batch: (batch, channels, height, width)
+xb, yb = next(iter(train_loader))
+input_shape = tuple(xb.shape[1:])
+print(f"Features batch shape: {xb.shape}")
+print(f"Labels batch shape: {yb.shape}")
+
+CELL 18 [markdown]
+### 🛠️ **Model Building**
+
+#### **Feed-Forward Baseline**
+
+One hidden layer on the flattened image: 3,072 inputs.
+
+CELL 19 [code]
+class FeedForwardClassifier(nn.Module):
+    """Flatten the image, then one hidden layer of `hidden_size` neurons with ReLU and dropout."""
+
+    def __init__(self, input_shape, hidden_size, num_classes, dropout_rate=0.0):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(int(np.prod(input_shape)), hidden_size), nn.ReLU(), nn.Dropout(dropout_rate),
+            # Output layer: one logit per class
+            nn.Linear(hidden_size, num_classes),
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+CELL 20 [markdown]
+#### **Convolutional Neural Network**
+
+A stack of blocks, each with `convs_per_block` 3×3 convolutions and ReLU, then 2×2 max pooling. Each block doubles the filters; flatten, dropout and a linear layer give the logits.
+
+CELL 21 [code]
+class CNN(nn.Module):
+    """`num_blocks` blocks of `convs_per_block` 3×3 convolutions with ReLU and a 2×2 max pooling, then the dense part."""
+
+    def __init__(self, input_shape, num_classes, num_blocks=2, convs_per_block=1, initial_channels=32,
+                 dropout_rate=0.0):
+        super().__init__()
+        layers, channels = [], input_shape[0]
+        for i in range(num_blocks):
+            for _ in range(convs_per_block):
+                layers += [nn.Conv2d(channels, initial_channels * 2 ** i, kernel_size=3, padding=1), nn.ReLU()]
+                channels = initial_channels * 2 ** i
+            layers.append(nn.MaxPool2d(2))
+        self.features = nn.Sequential(*layers)
+
+        # Each block halves height and width: the size of the flattened feature maps
+        side = input_shape[1] // 2 ** num_blocks, input_shape[2] // 2 ** num_blocks
+        self.classifier = nn.Sequential(nn.Flatten(), nn.Dropout(dropout_rate),
+                                        nn.Linear(channels * side[0] * side[1], num_classes))
+
+    def forward(self, x):
+        return self.classifier(self.features(x))
+
+CELL 22 [code]
+# The four experiments: the feed-forward baseline and three CNNs of growing depth.
+# The hidden layer of the baseline is sized to match the parameters of the Deeper CNN
+ARCHITECTURES = {
+    'Feed-forward': dict(hidden_size=100),
+    'Simple CNN': dict(num_blocks=2, convs_per_block=1),
+    'Deeper CNN': dict(num_blocks=3, convs_per_block=2),
+    'Even deeper CNN': dict(num_blocks=4, convs_per_block=2),
+}
+DROPOUT_RATE = 0.2
+
+
+def make_model(name):
+    """Build a fresh model of the named architecture, reseeded so that every run starts alike."""
+    torch.manual_seed(SEED)
+    if name == 'Feed-forward':
+        return FeedForwardClassifier(input_shape, num_classes=num_classes, dropout_rate=DROPOUT_RATE,
+                                     **ARCHITECTURES[name]).to(device)
+    return CNN(input_shape, num_classes, dropout_rate=DROPOUT_RATE, **ARCHITECTURES[name]).to(device)
+
+CELL 23 [code]
+# Parameters of the four architectures
+pd.DataFrame({name: {'Parameters': sum(p.numel() for p in make_model(name).parameters())}
+              for name in ARCHITECTURES}).T
+
+CELL 24 [markdown]
+### 🧮 **Hyperparameters**
+
+CELL 25 [code]
+LEARNING_RATE = 1e-3
+EPOCHS = 150
+
+# Metric monitored on the validation set: the classes are balanced, so the accuracy
+METRIC = 'accuracy'
+
+# Epochs without improvement of the validation metric before early stopping
+PATIENCE = 20
+
+criterion = nn.CrossEntropyLoss()
+
+CELL 26 [markdown]
+### 🧠 **Model Training**
+
+CELL 27 [code]
+# @title Training and evaluation helpers
+
+def score(y_true, y_pred, metric):
+    """Monitored metric: 'accuracy', or 'f1' for the F1 score averaged over the classes (macro)."""
+    if metric == 'accuracy':
+        return accuracy_score(y_true, y_pred)
+    return f1_score(y_true, y_pred, average='macro', zero_division=0)
+
+
+def plot_history(history, max_epochs=None):
+    """Plot training and validation curves of the loss and of the metric, marking the best epoch."""
+    titles = {'loss': 'Loss', 'accuracy': 'Accuracy', 'f1': 'F1 score (macro)'}
+    metrics = [key.removeprefix('train_') for key in history if key.startswith('train_')]
+    fig, axes = plt.subplots(1, len(metrics), figsize=(16, 4.5))
+    epochs = range(1, len(history['train_loss']) + 1)
+
+    for ax, metric in zip(axes, metrics):
+        ax.plot(epochs, history[f'train_{metric}'], color=PALETTE[0], label='Training')
+        ax.plot(epochs, history[f'val_{metric}'], color=PALETTE[1], label='Validation')
+        if 'best_epoch' in history:
+            ax.axvline(history['best_epoch'], color='#898781', linestyle='--', linewidth=1, label='Best epoch')
+        ax.set(title=titles.get(metric, metric), xlabel='Epoch', xlim=(1, max_epochs or len(epochs)))
+        ax.legend()
+
+    plt.tight_layout()
+    plt.show()
+
+
+def predict(model, loader, device):
+    """Return true and predicted labels for every sample in a loader."""
+    model.eval()
+    targets, preds = [], []
+    with torch.no_grad():
+        for x, y in loader:
+            preds.append(model(x.to(device)).argmax(dim=1).cpu())
+            targets.append(y)
+    return torch.cat(targets).numpy(), torch.cat(preds).numpy()
+
+
+def print_metrics(y_true, y_pred):
+    """Print accuracy, the macro precision, recall and F1 score, and the weighted F1 score."""
+    print(f"Accuracy:            {accuracy_score(y_true, y_pred):.4f}")
+    print(f"Precision (macro):   {precision_score(y_true, y_pred, average='macro', zero_division=0):.4f}")
+    print(f"Recall (macro):      {recall_score(y_true, y_pred, average='macro', zero_division=0):.4f}")
+    print(f"F1 score (macro):    {f1_score(y_true, y_pred, average='macro', zero_division=0):.4f}")
+    print(f"F1 score (weighted): {f1_score(y_true, y_pred, average='weighted', zero_division=0):.4f}")
+
+
+def plot_confusion_matrix(y_true, y_pred, class_names, normalize=False, title='Confusion matrix'):
+    """Plot a confusion matrix: rows are true classes, columns predicted classes; `normalize` makes each row sum to 1."""
+    cm = confusion_matrix(y_true, y_pred, labels=range(len(class_names)),
+                          normalize='true' if normalize else None)
+    size = 2 + min(1.1, 7 / len(class_names)) * len(class_names)
+    fig, ax = plt.subplots(figsize=(size + 1, size))
+    sns.heatmap(cm, annot=True, fmt='.2f' if normalize else 'd', cmap='Blues', cbar=False,
+                square=True, xticklabels=class_names, yticklabels=class_names, ax=ax)
+    ax.set(xlabel='Predicted label', ylabel='True label', title=title)
+    plt.setp(ax.get_xticklabels(), rotation=30, ha='right')
+    ax.tick_params(axis='y', rotation=0)
+    plt.tight_layout()
+    plt.show()
+
+
+
+def train_one_epoch(model, loader, criterion, optimizer, scaler, device, metric):
+    """Run one training epoch with mixed precision; return mean loss and the metric."""
+    model.train()
+    total_loss, targets, preds = 0.0, [], []
+    for x, y in loader:
+        x, y = x.to(device), y.to(device)
+
+        # Forward pass in mixed precision (on the GPU only)
+        with torch.autocast(device_type=device.type, enabled=device.type == 'cuda'):
+            logits = model(x)
+            loss = criterion(logits, y)
+
+        # Backward pass on the scaled loss; the scaler unscales the gradients before the update
+        optimizer.zero_grad()
+        scaler.scale(loss).backward()
+        scaler.step(optimizer)
+        scaler.update()
+
+        total_loss += loss.item() * x.size(0)
+        targets.append(y.cpu())
+        preds.append(logits.argmax(dim=1).cpu())
+    return total_loss / len(loader.dataset), score(torch.cat(targets), torch.cat(preds), metric)
+
+
+def evaluate(model, loader, criterion, device, metric):
+    """Return mean loss and the metric on a loader, without updating the weights."""
+    model.eval()
+    total_loss, targets, preds = 0.0, [], []
+    with torch.no_grad(), torch.autocast(device_type=device.type, enabled=device.type == 'cuda'):
+        for x, y in loader:
+            x, y = x.to(device), y.to(device)
+            logits = model(x)
+            total_loss += criterion(logits, y).item() * x.size(0)
+            targets.append(y.cpu())
+            preds.append(logits.argmax(dim=1).cpu())
+    return total_loss / len(loader.dataset), score(torch.cat(targets), torch.cat(preds), metric)
+
+
+def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, metric='accuracy',
+        patience=0, verbose=10, live=0, callback=None):
+    """Train for up to `epochs` epochs with mixed precision and return the history.
+
+    With patience > 0, stop after `patience` epochs without improvement of the validation
+    metric and restore the weights of the best epoch. A log line every `verbose` epochs and live
+    plots every `live` epochs (0 switches them off); `callback(model, epoch)` after every epoch.
+    """
+    history = {'train_loss': [], 'val_loss': [], f'train_{metric}': [], f'val_{metric}': []}
+    best_score, best_state, wait = -np.inf, None, 0
+    log, start = [], time.time()
+
+    # Gradient scaler for mixed precision, active only on the GPU
+    scaler = torch.amp.GradScaler(enabled=device.type == 'cuda')
+
+    for epoch in range(1, epochs + 1):
+        train_loss, train_score = train_one_epoch(model, train_loader, criterion, optimizer, scaler, device, metric)
+        val_loss, val_score = evaluate(model, val_loader, criterion, device, metric)
+        for key, value in zip(history, [train_loss, val_loss, train_score, val_score]):
+            history[key].append(value)
+        if callback is not None:
+            callback(model, epoch)
+
+        # Keep a copy of the best weights seen so far
+        if val_score > best_score:
+            best_score, wait = val_score, 0
+            history['best_epoch'] = epoch
+            best_state = copy.deepcopy(model.state_dict())
+        else:
+            wait += 1
+        stop = patience > 0 and wait >= patience
+
+        # A log line and the live plots are due on the first and the last epoch, and every `verbose` and `live` epochs
+        due = lambda every: every > 0 and (epoch == 1 or epoch % every == 0 or epoch == epochs or stop)
+        if due(verbose):
+            log.append(f"Epoch {epoch:3d}/{epochs} | Train: loss {train_loss:.4f}, {metric} {train_score:.4f} | "
+                       f"Val: loss {val_loss:.4f}, {metric} {val_score:.4f}")
+            if not live:
+                print(log[-1])
+        if due(live):
+            clear_output(wait=True)
+            plot_history(history, max_epochs=epochs)
+            print('\n'.join(log))
+        if stop:
+            if verbose:
+                print(f"Early stopping at epoch {epoch}")
+            break
+
+    # With early stopping, go back to the weights of the best epoch
+    if patience > 0:
+        model.load_state_dict(best_state)
+    history['seconds'] = time.time() - start
+    if verbose:
+        kept = 'weights restored' if patience > 0 else 'weights of the last epoch kept'
+        print(f"Best epoch {history['best_epoch']} | val {metric} {best_score:.4f} ({kept})")
+    return history
+
+
+def predict_proba(model, loader, device):
+    """Return true labels and predicted class probabilities for every sample in a loader."""
+    model.eval()
+    targets, probs = [], []
+    with torch.no_grad(), torch.autocast(device_type=device.type, enabled=device.type == 'cuda'):
+        for x, y in loader:
+            probs.append(torch.softmax(model(x.to(device)).float(), dim=1).cpu())
+            targets.append(y)
+    return torch.cat(targets).numpy(), torch.cat(probs).numpy()
+
+CELL 28 [code]
+# Trained models and their histories, one entry per experiment
+models, histories = {}, {}
+
+CELL 29 [markdown]
+#### **Experiment 1: Feed-Forward Baseline**
+
+About as many parameters as the Deeper CNN.
+
+CELL 30 [code]
+summary(make_model('Feed-forward'), input_size=(BATCH_SIZE, *input_shape))
+
+CELL 31 [code]
+draw_graph(make_model('Feed-forward'), input_size=(1, *input_shape), depth=2).visual_graph
+
+CELL 32 [code]
+%%time
+model = make_model('Feed-forward')
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5)
+models['Feed-forward'], histories['Feed-forward'] = model, history
+torch.save(model.state_dict(), weights_path('Feed-forward'))
+
+CELL 33 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 34 [markdown]
+#### **Experiment 2: Simple CNN**
+
+Two blocks of one convolution: 32 and 64 filters.
+
+CELL 35 [code]
+summary(make_model('Simple CNN'), input_size=(BATCH_SIZE, *input_shape))
+
+CELL 36 [code]
+draw_graph(make_model('Simple CNN'), input_size=(1, *input_shape), depth=2).visual_graph
+
+CELL 37 [code]
+%%time
+model = make_model('Simple CNN')
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5)
+models['Simple CNN'], histories['Simple CNN'] = model, history
+torch.save(model.state_dict(), weights_path('Simple CNN'))
+
+CELL 38 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 39 [markdown]
+#### **Experiment 3: Deeper CNN**
+
+Three blocks of two convolutions: 32, 64 and 128 filters.
+
+CELL 40 [code]
+summary(make_model('Deeper CNN'), input_size=(BATCH_SIZE, *input_shape))
+
+CELL 41 [code]
+draw_graph(make_model('Deeper CNN'), input_size=(1, *input_shape), depth=2).visual_graph
+
+CELL 42 [code]
+%%time
+model = make_model('Deeper CNN')
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5)
+models['Deeper CNN'], histories['Deeper CNN'] = model, history
+torch.save(model.state_dict(), weights_path('Deeper CNN'))
+
+CELL 43 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 44 [markdown]
+#### **Experiment 4: Even Deeper CNN**
+
+Four blocks of two convolutions, up to 256 filters.
+
+CELL 45 [code]
+summary(make_model('Even deeper CNN'), input_size=(BATCH_SIZE, *input_shape))
+
+CELL 46 [code]
+draw_graph(make_model('Even deeper CNN'), input_size=(1, *input_shape), depth=2).visual_graph
+
+CELL 47 [code]
+%%time
+model = make_model('Even deeper CNN')
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5)
+models['Even deeper CNN'], histories['Even deeper CNN'] = model, history
+torch.save(model.state_dict(), weights_path('Even deeper CNN'))
+
+CELL 48 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 49 [markdown]
+### 📈 **Results Comparison**
+
+Validation accuracy, parameters and training time of each model, then the validation curves.
+
+CELL 50 [code]
+# One row per experiment: parameters, epochs, training time and the accuracy of the restored model
+comparison = pd.DataFrame({name: {'Parameters': sum(p.numel() for p in models[name].parameters()),
+                                  'Epochs': len(history['train_loss']),
+                                  'Best epoch': history['best_epoch'],
+                                  'Lowest val loss at epoch': int(np.argmin(history['val_loss'])) + 1,
+                                  'Minutes': history['seconds'] / 60,
+                                  'Validation accuracy': max(history[f'val_{METRIC}'])}
+                           for name, history in histories.items()}).T.astype(float)
+best_name = comparison['Validation accuracy'].idxmax()
+comparison.round({'Minutes': 1, 'Validation accuracy': 4}).astype(
+    {'Parameters': int, 'Epochs': int, 'Best epoch': int, 'Lowest val loss at epoch': int})
+
+CELL 51 [code]
+# Performance, size and cost side by side, models sorted by accuracy: the best in orange, the baseline in grey
+ranked = comparison.sort_values('Validation accuracy', ascending=False)
+colours = [PALETTE[1] if name == best_name else '#b5b3aa' if name == 'Feed-forward' else PALETTE[0]
+           for name in ranked.index]
+panels = [('Validation accuracy', 'Validation accuracy', '{:.3f}'),
+          ('Parameters', 'Parameters (thousands)', '{:.0f}k'),
+          ('Minutes', 'Training time (minutes)', '{:.1f}')]
+
+fig, axes = plt.subplots(1, 3, figsize=(18, 4), sharey=True)
+for ax, (column, title, fmt) in zip(axes, panels):
+    values = ranked[column] / (1000 if column == 'Parameters' else 1)
+    ax.barh(ranked.index, values, color=colours, height=0.6)
+    for i, value in enumerate(values):
+        ax.text(value, i, ' ' + fmt.format(value), va='center', fontsize=11)
+    ax.set(title=title, xlim=(0, values.max() * 1.2))
+    ax.grid(axis='y', visible=False)
+axes[0].invert_yaxis()
+plt.tight_layout()
+plt.show()
+
+CELL 52 [code]
+# Validation curves, one colour per experiment
+fig, axes = plt.subplots(1, 2, figsize=(18, 4.8))
+for colour, (name, history) in zip(PALETTE, histories.items()):
+    epochs = range(1, len(history['val_loss']) + 1)
+    axes[0].plot(epochs, history['val_loss'], color=colour, linewidth=1.5, label=name)
+    axes[1].plot(epochs, history[f'val_{METRIC}'], color=colour, linewidth=1.5, label=name)
+axes[0].set(title='Validation loss', xlabel='Epoch')
+axes[1].set(title='Validation accuracy', xlabel='Epoch')
+axes[1].legend(loc='lower right', fontsize=10)
+plt.tight_layout()
+plt.show()
+print(f"Best experiment on the validation set: {best_name}")
+
+CELL 53 [markdown]
+### 🔬 **Inside the Network**
+
+#### **Learned Filters**
+
+The first-layer filters of the best CNN, as tiny colour images. Compare them with the kernels written by hand.
+
+CELL 54 [code]
+# The best of the three CNNs on the validation set
+cnn_name = comparison.drop(index='Feed-forward')['Validation accuracy'].idxmax()
+cnn = models[cnn_name]
+
+# First convolution: (filters, 3, 3, 3), each filter rescaled to [0, 1] and shown as an RGB image
+filters = cnn.features[0].weight.detach().cpu()
+low, high = filters.amin(dim=(1, 2, 3), keepdim=True), filters.amax(dim=(1, 2, 3), keepdim=True)
+filters = ((filters - low) / (high - low)).permute(0, 2, 3, 1)
+
+fig, axes = plt.subplots(2, len(filters) // 2, figsize=(18, 2.6))
+for ax, kernel in zip(axes.flat, filters):
+    ax.imshow(kernel)
+    ax.axis('off')
+fig.suptitle(f'Filters of the first convolution ({cnn_name})')
+plt.tight_layout()
+plt.show()
+
+CELL 55 [markdown]
+#### **Feature Maps**
+
+The first 8 channels of each block for one validation image: from block to block the maps get smaller and more numerous.
+
+CELL 56 [code]
+# Capture the output of the last ReLU of every block, the layer before each pooling, with forward hooks
+feature_maps, hooks = {}, []
+layers = list(cnn.features)
+last_relus = [layers[k - 1] for k, layer in enumerate(layers) if isinstance(layer, nn.MaxPool2d)]
+for i, relu in enumerate(last_relus, start=1):
+    hooks.append(relu.register_forward_hook(
+        lambda module, inputs, output, i=i: feature_maps.__setitem__(i, output[0].detach().cpu())))
+
+idx = int(rng.integers(len(val_ds)))
+image, label = val_ds[idx]
+cnn.eval()
+with torch.no_grad():
+    probs = torch.softmax(cnn(image[None].to(device)), dim=1)[0].cpu()
+for hook in hooks:
+    hook.remove()
+
+plt.figure(figsize=(2.5, 2.5))
+plt.imshow(image.permute(1, 2, 0))
+plt.axis('off')
+plt.title(f'{class_names[label]} (predicted {class_names[probs.argmax()]}, {probs.max():.2f})', fontsize=11)
+plt.show()
+
+fig, axes = plt.subplots(len(feature_maps), 9, figsize=(18, 2.2 * len(feature_maps)),
+                         gridspec_kw={'width_ratios': [1] * 8 + [0.08]})
+for row, (i, maps) in zip(axes, feature_maps.items()):
+    for ax, fmap in zip(row[:8], maps[:8]):
+        shown = ax.imshow(fmap, cmap='inferno', vmin=0, vmax=maps[:8].max())
+        ax.set_xticks([])
+        ax.set_yticks([])
+    row[0].set_ylabel(f'Block {i}\n{tuple(maps.shape)}', fontsize=11)
+    fig.colorbar(shown, cax=row[8])
+fig.suptitle(f'Feature maps of {cnn_name}')
+plt.tight_layout()
+plt.show()
+
+CELL 57 [markdown]
+### 🕹️ **Inference**
+
+The best experiment on the test set.
+
+CELL 58 [code]
+# The best experiment, built again and loaded with the weights saved after its training
+best_model = make_model(best_name)
+best_model.load_state_dict(torch.load(weights_path(best_name), map_location=device))
+y_true, y_pred = predict(best_model, test_loader, device)
+print(f"Best experiment on the validation set: {best_name}")
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title=f'Confusion matrix (test set, {best_name})')
+
+CELL 59 [markdown]
+#### **The Most Confident Mistakes**
+
+The 16 wrong test predictions with the highest confidence.
+
+CELL 60 [code]
+y_true, probs = predict_proba(best_model, test_loader, device)
+y_pred, confidence = probs.argmax(axis=1), probs.max(axis=1)
+wrong = np.flatnonzero(y_pred != y_true)
+worst = wrong[np.argsort(-confidence[wrong])][:16]
+
+fig, axes = plt.subplots(2, 8, figsize=(18, 6.4))
+for ax, idx in zip(axes.flat, worst):
+    ax.imshow(X_test[idx])
+    ax.set_title(f'{class_names[y_true[idx]]}\n→ {class_names[y_pred[idx]]} ({confidence[idx]:.2f})', fontsize=10)
+    ax.axis('off')
+fig.suptitle('True class → predicted class (probability)')
+plt.tight_layout()
+plt.show()
+
+CELL 61 [markdown]
+#  
+<img src="https://airlab.deib.polimi.it/wp-content/uploads/2019/07/airlab-logo-new_cropped.png" width="350">
+
+##### Connect with us:
+- <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" width="14"> **LinkedIn:**  [AIRLab Polimi](https://www.linkedin.com/company/airlab-polimi/)
+- <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" width="14"> **Instagram:** [airlab_polimi](https://www.instagram.com/airlab_polimi/)
+
+##### Contributors:
+- **Eugenio Lomurno**: eugenio.lomurno@polimi.it
+- **Alberto Archetti**: alberto.archetti@polimi.it
+- **Roberto Basla**: roberto.basla@polimi.it
+- **Carlo Sgaravatti**: carlo.sgaravatti@polimi.it
+
+```
+   Copyright 2026 Eugenio Lomurno, Alberto Archetti, Roberto Basla, Carlo Sgaravatti
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```

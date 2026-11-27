@@ -1,0 +1,431 @@
+{
+  "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/Python Crash Course.ipynb",
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNSJS5JBydqyIau8YP+R7Cb"
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell": 0,
+      "type": "markdown",
+      "source": "# **Introduction to Python Programming**\n\nA comprehensive introduction to Python programming fundamentals. Python is a high-level, interpreted language renowned for its readable syntax and versatility across domains including web development, data science, artificial intelligence, and scientific computing.\n\n## **Key Features:**\n- **Readability**: Clear, English-like syntax promoting maintainable code\n- **Versatility**: Cross-platform compatibility and extensive library ecosystem\n- **Interpreted**: Dynamic execution enabling rapid prototyping and development\n- **Community**: Large, active community providing robust support and resources\n\n*Etymology: Named after Monty Python's Flying Circus, not the serpent.*",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 1,
+      "type": "markdown",
+      "source": "### **Google Colab Connection**\nWorking on Google Colab we need to connect the session to Google Drive to read and write files.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 2,
+      "type": "code",
+      "source": "from google.colab import drive\ndrive.mount('/gdrive')\ncurrent_dir = \"/gdrive/My\\\\ Drive/[2025-2026]\\\\ AN2DL/Crash\\\\ Courses\"\n%cd $current_dir",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 3,
+      "type": "markdown",
+      "source": "## **Section 1: Your First Python Program**\n\nThe traditional introductory program demonstrates basic output functionality using Python's built-in print function.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 4,
+      "type": "code",
+      "source": "# Traditional introductory program demonstrating print function\nprint(\"Hello World\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 5,
+      "type": "markdown",
+      "source": "## **Section 2: Variables and Basic Data Types**\n\nPython's dynamic typing system automatically infers variable types, eliminating explicit declarations. Variables serve as named references to objects in memory.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 6,
+      "type": "code",
+      "source": "# String variable - sequence of Unicode characters\nname = \"Alice\"\n\n# Integer variable - whole number with arbitrary precision\nage = 25\n\n# Float variable - IEEE 754 double-precision floating point\nheight = 1.65\n\n# Boolean variable - logical truth value (True or False)\nis_student = True\n\n# List variable - ordered, mutable collection of elements\nhobbies = [\"reading\", \"cycling\", \"photography\"]",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 7,
+      "type": "markdown",
+      "source": "## **Section 3: String Formatting and Output**\n\nModern Python employs f-string formatting for readable and efficient string interpolation, introduced in Python 3.6.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 8,
+      "type": "code",
+      "source": "# String formatting using f-strings with embedded expressions\nprint(f\"Hello, my name is {name}. I am {age} years old and {height} metres tall.\")\n\n# Conditional expression within f-string formatting\nprint(f\"I am {'a student' if is_student else 'not a student'}.\")\n\n# Method chaining within f-string for list joining\nprint(f\"My hobbies are: {', '.join(hobbies)}.\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 9,
+      "type": "markdown",
+      "source": "## **Section 4: Arithmetic Operations**\n\nPython provides comprehensive arithmetic operators following standard mathematical precedence rules and operator associativity.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 10,
+      "type": "code",
+      "source": "# Multiple assignment using tuple unpacking\nx, y = 10, 3\n\n# Addition operation\nprint(f\"{x} + {y} = {x + y}\")\n\n# Subtraction operation\nprint(f\"{x} - {y} = {x - y}\")\n\n# Multiplication operation\nprint(f\"{x} * {y} = {x * y}\")\n\n# True division - always returns float result\nprint(f\"{x} / {y} = {x / y}\")\n\n# Floor division - returns integer quotient\nprint(f\"{x} // {y} = {x // y}\")\n\n# Modulus operation - returns remainder after division\nprint(f\"{x} % {y} = {x % y}\")\n\n# Exponentiation operation\nprint(f\"{x} ** {y} = {x ** y}\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 11,
+      "type": "markdown",
+      "source": "## **Section 5: Built-in Mathematical Functions**\n\nPython's built-in functions provide optimised implementations for common mathematical operations without requiring module imports.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 12,
+      "type": "code",
+      "source": "# Floating point value for demonstration\npi = 3.14159\nnegative_number = -10\nnumbers = [10, 5, 25, 1]\n\n# Built-in round function with precision specification\nprint(f\"Rounded pi to 2 decimal places: {round(pi, 2)}\")\n\n# Built-in abs function to get the absolute value\nprint(f\"Absolute value of {negative_number}: {abs(negative_number)}\")\n\n# Built-in max function to find the maximum value in a sequence\nprint(f\"Maximum value in {numbers}: {max(numbers)}\")\n\n# Built-in min function to find the minimum value in a sequence\nprint(f\"Minimum value in {numbers}: {min(numbers)}\")\n\n# Using constants from the math module\nimport math\nprint(f\"Value of pi from math module: {math.pi}\")\nprint(f\"Value of e from math module: {math.e}\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 13,
+      "type": "markdown",
+      "source": "## **Section 6: Conditional Statements - Simple If-Else**\n\nConditional statements enable branching program execution based on boolean expression evaluation.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 14,
+      "type": "code",
+      "source": "# Simple conditional execution\nage = 18\n\n# Basic if-else structure for binary decision\nif age >= 18:\n    print(\"You are an adult.\")\nelse:\n    print(\"You are a minor.\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 15,
+      "type": "markdown",
+      "source": "## **Section 7: Multi-way Conditional Statements**\n\nExtended conditional structures handle multiple mutually exclusive conditions using elif clauses.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 16,
+      "type": "code",
+      "source": "# Multi-conditional branching demonstration\nscore = 85\n\n# Cascading conditional evaluation\nif score >= 90:\n    print(\"Excellent! You got an A.\")\nelif score >= 80:\n    print(\"Good job! You got a B.\")\nelif score >= 70:\n    print(\"You got a C.\")\nelse:\n    print(\"You need to improve.\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 17,
+      "type": "markdown",
+      "source": "## **Section 8: While Loops**\n\nWhile loops provide condition-controlled iteration, executing code blocks repeatedly whilst a boolean condition remains true.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 18,
+      "type": "code",
+      "source": "# Counter initialisation for loop control\ncount = 1\n\n# Condition-controlled iteration\nwhile count <= 5:\n    print(\"Count:\", count)\n    # Increment using augmented assignment\n    count += 1",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 19,
+      "type": "markdown",
+      "source": "## **Section 9: For Loops with Sequences**\n\nFor loops enable iteration over sequences, executing code blocks for each element in the iterable object.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 20,
+      "type": "code",
+      "source": "# List creation for iteration demonstration\nfruits = [\"apple\", \"banana\", \"orange\"]\n\n# Sequence iteration using for loop\nfor fruit in fruits:\n    print(\"I like\", fruit)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 21,
+      "type": "markdown",
+      "source": "## **Section 10: Function Definition and Basic Usage**\n\nFunctions encapsulate reusable code blocks, promoting modularity and code organisation through parameterisation and return values.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 22,
+      "type": "code",
+      "source": "# Function definition with parameter and return statement\ndef square(number):\n    return number ** 2\n\n# Function invocation with argument passing\nresult = square(5)\n\n# Output formatting for function result\nprint(\"The square of 5 is:\", result)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 23,
+      "type": "code",
+      "source": "# Function definition with multiple inputs and outputs\ndef calculate_area_perimeter(length, width):\n    \"\"\"Calculates the area and perimeter of a rectangle.\"\"\"\n    area = length * width\n    perimeter = 2 * (length + width)\n    return area, perimeter\n\n# Function invocation and unpacking results\nl = 10\nw = 5\narea_result, perimeter_result = calculate_area_perimeter(l, w)\n\n# Print the results\nprint(f\"The area of the rectangle with length {l} and width {w} is: {area_result}\")\nprint(f\"The perimeter of the rectangle with length {l} and width {w} is: {perimeter_result}\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 24,
+      "type": "markdown",
+      "source": "## **Section 11: List Operations and Methods**\n\nLists provide dynamic, ordered collections with built-in methods for element manipulation and sequence modification.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 25,
+      "type": "code",
+      "source": "# List initialisation with string elements\nfruits = [\"apple\", \"banana\", \"orange\"]\n\n# Zero-based indexing for element access\nprint(\"First fruit:\", fruits[0])\n\n# List append method for element addition\nfruits.append(\"grape\")\nprint(\"Updated fruits list:\", fruits)\n\n# List remove method for element deletion\nfruits.remove(\"banana\")\nprint(\"Final fruits list:\", fruits)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 26,
+      "type": "markdown",
+      "source": "## **Section 12: Dictionary Operations**\n\nDictionaries implement key-value mapping using hash tables, providing efficient lookup and modification operations.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 27,
+      "type": "code",
+      "source": "# Dictionary creation with initial key-value pairs\nperson = {\n    \"name\": \"John Doe\",\n    \"age\": 30,\n    \"occupation\": \"Software Engineer\"\n}\n\n# Dictionary value access using key indexing\nprint(\"Name:\", person[\"name\"])\n\n# Dictionary modification - adding new key-value pair\nperson[\"location\"] = \"New York\"\nprint(\"Updated person dictionary:\", person)\n\n# Dictionary key deletion using del statement\ndel person[\"occupation\"]\nprint(\"Final person dictionary:\", person)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 28,
+      "type": "markdown",
+      "source": "## **Section 13: Built-in Functions for Sequences**\n\nPython's built-in function library provides optimised implementations for common sequence analysis and manipulation operations.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 29,
+      "type": "code",
+      "source": "# Numeric list for built-in function demonstration\nnumbers = [5, 2, 8, 1, 9]\n\n# Length calculation using len() function\nprint(\"Number of elements:\", len(numbers))\n\n# Summation using sum() function\nprint(\"Sum of elements:\", sum(numbers))\n\n# Maximum value identification using max() function\nprint(\"Maximum value:\", max(numbers))\n\n# Minimum value identification using min() function\nprint(\"Minimum value:\", min(numbers))\n\n# Non-destructive sorting using sorted() function\nsorted_numbers = sorted(numbers)\nprint(\"Sorted list:\", sorted_numbers)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 30,
+      "type": "markdown",
+      "source": "## **Section 14: Loop Control Statements - Break**\n\nThe break statement provides immediate loop termination, transferring control to the statement following the loop construct.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 31,
+      "type": "code",
+      "source": "# Loop termination demonstration using break\nprint(\"Numbers until 5 is reached:\")\nfor number in range(10):\n    # Conditional break statement\n    if number == 5:\n        break\n    print(number)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 32,
+      "type": "markdown",
+      "source": "## **Section 15: Loop Control Statements - Continue**\n\nThe continue statement skips remaining loop body execution, proceeding directly to the next iteration.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 33,
+      "type": "code",
+      "source": "# Loop continuation demonstration using continue\nprint(\"Odd numbers only:\")\nfor number in range(10):\n    # Skip even numbers using modulus operation\n    if number % 2 == 0:\n        continue\n    print(number)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 34,
+      "type": "markdown",
+      "source": "## **Section 16: Nested Loop Structures**\n\nNested loops enable multi-dimensional iteration patterns, useful for matrix operations and combinatorial problems.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 35,
+      "type": "code",
+      "source": "# Nested loop demonstration with conditional output\nfor i in range(3):\n    for j in range(2):\n        # Conditional execution within nested structure\n        if i == j:\n            print(\"Matching pair:\", i, j)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 36,
+      "type": "markdown",
+      "source": "## **Section 17: File Opening and Reading**\n\nFile I/O operations enable persistent data storage and retrieval through Python's built-in file handling mechanisms.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 37,
+      "type": "code",
+      "source": "# File path specification for reading operation\nfile_path = \"data.txt\"\n\n# File opening in read mode with explicit closing\ntry:\n    file = open(file_path, \"r\")\n    # Read entire file content into string\n    content = file.read()\n    print(content)\n    # Explicit file closure for resource management\n    file.close()\nexcept FileNotFoundError:\n    print(\"File not found:\", file_path)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 38,
+      "type": "markdown",
+      "source": "## **Section 18: File Writing Operations**\n\nFile writing enables program output persistence through various writing modes and content formatting options.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 39,
+      "type": "code",
+      "source": "# File creation and writing demonstration\ntry:\n    # Open file in write mode (overwrites existing content)\n    file = open(\"output.txt\", \"w\")\n    # Write string content to file\n    file.write(\"Hello, this is a test.\")\n    # Explicit file closure\n    file.close()\n    print(\"File 'output.txt' created successfully\")\nexcept Exception as e:\n    print(\"Error writing file:\", e)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 40,
+      "type": "markdown",
+      "source": "## **Section 19: Context Managers for File Operations**\n\nContext managers provide automatic resource management through the with statement, ensuring proper file closure regardless of exceptions.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 41,
+      "type": "code",
+      "source": "# Context manager demonstration for file reading\ntry:\n    # Automatic resource management using with statement\n    with open(\"data.txt\", \"r\") as file:\n        content = file.read()\n        print(\"File content using context manager:\")\n        print(content)\nexcept FileNotFoundError:\n    print(\"Creating example file for demonstration\")\n    # Context manager for file writing\n    with open(\"example.txt\", \"w\") as file:\n        file.write(\"Example content created by context manager\\n\")\n        file.write(\"Second line of content\\n\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 42,
+      "type": "markdown",
+      "source": "## **Section 20: Module Importing**\n\nPython's import system enables code reuse through module inclusion, providing access to external functionality and standard library features.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 43,
+      "type": "code",
+      "source": "# Standard library module import\nimport math\n\n# Module function usage with namespace qualification\nradius = 5\narea = math.pi * radius ** 2\nprint(f\"Circle area (radius={radius}): {area:.2f}\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 44,
+      "type": "markdown",
+      "source": "## **Section 21: Selective Function Importing**\n\nSelective importing enables direct access to specific functions without namespace qualification, reducing code verbosity.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 45,
+      "type": "code",
+      "source": "# Import specific functions from math module\nfrom math import pi, sqrt\n\n# Direct function access without module prefix\narea_direct = pi * radius ** 2\nprint(f\"Circle area (direct access): {area_direct:.2f}\")\n\n# Square root calculation using imported function\nprint(f\"Square root of 16: {sqrt(16)}\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 46,
+      "type": "markdown",
+      "source": "## **Section 22: Module Aliasing**\n\nModule aliasing provides convenient shorthand references for frequently used modules, particularly beneficial for modules with lengthy names.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 47,
+      "type": "code",
+      "source": "# Module import with alias assignment\nimport math as m\n\n# Module usage through alias\narea_alias = m.pi * radius ** 2\nprint(f\"Circle area (aliased module): {area_alias:.2f}\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 48,
+      "type": "markdown",
+      "source": "## **Section 23: Basic Exception Handling**\n\nException handling prevents program termination from runtime errors, enabling graceful error recovery and user feedback.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 49,
+      "type": "code",
+      "source": "# Basic try-except structure for error handling\ntry:\n    # Intentional error condition for demonstration\n    numerator = 10\n    denominator = 0\n    result = numerator / denominator\n    print(\"Result:\", result)\nexcept ZeroDivisionError:\n    print(\"Error: Cannot divide by zero.\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 50,
+      "type": "markdown",
+      "source": "## **Section 24: Multiple Exception Types**\n\nComprehensive exception handling addresses various error conditions through specific exception type matching and generic catching.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 51,
+      "type": "code",
+      "source": "# Function demonstrating multiple exception handling\ndef safe_divide(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"ZeroDivisionError: Cannot divide by zero\")\n        return None\n    except TypeError:\n        print(\"TypeError: Invalid input types\")\n        return None\n    except Exception as e:\n        # Generic exception catching with error message\n        print(f\"Unexpected error: {e}\")\n        return None\n    else:\n        # Execution when no exception occurs\n        print(f\"Division successful: {result}\")\n        return result\n    finally:\n        # Always executed regardless of exception occurrence\n        print(\"Division operation completed\")\n\n# Normal operation test case\nsafe_divide(10, 2)\n\n# Zero division error test case\nsafe_divide(10, 0)\n\n# Type error test case\nsafe_divide(\"10\", 2)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 52,
+      "type": "markdown",
+      "source": "## **Section 25: Class Definition and Constructor**\n\nObject-oriented programming organises code through class definitions, encapsulating data and behaviour within structured entities.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 53,
+      "type": "code",
+      "source": "# Class definition with constructor method\nclass Dog:\n    # Constructor method for object initialisation\n    def __init__(self, name, age):\n        # Instance attribute assignment\n        self.name = name\n        self.age = age\n\n    # Instance method definition\n    def bark(self):\n        print(\"Woof! Woof!\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 54,
+      "type": "code",
+      "source": "# Object instantiation with constructor arguments\ndog1 = Dog(\"Buddy\", 3)\ndog2 = Dog(\"Max\", 5)\n\n# Instance attribute access\nprint(\"Name:\", dog1.name)\nprint(\"Age:\", dog1.age)\n\n# Instance method invocation\ndog1.bark()",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 55,
+      "type": "markdown",
+      "source": "## **Section 26: Class Inheritance Structure**\n\nInheritance enables code reuse through parent-child class relationships, allowing specialisation whilst maintaining common functionality.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 56,
+      "type": "code",
+      "source": "# Base class definition\nclass Animal:\n    # Parent class constructor\n    def __init__(self, species):\n        self.species = species\n\n    # Method intended for overriding\n    def make_sound(self):\n        pass\n\n# Child class inheriting from Animal\nclass Dog(Animal):\n    # Child class constructor\n    def __init__(self, name, age):\n        # Parent constructor invocation\n        super().__init__(\"Canine\")\n        self.name = name\n        self.age = age\n\n    # Method overriding from parent class\n    def make_sound(self):\n        print(\"Woof! Woof!\")",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 57,
+      "type": "code",
+      "source": "# Object creation using inherited class\ndog = Dog(\"Buddy\", 3)\n\n# Access to inherited attribute from parent class\nprint(\"Species:\", dog.species)\n\n# Invocation of overridden method\ndog.make_sound()",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 58,
+      "type": "markdown",
+      "source": "#  \n<img src=\"https://airlab.deib.polimi.it/wp-content/uploads/2019/07/airlab-logo-new_cropped.png\" width=\"350\">\n\n##### Connect with us:\n- <img src=\"https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg\" width=\"14\"> **LinkedIn:**  [AIRLab Polimi](https://www.linkedin.com/company/airlab-polimi/)\n- <img src=\"https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg\" width=\"14\"> **Instagram:** [airlab_polimi](https://www.instagram.com/airlab_polimi/)\n\n##### Contributors:\n- **Eugenio Lomurno**: eugenio.lomurno@polimi.it\n- **Alberto Archetti**: alberto.archetti@polimi.it\n- **Roberto Basla**: roberto.basla@polimi.it\n- **Carlo Sgaravatti**: carlo.sgaravatti@polimi.it\n\n```\n   Copyright 2026 Eugenio Lomurno, Alberto Archetti, Roberto Basla, Carlo Sgaravatti\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n```",
+      "output_types": [],
+      "image_outputs": 0
+    }
+  ]
+}

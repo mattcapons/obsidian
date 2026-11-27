@@ -12,7 +12,7 @@ The course is organized in two halves. The first-half exam has been taken; its e
 - Put new slide decks in `Slides/` and Buzz lecture exports in `Transcripts/`.
 - Create second-half study notes in `Notes/`, alongside the `First Half/` archive folder.
 - Use the `study-notes` skill via [[AAPP Study Prompt]], with [[Study Configuration|AAPP study configuration]], to produce one logically organized note per deck, integrating lecture explanations, explanatory slide diagrams, and cited external sources.
-- All four supplied decks now have study notes, covering 173 physical PDF pages with 48 explanatory slide figures. Use the reading order below. Available speech is integrated; later transcripts should refine the same notes.
+- All seven supplied decks now have study notes, covering 416 physical PDF pages with 120 explanatory slide figures. Use the reading order below. Available speech is integrated; the final OpenMP sections are marked for later transcript refinement.
 
 | Deck | Study note | Main topics | Transcript coverage |
 |---|---|---|---|
@@ -20,8 +20,11 @@ The course is organized in two halves. The first-half exam has been taken; its e
 | [[02-Parallel Design.pdf\|02 — Design]] | [[Designing Parallel Programs]] | PCAM, decomposition, communication, granularity, mapping and Fibonacci | [[second.txt]] — previous edition |
 | [[03-Patterns-a.pdf\|03a — Patterns A]] | [[Parallel Patterns - Dependencies and Map]] | Dependencies, loop transformations, structured patterns, map, fusion and SAXPY | [[third.txt]] and [[fourth.txt]] — current year |
 | [[03-Patterns-b.pdf\|03b — Patterns B]] | [[Parallel Patterns - Reduce and Scan]] | Reduction, associativity, numerical behavior, prefix scans, tiling and fusion | [[fourth.txt]] — current year; core topics covered |
+| [[03-Patterns-c.pdf\|03c — Patterns C]] | [[Parallel Patterns - Data Movement and Layout]] | Gather/scatter, PageRank push/pull, pack/split/bin, variable output and layouts | [[fourth.txt]] → [[Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt\|17 November]] |
+| [[lecture 16 - OpenMP 1.pdf\|16 — OpenMP 1]] | [[OpenMP - Foundations and POSIX Threads]] | Work/span, threads, lifecycle, synchronization, OpenMP work sharing and memory model | [[Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt\|19 November]], [[Advanced_Algorithms_2026-11-24_transcript.txt\|24 November]], opening of [[Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt\|26 November]] |
+| [[lecture 17 - OpenMP 2.pdf\|17 — OpenMP 2]] | [[OpenMP - Runtime, Tasks and SIMD]] | Runtime/nesting, integral and false sharing, DAGs, cancellation, tasks, SIMD and offloading | [[Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt\|26 November]] through physical page 36; pages 37–65 use slides/specifications |
 
-The curated `first.txt` and `second.txt` excerpts jointly replace **one** missing current-year recording. The current-year speech covers more than one deck: `fourth.txt` continues map and covers the core reduce/scan material. Application details are supplemented from the slides and cited sources. Sorting appears only in the supplied outline; the final spoken indexed-gather extension has no corresponding supplied deck. See [[University/Advanced Algorithms and Parallel Programming/Course Workflow#Second-half notes and source mapping — 2026-11-14|coverage and remaining source gaps]].
+The curated `first.txt` and `second.txt` excerpts jointly replace **one** missing current-year recording. `fourth.txt` finishes map, covers core reduce/scan, and starts gather; the 17 November lecture resumes gather in Patterns C. Patterns C now supplies the previously missing data-movement slides, including stable binning and its radix-sort connection. The 26 November lecture ends after basic task synchronization: OpenMP 2 pages 37–65 still await speech. See [[University/Advanced Algorithms and Parallel Programming/Course Workflow#Transcript continuation and new decks — 2026-11-27|current source mapping and limitations]].
 
 ## First half — archive
 

@@ -1,0 +1,588 @@
+SOURCE: University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/Python Crash Course.ipynb
+METADATA: {"colab": {"provenance": [], "authorship_tag": "ABX9TyNSJS5JBydqyIau8YP+R7Cb"}, "kernelspec": {"name": "python3", "display_name": "Python 3"}, "language_info": {"name": "python"}}
+
+CELL 0 [markdown]
+# **Introduction to Python Programming**
+
+A comprehensive introduction to Python programming fundamentals. Python is a high-level, interpreted language renowned for its readable syntax and versatility across domains including web development, data science, artificial intelligence, and scientific computing.
+
+## **Key Features:**
+- **Readability**: Clear, English-like syntax promoting maintainable code
+- **Versatility**: Cross-platform compatibility and extensive library ecosystem
+- **Interpreted**: Dynamic execution enabling rapid prototyping and development
+- **Community**: Large, active community providing robust support and resources
+
+*Etymology: Named after Monty Python's Flying Circus, not the serpent.*
+
+CELL 1 [markdown]
+### **Google Colab Connection**
+Working on Google Colab we need to connect the session to Google Drive to read and write files.
+
+CELL 2 [code]
+from google.colab import drive
+drive.mount('/gdrive')
+current_dir = "/gdrive/My\\ Drive/[2025-2026]\\ AN2DL/Crash\\ Courses"
+%cd $current_dir
+
+CELL 3 [markdown]
+## **Section 1: Your First Python Program**
+
+The traditional introductory program demonstrates basic output functionality using Python's built-in print function.
+
+CELL 4 [code]
+# Traditional introductory program demonstrating print function
+print("Hello World")
+
+CELL 5 [markdown]
+## **Section 2: Variables and Basic Data Types**
+
+Python's dynamic typing system automatically infers variable types, eliminating explicit declarations. Variables serve as named references to objects in memory.
+
+CELL 6 [code]
+# String variable - sequence of Unicode characters
+name = "Alice"
+
+# Integer variable - whole number with arbitrary precision
+age = 25
+
+# Float variable - IEEE 754 double-precision floating point
+height = 1.65
+
+# Boolean variable - logical truth value (True or False)
+is_student = True
+
+# List variable - ordered, mutable collection of elements
+hobbies = ["reading", "cycling", "photography"]
+
+CELL 7 [markdown]
+## **Section 3: String Formatting and Output**
+
+Modern Python employs f-string formatting for readable and efficient string interpolation, introduced in Python 3.6.
+
+
+CELL 8 [code]
+# String formatting using f-strings with embedded expressions
+print(f"Hello, my name is {name}. I am {age} years old and {height} metres tall.")
+
+# Conditional expression within f-string formatting
+print(f"I am {'a student' if is_student else 'not a student'}.")
+
+# Method chaining within f-string for list joining
+print(f"My hobbies are: {', '.join(hobbies)}.")
+
+CELL 9 [markdown]
+## **Section 4: Arithmetic Operations**
+
+Python provides comprehensive arithmetic operators following standard mathematical precedence rules and operator associativity.
+
+
+CELL 10 [code]
+# Multiple assignment using tuple unpacking
+x, y = 10, 3
+
+# Addition operation
+print(f"{x} + {y} = {x + y}")
+
+# Subtraction operation
+print(f"{x} - {y} = {x - y}")
+
+# Multiplication operation
+print(f"{x} * {y} = {x * y}")
+
+# True division - always returns float result
+print(f"{x} / {y} = {x / y}")
+
+# Floor division - returns integer quotient
+print(f"{x} // {y} = {x // y}")
+
+# Modulus operation - returns remainder after division
+print(f"{x} % {y} = {x % y}")
+
+# Exponentiation operation
+print(f"{x} ** {y} = {x ** y}")
+
+CELL 11 [markdown]
+## **Section 5: Built-in Mathematical Functions**
+
+Python's built-in functions provide optimised implementations for common mathematical operations without requiring module imports.
+
+CELL 12 [code]
+# Floating point value for demonstration
+pi = 3.14159
+negative_number = -10
+numbers = [10, 5, 25, 1]
+
+# Built-in round function with precision specification
+print(f"Rounded pi to 2 decimal places: {round(pi, 2)}")
+
+# Built-in abs function to get the absolute value
+print(f"Absolute value of {negative_number}: {abs(negative_number)}")
+
+# Built-in max function to find the maximum value in a sequence
+print(f"Maximum value in {numbers}: {max(numbers)}")
+
+# Built-in min function to find the minimum value in a sequence
+print(f"Minimum value in {numbers}: {min(numbers)}")
+
+# Using constants from the math module
+import math
+print(f"Value of pi from math module: {math.pi}")
+print(f"Value of e from math module: {math.e}")
+
+CELL 13 [markdown]
+## **Section 6: Conditional Statements - Simple If-Else**
+
+Conditional statements enable branching program execution based on boolean expression evaluation.
+
+CELL 14 [code]
+# Simple conditional execution
+age = 18
+
+# Basic if-else structure for binary decision
+if age >= 18:
+    print("You are an adult.")
+else:
+    print("You are a minor.")
+
+CELL 15 [markdown]
+## **Section 7: Multi-way Conditional Statements**
+
+Extended conditional structures handle multiple mutually exclusive conditions using elif clauses.
+
+CELL 16 [code]
+# Multi-conditional branching demonstration
+score = 85
+
+# Cascading conditional evaluation
+if score >= 90:
+    print("Excellent! You got an A.")
+elif score >= 80:
+    print("Good job! You got a B.")
+elif score >= 70:
+    print("You got a C.")
+else:
+    print("You need to improve.")
+
+CELL 17 [markdown]
+## **Section 8: While Loops**
+
+While loops provide condition-controlled iteration, executing code blocks repeatedly whilst a boolean condition remains true.
+
+CELL 18 [code]
+# Counter initialisation for loop control
+count = 1
+
+# Condition-controlled iteration
+while count <= 5:
+    print("Count:", count)
+    # Increment using augmented assignment
+    count += 1
+
+CELL 19 [markdown]
+## **Section 9: For Loops with Sequences**
+
+For loops enable iteration over sequences, executing code blocks for each element in the iterable object.
+
+CELL 20 [code]
+# List creation for iteration demonstration
+fruits = ["apple", "banana", "orange"]
+
+# Sequence iteration using for loop
+for fruit in fruits:
+    print("I like", fruit)
+
+CELL 21 [markdown]
+## **Section 10: Function Definition and Basic Usage**
+
+Functions encapsulate reusable code blocks, promoting modularity and code organisation through parameterisation and return values.
+
+CELL 22 [code]
+# Function definition with parameter and return statement
+def square(number):
+    return number ** 2
+
+# Function invocation with argument passing
+result = square(5)
+
+# Output formatting for function result
+print("The square of 5 is:", result)
+
+CELL 23 [code]
+# Function definition with multiple inputs and outputs
+def calculate_area_perimeter(length, width):
+    """Calculates the area and perimeter of a rectangle."""
+    area = length * width
+    perimeter = 2 * (length + width)
+    return area, perimeter
+
+# Function invocation and unpacking results
+l = 10
+w = 5
+area_result, perimeter_result = calculate_area_perimeter(l, w)
+
+# Print the results
+print(f"The area of the rectangle with length {l} and width {w} is: {area_result}")
+print(f"The perimeter of the rectangle with length {l} and width {w} is: {perimeter_result}")
+
+CELL 24 [markdown]
+## **Section 11: List Operations and Methods**
+
+Lists provide dynamic, ordered collections with built-in methods for element manipulation and sequence modification.
+
+CELL 25 [code]
+# List initialisation with string elements
+fruits = ["apple", "banana", "orange"]
+
+# Zero-based indexing for element access
+print("First fruit:", fruits[0])
+
+# List append method for element addition
+fruits.append("grape")
+print("Updated fruits list:", fruits)
+
+# List remove method for element deletion
+fruits.remove("banana")
+print("Final fruits list:", fruits)
+
+CELL 26 [markdown]
+## **Section 12: Dictionary Operations**
+
+Dictionaries implement key-value mapping using hash tables, providing efficient lookup and modification operations.
+
+CELL 27 [code]
+# Dictionary creation with initial key-value pairs
+person = {
+    "name": "John Doe",
+    "age": 30,
+    "occupation": "Software Engineer"
+}
+
+# Dictionary value access using key indexing
+print("Name:", person["name"])
+
+# Dictionary modification - adding new key-value pair
+person["location"] = "New York"
+print("Updated person dictionary:", person)
+
+# Dictionary key deletion using del statement
+del person["occupation"]
+print("Final person dictionary:", person)
+
+CELL 28 [markdown]
+## **Section 13: Built-in Functions for Sequences**
+
+Python's built-in function library provides optimised implementations for common sequence analysis and manipulation operations.
+
+CELL 29 [code]
+# Numeric list for built-in function demonstration
+numbers = [5, 2, 8, 1, 9]
+
+# Length calculation using len() function
+print("Number of elements:", len(numbers))
+
+# Summation using sum() function
+print("Sum of elements:", sum(numbers))
+
+# Maximum value identification using max() function
+print("Maximum value:", max(numbers))
+
+# Minimum value identification using min() function
+print("Minimum value:", min(numbers))
+
+# Non-destructive sorting using sorted() function
+sorted_numbers = sorted(numbers)
+print("Sorted list:", sorted_numbers)
+
+CELL 30 [markdown]
+## **Section 14: Loop Control Statements - Break**
+
+The break statement provides immediate loop termination, transferring control to the statement following the loop construct.
+
+CELL 31 [code]
+# Loop termination demonstration using break
+print("Numbers until 5 is reached:")
+for number in range(10):
+    # Conditional break statement
+    if number == 5:
+        break
+    print(number)
+
+CELL 32 [markdown]
+## **Section 15: Loop Control Statements - Continue**
+
+The continue statement skips remaining loop body execution, proceeding directly to the next iteration.
+
+CELL 33 [code]
+# Loop continuation demonstration using continue
+print("Odd numbers only:")
+for number in range(10):
+    # Skip even numbers using modulus operation
+    if number % 2 == 0:
+        continue
+    print(number)
+
+CELL 34 [markdown]
+## **Section 16: Nested Loop Structures**
+
+Nested loops enable multi-dimensional iteration patterns, useful for matrix operations and combinatorial problems.
+
+CELL 35 [code]
+# Nested loop demonstration with conditional output
+for i in range(3):
+    for j in range(2):
+        # Conditional execution within nested structure
+        if i == j:
+            print("Matching pair:", i, j)
+
+CELL 36 [markdown]
+## **Section 17: File Opening and Reading**
+
+File I/O operations enable persistent data storage and retrieval through Python's built-in file handling mechanisms.
+
+CELL 37 [code]
+# File path specification for reading operation
+file_path = "data.txt"
+
+# File opening in read mode with explicit closing
+try:
+    file = open(file_path, "r")
+    # Read entire file content into string
+    content = file.read()
+    print(content)
+    # Explicit file closure for resource management
+    file.close()
+except FileNotFoundError:
+    print("File not found:", file_path)
+
+CELL 38 [markdown]
+## **Section 18: File Writing Operations**
+
+File writing enables program output persistence through various writing modes and content formatting options.
+
+CELL 39 [code]
+# File creation and writing demonstration
+try:
+    # Open file in write mode (overwrites existing content)
+    file = open("output.txt", "w")
+    # Write string content to file
+    file.write("Hello, this is a test.")
+    # Explicit file closure
+    file.close()
+    print("File 'output.txt' created successfully")
+except Exception as e:
+    print("Error writing file:", e)
+
+CELL 40 [markdown]
+## **Section 19: Context Managers for File Operations**
+
+Context managers provide automatic resource management through the with statement, ensuring proper file closure regardless of exceptions.
+
+CELL 41 [code]
+# Context manager demonstration for file reading
+try:
+    # Automatic resource management using with statement
+    with open("data.txt", "r") as file:
+        content = file.read()
+        print("File content using context manager:")
+        print(content)
+except FileNotFoundError:
+    print("Creating example file for demonstration")
+    # Context manager for file writing
+    with open("example.txt", "w") as file:
+        file.write("Example content created by context manager\n")
+        file.write("Second line of content\n")
+
+CELL 42 [markdown]
+## **Section 20: Module Importing**
+
+Python's import system enables code reuse through module inclusion, providing access to external functionality and standard library features.
+
+CELL 43 [code]
+# Standard library module import
+import math
+
+# Module function usage with namespace qualification
+radius = 5
+area = math.pi * radius ** 2
+print(f"Circle area (radius={radius}): {area:.2f}")
+
+CELL 44 [markdown]
+## **Section 21: Selective Function Importing**
+
+Selective importing enables direct access to specific functions without namespace qualification, reducing code verbosity.
+
+CELL 45 [code]
+# Import specific functions from math module
+from math import pi, sqrt
+
+# Direct function access without module prefix
+area_direct = pi * radius ** 2
+print(f"Circle area (direct access): {area_direct:.2f}")
+
+# Square root calculation using imported function
+print(f"Square root of 16: {sqrt(16)}")
+
+CELL 46 [markdown]
+## **Section 22: Module Aliasing**
+
+Module aliasing provides convenient shorthand references for frequently used modules, particularly beneficial for modules with lengthy names.
+
+CELL 47 [code]
+# Module import with alias assignment
+import math as m
+
+# Module usage through alias
+area_alias = m.pi * radius ** 2
+print(f"Circle area (aliased module): {area_alias:.2f}")
+
+CELL 48 [markdown]
+## **Section 23: Basic Exception Handling**
+
+Exception handling prevents program termination from runtime errors, enabling graceful error recovery and user feedback.
+
+CELL 49 [code]
+# Basic try-except structure for error handling
+try:
+    # Intentional error condition for demonstration
+    numerator = 10
+    denominator = 0
+    result = numerator / denominator
+    print("Result:", result)
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero.")
+
+CELL 50 [markdown]
+## **Section 24: Multiple Exception Types**
+
+Comprehensive exception handling addresses various error conditions through specific exception type matching and generic catching.
+
+CELL 51 [code]
+# Function demonstrating multiple exception handling
+def safe_divide(a, b):
+    try:
+        result = a / b
+    except ZeroDivisionError:
+        print("ZeroDivisionError: Cannot divide by zero")
+        return None
+    except TypeError:
+        print("TypeError: Invalid input types")
+        return None
+    except Exception as e:
+        # Generic exception catching with error message
+        print(f"Unexpected error: {e}")
+        return None
+    else:
+        # Execution when no exception occurs
+        print(f"Division successful: {result}")
+        return result
+    finally:
+        # Always executed regardless of exception occurrence
+        print("Division operation completed")
+
+# Normal operation test case
+safe_divide(10, 2)
+
+# Zero division error test case
+safe_divide(10, 0)
+
+# Type error test case
+safe_divide("10", 2)
+
+CELL 52 [markdown]
+## **Section 25: Class Definition and Constructor**
+
+Object-oriented programming organises code through class definitions, encapsulating data and behaviour within structured entities.
+
+CELL 53 [code]
+# Class definition with constructor method
+class Dog:
+    # Constructor method for object initialisation
+    def __init__(self, name, age):
+        # Instance attribute assignment
+        self.name = name
+        self.age = age
+
+    # Instance method definition
+    def bark(self):
+        print("Woof! Woof!")
+
+CELL 54 [code]
+# Object instantiation with constructor arguments
+dog1 = Dog("Buddy", 3)
+dog2 = Dog("Max", 5)
+
+# Instance attribute access
+print("Name:", dog1.name)
+print("Age:", dog1.age)
+
+# Instance method invocation
+dog1.bark()
+
+CELL 55 [markdown]
+## **Section 26: Class Inheritance Structure**
+
+Inheritance enables code reuse through parent-child class relationships, allowing specialisation whilst maintaining common functionality.
+
+CELL 56 [code]
+# Base class definition
+class Animal:
+    # Parent class constructor
+    def __init__(self, species):
+        self.species = species
+
+    # Method intended for overriding
+    def make_sound(self):
+        pass
+
+# Child class inheriting from Animal
+class Dog(Animal):
+    # Child class constructor
+    def __init__(self, name, age):
+        # Parent constructor invocation
+        super().__init__("Canine")
+        self.name = name
+        self.age = age
+
+    # Method overriding from parent class
+    def make_sound(self):
+        print("Woof! Woof!")
+
+CELL 57 [code]
+# Object creation using inherited class
+dog = Dog("Buddy", 3)
+
+# Access to inherited attribute from parent class
+print("Species:", dog.species)
+
+# Invocation of overridden method
+dog.make_sound()
+
+CELL 58 [markdown]
+#  
+<img src="https://airlab.deib.polimi.it/wp-content/uploads/2019/07/airlab-logo-new_cropped.png" width="350">
+
+##### Connect with us:
+- <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" width="14"> **LinkedIn:**  [AIRLab Polimi](https://www.linkedin.com/company/airlab-polimi/)
+- <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" width="14"> **Instagram:** [airlab_polimi](https://www.instagram.com/airlab_polimi/)
+
+##### Contributors:
+- **Eugenio Lomurno**: eugenio.lomurno@polimi.it
+- **Alberto Archetti**: alberto.archetti@polimi.it
+- **Roberto Basla**: roberto.basla@polimi.it
+- **Carlo Sgaravatti**: carlo.sgaravatti@polimi.it
+
+```
+   Copyright 2026 Eugenio Lomurno, Alberto Archetti, Roberto Basla, Carlo Sgaravatti
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```

@@ -1,0 +1,217 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-c.pdf",
+  "source_sha256": "e5177b95e567ec77f37705e66d30427342f3bcc6a6dccf5c5946ac50304b36dd",
+  "page_count": 98,
+  "assets": [
+    {
+      "file": "aapp-h2-data-slide-010.png",
+      "physical_page": 10,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "379750167a1a7307d6b495859fe24f0d88b4da28635a2afab01bf2f50ecc6776"
+    },
+    {
+      "file": "aapp-h2-data-slide-020.png",
+      "physical_page": 20,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "4af3642625c9ce58f2c546a0070cf9f909106c975cb06599eae048d4afae7dbf"
+    },
+    {
+      "file": "aapp-h2-data-slide-024.png",
+      "physical_page": 24,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "6a966542c669b2312533fa57438a497d606e1d51ad473e772ca3614ea77fcbcc"
+    },
+    {
+      "file": "aapp-h2-data-slide-028.png",
+      "physical_page": 28,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "13a2f550993def2df06d46ea71db1b672c9e5195244cdb3ef27ad6ba7843bc9f"
+    },
+    {
+      "file": "aapp-h2-data-slide-032.png",
+      "physical_page": 32,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "56a4d02ddab0608285eb4f66b83b220f7bd18ca147e8b1fda7d77fbbc32cddda"
+    },
+    {
+      "file": "aapp-h2-data-slide-040.png",
+      "physical_page": 40,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "eb0c2740ef724046db3eccbeb6eaabef5cd1f0b850d2f897d8daecfaa81fd57d"
+    },
+    {
+      "file": "aapp-h2-data-slide-042.png",
+      "physical_page": 42,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "b57cdac1bf846ae7340e42d83aaebef33d3f5536b3d963c24598107607e1cd38"
+    },
+    {
+      "file": "aapp-h2-data-slide-048.png",
+      "physical_page": 48,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "30c9b6d2327158bd089563c36f621f23568f207ecadc5b1d56389c8fd43b85ec"
+    },
+    {
+      "file": "aapp-h2-data-slide-049.png",
+      "physical_page": 49,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "764d05455a447b1cce459162e6e5f1a7efa1db9b6296b51341c65fb580cde57a"
+    },
+    {
+      "file": "aapp-h2-data-slide-052.png",
+      "physical_page": 52,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "0ae14d98b5a72078ec13366930d6b1d0e83aa6e79fbc7ce632c9869dcbfbced5"
+    },
+    {
+      "file": "aapp-h2-data-slide-053.png",
+      "physical_page": 53,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "9ff23e79b9969366619bc3f8d1c6fd40cbc0dfaa7fc51904164197f60d93ded6"
+    },
+    {
+      "file": "aapp-h2-data-slide-055.png",
+      "physical_page": 55,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "c51e9c4a15fb1d7002f16ca3e72000ce7f7ff696413a522ed0baa54bd160fc3f"
+    },
+    {
+      "file": "aapp-h2-data-slide-056.png",
+      "physical_page": 56,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "eee7cab381a02fb73eddaa7644aa6f42bcad46001edcb62d5d48cfd2c554f693"
+    },
+    {
+      "file": "aapp-h2-data-slide-058.png",
+      "physical_page": 58,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "d583279b2fd5b83f9c8384f26fdf7b851278b17903947f7dc4d4bc1f6cfabf41"
+    },
+    {
+      "file": "aapp-h2-data-slide-059.png",
+      "physical_page": 59,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "b0c43c1bb1f24e869161c8fc313c676a5ff8000f003ac247c22d6052df64bd1f"
+    },
+    {
+      "file": "aapp-h2-data-slide-060.png",
+      "physical_page": 60,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "ee492366f87698c6ac762f4e6d5036c022cc154bf775db8ecd9c8cc9669455af"
+    },
+    {
+      "file": "aapp-h2-data-slide-065.png",
+      "physical_page": 65,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "23f905a9b604451e2aa4ca6b8fad018fcee42df4872f6ed8d25ed23f524c165f"
+    },
+    {
+      "file": "aapp-h2-data-slide-068.png",
+      "physical_page": 68,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "a5b7d6d7955281b4c905afcc21302bf0385a067d4a79afd979bb0d6112f5ac87"
+    },
+    {
+      "file": "aapp-h2-data-slide-071.png",
+      "physical_page": 71,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "912a6ee0e3c38a32baedefa88e36b066b0219e29df0f5d53bae326c2d6ed0229"
+    },
+    {
+      "file": "aapp-h2-data-slide-075.png",
+      "physical_page": 75,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "e62efda787112eba15c7840c94ae70618861eed6067c06699e0e766491ae314d"
+    },
+    {
+      "file": "aapp-h2-data-slide-076.png",
+      "physical_page": 76,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "2ea0521f1f33d6036011eb766444a29e58dddc0726c9b97fdadfc3792f7307d1"
+    },
+    {
+      "file": "aapp-h2-data-slide-079.png",
+      "physical_page": 79,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "c946b6f18ce9c50807f4c33e4b29bb2f5f9f6529a94ec0a9eeb857141d0818a2"
+    },
+    {
+      "file": "aapp-h2-data-slide-081.png",
+      "physical_page": 81,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "78b88171ba9c8cf8110b08bc37a4cfbf0ace3c39a98c5157b99eaf3c8865788f"
+    },
+    {
+      "file": "aapp-h2-data-slide-084.png",
+      "physical_page": 84,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "4f7d09374c10fdc0229609abf714cfd0d7608fb81fdc9e7e826b5e4073f3039a"
+    },
+    {
+      "file": "aapp-h2-data-slide-089.png",
+      "physical_page": 89,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "1473eb19ab5fe908974a3b977f7313d4aa7cfdb5ccab7605ab209507afe30e23"
+    },
+    {
+      "file": "aapp-h2-data-slide-090.png",
+      "physical_page": 90,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "5853c3c4086789a35ce33b6a4cc79c065c7fb4087f7c236eb40642a9607d78f1"
+    },
+    {
+      "file": "aapp-h2-data-slide-092.png",
+      "physical_page": 92,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "eb0392ccadbdc0ba84008d5094d26c16502a871803e72071eb599537e0c2ac86"
+    },
+    {
+      "file": "aapp-h2-data-slide-093.png",
+      "physical_page": 93,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "340ca6402840c88ae7cb841c2c002f06c284310414e06eb93ea624498cee3190"
+    },
+    {
+      "file": "aapp-h2-data-slide-094.png",
+      "physical_page": 94,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "1ea2c873d53f94855ef57107f05466db260c9d3333f029ca3d4de2c2c8c6c068"
+    },
+    {
+      "file": "aapp-h2-data-slide-096.png",
+      "physical_page": 96,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "c1991d5395ca1cd2659520e4c1de22e7ea2723d3110c1352410dcdb15ee6cc82"
+    }
+  ]
+}

@@ -1,0 +1,803 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/03-Patterns-c.pdf",
+  "source_sha256": "e5177b95e567ec77f37705e66d30427342f3bcc6a6dccf5c5946ac50304b36dd",
+  "page_count": 98,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Parallel Patterns 3rd  part\n095946 - Advanced Algorithms and Parallel Programming\nFabrizio Ferrandi\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione  e Bioingegneria\nfabrizio.ferrandi@polimi.it\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 1
+    },
+    {
+      "physical_page": 2,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n2\nReferences\n❑“Structured Parallel Programming: Patterns for \nEfficient Computation,” Michael McCool,\nArch Robinson, James Reinders,\n1st edition, Morgan Kaufmann,\nISBN: 978-0-12-415993-8, 2012\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 3,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n3\nOutline\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n3\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 4,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n4\nData Movement \n❑Performance is often more limited by data movement \nthan by computation\nTransferring data across memory layers is costly\n• locality is important to minimize data access \ntimes\n• data organization and layout can impact this\nTransferring data across networks can take many \ncycles\n• attempting to minimize the # messages and \noverhead is important\nData movement also costs more in power\n❑For “data intensive” application, it is a good idea to \ndesign the data movement first\nDesign the computation around the data movements\nApplications such as search and sorting are all about \ndata movement and reorganization\n4\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 5,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n5\nParallel Data Reorganization\n❑Remember we are looking to do things in parallel\n❑How to be faster than the sequential algorithm?\n❑Similar consistency issues arise as when dealing \nwith computation parallelism\n❑Here we are concerned more with parallel data \nmovement and management issues\n❑Might involve the creation of additional data \nstructures (e.g., for holding intermediate data)\n5\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 6,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n6\nGather Pattern\n❑Gather pattern creates a (source) collection of data by \nreading from another (input) data collection\nGiven a collection of (ordered) indices\nRead data from the source collection at each index\nWrite data to the output collection in index order\n❑Transfers from source collection to output collection\nElement type of output collection is the same as the \nsource\nShape of the output collection is that of the index \ncollection\n• same dimensionality\n❑Can be considered a combination of map and random \nserial read operations\nEssentially does a number of random reads in \nparallel\n6\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 7,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n7\nGather: Serial Implementation\nSerial implementation of gather in pseudocode\n7\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2258
+    },
+    {
+      "physical_page": 8,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n8\nGather: Serial Implementation\nSerial implementation of gather in pseudocode\nDo you see opportunities for parallelism?\n8\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2258
+    },
+    {
+      "physical_page": 9,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n9\nGather: Serial Implementation\nSerial implementation of gather in pseudocode\nAre there any conflicts that arise?\n9\nParallelize over \nfor loop to \nperform random \nread\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2261
+    },
+    {
+      "physical_page": 10,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n10\nGather: Defined (parallel \nperspective)\n❑Results from the combination of a map with a \nrandom read\n❑Simple pattern, but with many special cases that \nmake the implementation more efficient \n10\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1422
+    },
+    {
+      "physical_page": 11,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n11\nGather: Defined\nGiven a collection of read locations\n❑ \naddress or array indices\n11\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1423
+    },
+    {
+      "physical_page": 12,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n12\nGather: Defined\nGiven a collection of read locations\n❑ address or array indices \nand a source array\n12\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1423
+    },
+    {
+      "physical_page": 13,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n13\nGather: Defined\nGiven a collection of read locations\n❑ address or array indices \nand a source array\ngather all the data from the source array at the \ngiven locations and places them into an output \ncollection\n13\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1423
+    },
+    {
+      "physical_page": 14,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n14\nGather: Defined\nGiven a collection of read locations\n❑ address or array indices\nand a source array\ngather all the data from the source array at the \ngiven locations and places them into an output \ncollection\n14\nWhat value should go into index \n1 of input collection?\n?\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1424
+    },
+    {
+      "physical_page": 15,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n15\nGather: Defined\nGiven a collection of read locations\n❑ address or array indices\nand a source array\ngather all the data from the source array at the \ngiven locations and places them into an output \ncollection\n15\nRead the value at index 1 of \nsource array\n?\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1424
+    },
+    {
+      "physical_page": 16,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n16\nGather: Defined\nGiven a collection of read locations\n❑ address or array indices\nand a source array\ngather all the data from the source array at the \ngiven locations and places them into an output \ncollection\n16\nRead the value at index 5 of \nlocations array\n?\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1425
+    },
+    {
+      "physical_page": 17,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n17\nGather: Defined\nGiven a collection of read locations\n❑ address or array indices\nand a source array\ngather all the data from the source array at the \ngiven locations and places them into an output \ncollection\n17\nMap value stored at index 5 of locations \narray into output collection\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1424
+    },
+    {
+      "physical_page": 18,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n18\nGather: Defined\nGiven a collection of read locations\n❑ address or array indices\nand a source array\ngather all the data from the source array at the \ngiven locations and places them into an output \ncollection\n18\nSequential order\nWhere is the parallelism? \nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1423
+    },
+    {
+      "physical_page": 19,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n19\nQuiz 1\nGiven the following locations and source array, use a \ngather to determine what values should go into the \noutput collection:\n19\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10 11\n1\n9\n6\n9\n3\n?\n?\n?\n?\n?\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 24
+    },
+    {
+      "physical_page": 20,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n20\nQuiz 1\nGiven the following locations and source array, use a \ngather to determine what values should go into the \noutput collection:\n20\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n1\n0\n1\n1\n1\n9\n6\n9\n3\n7\n3\n0\n3\n1\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 29
+    },
+    {
+      "physical_page": 21,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n21\nGather: Array Size\n❑Output data collection has the same number of \nelements as the number of indices in the index \ncollection\nSame dimensionality\n21\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 1424
+    },
+    {
+      "physical_page": 22,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n22\nGather: Array Size\n❑Output data collection has the same number of \nelements as the number of indices in the index \ncollection\n❑Elements of the output collection are the same \ntype as the input data collection\n22\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1424
+    },
+    {
+      "physical_page": 23,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n23\nOutline\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n23\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 24,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n24\nSpecial Case of Gather: Shifts\n❑Moves data to the left or right in memory\n❑Data accesses are offset by fixed distances\n24\nduplicate\nrotate\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1422
+    },
+    {
+      "physical_page": 25,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n25\nMore about Shifts\n❑Regular data movement\n❑Variants from how boundary conditions handled\nRequires “out of bounds” data at edge of the \narray\nOptions: default value, duplicate, rotate\n❑Shifts can be handled efficiently with vector \ninstructions because of regularity\nShift multiple data elements at the same time\n❑Shifts can also take advantage of good data \nlocality\n25\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 26,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n26\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n26\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 27,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n27\nSpecial Case of Gather: Zip\n❑       Function is to interleaves data (like a zipper)\n27\nWhere is the parallelism? \nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1422
+    },
+    {
+      "physical_page": 28,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n28\nZip Example\n❑Given two separate arrays of real parts and \nimaginary parts\n❑Use zip to combine them into a sequence of real \nand imaginary pairs\n28\nArray of Real Parts\nArray of Imaginary Parts\nCombined Sequence of \nReal and Imaginary Parts\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1422
+    },
+    {
+      "physical_page": 29,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n29\nMore about Zip\n❑Can be generalized to more elements\n❑Can zip data of unlike types\n29\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 30,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n30\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n30\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 31,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n31\nSpecial Case of Gather: Unzip\n❑Reverses a zip\n❑Extracts sub-arrays at certain offsets and strides \nfrom an input array\n31\nWhere is the parallelism? \nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1422
+    },
+    {
+      "physical_page": 32,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n32\nUnzip Example\n❑Given a sequence of complex numbers organized \nas pairs\n❑Use unzip to extract real and imaginary parts into \nseparate arrays\n32\nArray of Real Parts\nArray of Imaginary Parts\nCombined Sequence of \nReal and Imaginary Parts\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1422
+    },
+    {
+      "physical_page": 33,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n33\nContents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n33\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 34,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n34\nGather vs. Scatter\nGather\n❑Combination of map \nwith random reads\n❑Read locations provided \nas input\nScatter\n❑Combination of map \nwith random writes\n❑Write locations provided \nas input\n❑Race conditions … Why?\n34\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 35,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n35\nScatter: Serial Implementation\nSerial implementation of scatter in pseudocode\n35\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2511
+    },
+    {
+      "physical_page": 36,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n36\nScatter: Serial Implementation\nSerial implementation of scatter in pseudocode\n36\nParallelize over \nfor loop to \nperform random \nwrite\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2514
+    },
+    {
+      "physical_page": 37,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n37\nScatter: Defined\n❑Results from the combination of a map with a \nrandom write\n❑Writes to the same location are possible\n❑Parallel writes to the same location are collisions\n37\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 38,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n38\nScatter: Defined\nGiven a collection of input data\n38\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1536
+    },
+    {
+      "physical_page": 39,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n39\nScatter: Defined\nGiven a collection of input data\nand a collection of write locations\n39\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1536
+    },
+    {
+      "physical_page": 40,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n40\nScatter: Defined\nGiven a collection of input data\nand a collection of write locations\nscatter data to the output collection\nProblems?\nDoes the output collection have to be larger in size? \n40\nWhere is the parallelism? \nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1538
+    },
+    {
+      "physical_page": 41,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n41\nQuiz 2\nGiven the following locations and source array, what \nvalues should go into the input collection:\n41\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10 11\n2\n4\n1\n5\n5\n0\n4\n2\n1\n2\n1\n4\n?\n?\n?\n?\n?\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 32
+    },
+    {
+      "physical_page": 42,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n42\nQuiz 2\nGiven the following locations and source array, what \nvalues should go into the input collection:\n \n \n \n \n \n \n \n \n*Solution\n42\n3\n7\n0\n1\n4\n0\n0\n4\n5\n3\n1\n0\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n2\n4\n1\n5\n5\n0\n4\n2\n1\n2\n1\n4\n0\n1\n3\n0\n4\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 44
+    },
+    {
+      "physical_page": 43,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n43\nScatter: Race Conditions\nGiven a collection of input data\nand a collection of write locations\nscatter data to the output collection\n43\nRace Condition: Two (or more) values being written to \nthe same location in output collection. Result is undefined \nunless enforce rules. Need rules to resolve collisions!\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1538
+    },
+    {
+      "physical_page": 44,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n44\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n44\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 45,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n45\nCollision Resolution: Atomic Scatter\n❑Non-deterministic approach\n❑Upon collision, one and only one of the values \nwritten to a location will be written in its entirety\n45\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1535
+    },
+    {
+      "physical_page": 46,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n46\nCollision Resolution: Atomic Scatter\n❑Non-deterministic approach\n❑Upon collision, one and only one of the values \nwritten to a location will be written in its entirety\n46\nValues “D” and “E” will collide at \noutput collection index 2\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1536
+    },
+    {
+      "physical_page": 47,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n47\nCollision Resolution: Atomic Scatter\n❑Non-deterministic approach\n❑Upon collision, one and only one of the values \nwritten to a location will be written in its entirety\n❑No rule determines which of the input items will be \nretained\n47\nValues “D” and “E” will collide at output \ncollection index 2\nEither “D”…\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1537
+    },
+    {
+      "physical_page": 48,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n48\nCollision Resolution: Atomic Scatter\n❑Non-deterministic approach\n❑Upon collision, one and only one of the values \nwritten to a location will be written in its entirety\n❑No rule determines which of the input items will be \nretained\n48\nValues “D” and “E” will collide at output \ncollection index 2\nEither “D”… or “E”\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1537
+    },
+    {
+      "physical_page": 49,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n49\nCollision Resolution: Permutation \nScatter\n❑Pattern simply states that collisions are illegal\nOutput is a permutation of the input \n❑Check for collisions in advance\n→ turn scatter into gather\n❑Examples\nFFT scrambling, matrix/image transpose, \nunpacking\n49\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1535
+    },
+    {
+      "physical_page": 50,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n50\nCollision Resolution: Merge Scatter\n❑Associative and commutative operators are \nprovided to merge elements in case of a collision\n50\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2186
+    },
+    {
+      "physical_page": 51,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n51\nCollision Resolution: Merge Scatter\n❑Associative and commutative operators are \nprovided to merge elements in case of a collision\n51\nCollision!\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2190
+    },
+    {
+      "physical_page": 52,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n52\nCollision Resolution: Merge Scatter\n❑Associative and commutative operators are \nprovided to merge elements in case of a collision\n❑Use addition as the merge operator\n❑Both associative and commutative properties are \nrequired since scatters to a particular location \ncould occur in any order\n52\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2188
+    },
+    {
+      "physical_page": 53,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n53\nCollision Resolution: Priority Scatter\n❑Every element in the input array is assigned a \npriority based on its position\n❑Priority is used to decide which element is written \nin case of a collision\n❑Example\n3D graphics rendering\n53\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2186
+    },
+    {
+      "physical_page": 54,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n54\nConverting Scatter to Gather\n❑Scatter is a more expensive than gather\nWriting has cache line consequences\nMay cause additional reading due to cache conflicts\nFalse sharing is a problem that arises\n• writes from different cores go to the same cache \nline\n❑Can avoid problems if addresses are know “in advance”\nAllows optimizations to be applied\nConvert addresses for a scatter into those for a \ngather\nUseful if the same pattern of scatter address will be \nused repeatedly so the cost is amortized\n54\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 55,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n55\nExample: PageRank\n55\nIntroduction to Parallel Computing, University of Oregon, IPCC\nA real push-to-pull conversion in iterative graph processing\nDirected graph: outgoing links\nA\n→\nC\nB\n→\nC\nC\n→\nA, D\nD\n→\nA, B\nEvery PageRank iteration\n1. Send: each page distributes its rank \nto outgoing links.\n2. Aggregate: each destination adds \nincoming contributions.\n3. Repeat: links stay fixed; the ranks \nchange.\nr_next[v] = (1 − d)/N + d × Σ  r[u] / outdeg[u]\nsum over u → v   |   N = 4, d = 0.85, r[u] = 0.25; no dangling pages\n",
+      "embedded_image_count": 10,
+      "vector_drawing_count": 11
+    },
+    {
+      "physical_page": 56,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n56\nPageRank: Scatter (Push)\n56\nIntroduction to Parallel Computing, University of Oregon, IPCC\nOne thread per source page: push contributions to outgoing neighbors.\nPSEUDOCODE  (parallel loops)\nbase = (1 - d) / N\nparallel for u in V:\nr_next[u] = base\nparallel for u in V:\nshare = d * r[u] / outdeg[u]\nfor v in outNbr[u]:\natomic_add(r_next[v], share)\nCollision at C\nA → C\n+0.2125\nB → C\n+0.2125\nsame next[C]\nshared memory address\nr_next[C] = 0.4625\nMerge-scatter: several workers write next[C]; atomic addition prevents lost \nupdates.\n",
+      "embedded_image_count": 9,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 57,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n57\nBuilding the Gather Index\n57\nIntroduction to Parallel Computing, University of Oregon, IPCC\nInvert the fixed graph once: build incoming links from outgoing links.\nPush index: outNbr[u]\nA:  [C]\nB:  [C]\nC:  [A, D]\nD:  [A, B]\n→\ntranspose\nPull index: inNbr[v]\nA:  [C, D]\nB:  [D]\nC:  [A, B]\nD:  [C]\nONE-TIME PREPROCESSING\ninCount = histogram(edge.destinations)\ninPtr   = exclusive_scan(inCount)  // row offsets\ncursor  = copy(inPtr)\nfor each edge (u → v):  inNbr[cursor[v]++] = u\nO(|V| + |E|) work; parallel construction may use atomics, but only during preprocessing.\n",
+      "embedded_image_count": 9,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 58,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n58\nBuilding the Gather Index: 3 Steps\n58\nIntroduction to Parallel Computing, University of Oregon, IPCC\nExample graph: A→C, B→C, C→A, C→D, D→A, D→B  (6 edges)\n1\nHISTOGRAM — count how many edges enter each node\ndest = [C, C, A, D, A, B]\nA\n2\nB\n1\nC\n2\nD\n1\ninCount[v]\n2\nEXCLUSIVE SCAN — compute the beginning of each destination segment\nscan([2,1,2,1]) = [0,2,3,5]\nappend |E| = 6\ninPtr =\nA\n0\nB\n2\nC\n3\nD\n5\nend\n6\n3\nFILL — place each source u in the segment of destination v\ncursor = copy(inPtr[0:4]);    for (u→v): inNbr[cursor[v]++] = u\nA:\nB:\nC:\nD:\ninNbr:\nC\n0\nD\n1\nD\n2\nA\n3\nB\n4\nC\n5\nRead each segment as inNbr[inPtr[v] : inPtr[v+1]]  →  A:[C,D]  B:[D]  C:[A,B]  D:[C]\n",
+      "embedded_image_count": 13,
+      "vector_drawing_count": 30
+    },
+    {
+      "physical_page": 59,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n59\nPageRank: Gather (Pull)\n58\nIntroduction to Parallel Computing, University of Oregon, IPCC\nOne thread per destination: gather contributions and reduce locally.\nPSEUDOCODE  (parallel loops)\nbase = (1 - d) / N\nparallel for v in V:\ntotal = 0\nfor u in inNbr[v]:\ntotal += r[u] / outdeg[u]\nr_next[v] = base + d * total\nGather into C\ninNbr[C] = [A, B]\nr[A]/1 + r[B]/1\n= 0.25 + 0.25 = 0.50\nnext[C] = 0.4625\nNo collisions: worker v alone writes r_next[v]. All other accesses are indexed \nreads.\nSame mathematical PageRank update as push; floating-point summation order may differ.\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 60,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n60\nWhen Does the Conversion Pay Off?\n59\nIntroduction to Parallel Computing, University of Oregon, IPCC\nThe graph is reused across iterations; the inversion cost is amortized.\nPush\nK × atomic scatter over outgoing \nedges\nPull\n1 × invert graph  +  K × gather by row\nTpush = K · Tscatter\nTpull = Tbuild + K · Tgather\nPull is worthwhile if Tbuild < K · (Tscatter − Tgather), with Tgather < Tscatter.\nWhat changes?\n• Repeated atomic writes become local reductions and single-writer outputs.\n• Trade-offs: extra adjacency storage; irregular reads and skewed in-degree can still limit \nspeed.\n",
+      "embedded_image_count": 9,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 61,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n61\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n61\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 62,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n62\nPack: Defined\n❑Used to eliminate \nunused elements from \na collection\n❑Retained elements are \nmoved so they are \ncontiguous in memory\n❑Goal is to improve the \nperformance … How?\n62\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2413
+    },
+    {
+      "physical_page": 63,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n63\nPack Algorithm\n1. Convert input array \nof Booleans into \ninteger 0’s and 1’s\n63\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2414
+    },
+    {
+      "physical_page": 64,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n64\nPack Algorithm\n1. Convert input array \nof Booleans into \ninteger 0’s and 1’s\n2. Exclusive scan of this \narray with the \naddition operation\n64\n0\n0\n1\n2\n2\n2\n3\n4\n0\n+\n+\n+\n+\n+\n+\n+\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2437
+    },
+    {
+      "physical_page": 65,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n65\nPack Algorithm\n1. Convert input array \nof Booleans into \ninteger 0’s and 1’s\n2. Exclusive scan of this \narray with the \naddition operation\n3. Write values to \noutput array based \non offsets\n65\n0\n0\n1\n2\n2\n2\n3\n4\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2422
+    },
+    {
+      "physical_page": 66,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n66\nParallel implementation of Pack\nInitialMask:  01100111\nDataInput:    BCFGH\nExScanOf1:    00122234\nif(InitialMask[i])\n  out[ExScanOf1[i]]= DataInput[i];\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 2413
+    },
+    {
+      "physical_page": 67,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n67\nUnpack: Defined\n❑Inverse of pack \noperation\n❑Given the same data \non which elements \nwere kept and which \nwere discarded, \nspread elements \nback in their original \nlocations\n67\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1100
+    },
+    {
+      "physical_page": 68,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n68\nParallel implementation of Unpack\nInitialMask:  01100111\nDataInput:    BCFGH\nExScanOf1:    00122234\nif(InitialMask[i])\n  out[i]= DataInput[ExScanOf1[i]];\nelse\n  out[i]= defaultValue;\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1100
+    },
+    {
+      "physical_page": 69,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n69\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n69\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 70,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n70\nGeneralization of Pack: Split\n❑Generalization of pack \npattern\n❑Elements are moved \nto upper or lower half \nof output collection \nbased on some state\n❑Does not lose \ninformation like pack\n70\nUpper half of output \ncollection: values equal to 0\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1107
+    },
+    {
+      "physical_page": 71,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n71\nGeneralization of Pack: Split\n❑Generalization of pack \npattern\n❑Elements are moved \nto upper or lower half \nof output collection \nbased on some state\n❑Does not lose \ninformation like pack\n71\nLower half of output \ncollection: values equal to 1\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1105
+    },
+    {
+      "physical_page": 72,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n72\nParallel implementation of Split\nInitialMask:  10011000\nDataInput:    ABCDEFGH\nExScanOf0:    00122234\nExScanOf1:    01112333\nLastOf0 = ExScanOf0[last]+1;\nif(InitialMask[i])\n  out[ExScanOf1[i]+ LastOf0]= DataInput[i];\nelse\n  out[ExScanOf0[i]]= DataInput[i];\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1100
+    },
+    {
+      "physical_page": 73,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n73\nParallel implementation of Split 2\nInitialMask:  10011000\nDataInput:    ABCDEFGH\nExScanOf0:    00122234\ni:            01234567\nLastOf0 = ExScanOf0[last]+1;\nif(InitialMask[i])\n  out[i-ExScanOf0[i]+ LastOf0]= DataInput[i];\nelse\n  out[ExScanOf0[i]]= DataInput[i];\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1100
+    },
+    {
+      "physical_page": 74,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n74\nGeneralization of Pack: Unsplit\n❑Inverse of split\n❑Creates output \ncollection based on \noriginal input \ncollection\n74\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1101
+    },
+    {
+      "physical_page": 75,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n75\nParallel implementation of Unsplit\nInitialMask:  10011000\nDataInput:    BCFGHADE\nExScanOf0:    00122234\nExScanOf1:    01112333\nLastOf0 = ExScanOf0[last]+1;\nif(InitialMask[i])\n  out[i]= DataInput[ExScanOf1[i]+ LastOf0];\nelse\n  out[i]= DataInput[ExScanOf0[i]];\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1100
+    },
+    {
+      "physical_page": 76,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n76\nGeneralization of Pack: Bin\n❑Generalized split to \nsupport more \ncategories (>2)\n❑Examples\nRadix sort\nPattern \nclassification\n76\n4 different categories = 4 bins\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 10,
+      "vector_drawing_count": 2541
+    },
+    {
+      "physical_page": 77,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n77\nParallel implementation of Bin – Multiple Scans\nInput:  ABCDEFGH\nBin: 20133112\n// one exclusive scan per bin\nExScanOf[0]:  00111111\nExScanOf[1]:  00011123\nExScanOf[2]:  01111111\nExScanOf[3]:  00001222\n// prev. bin sizes + last scan element -> bin size\nOffsetOf[0] = 0;\nOffsetOf[1] = ExScanOf[0][last]+(Bin[last]==0?1:0);\nOffsetOf[2] = OffsetOf[1]+\n      \nExScanOf[1][last]+(Bin[last]==1?1:0);\nOffsetOf[3] = OffsetOf[2]+\n      \nExScanOf[2][last]+(Bin[last]==2?1:0);\n// scatter each element to its bin\nOut[ExScanOf[Bin[i]][i]+OffsetOf[Bin[i]]]= Input[i];\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2533
+    },
+    {
+      "physical_page": 78,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n78\nParallel implementation of Bin – Sort by Key\nInput:  ABCDEFGH\nBin:  20133112\n// virtually interpret each input and bin as a pair\nInputPairs: (2,A)(0,B)(1,C)(3,D)(3,E)(1,F)(1,G)(2,H)\n// sort inputs by key (bin)\n// - preserve internal bin order: stable sort by bin only\n// - internally sorted bins: sort by pairs lexicographically\nSortedPairs: (0,B)(1,C)(1,F)(1,G)(2,A)(2,H)(3,D)(3,E)\n// discarding bins, the pattern is complete\nOut:  BCFGAHDE\n1\n0\n1\n1\n2\n2\n3\n3\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 5072
+    },
+    {
+      "physical_page": 79,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n79\nParallel implementation of Bin – Which is Better?\n•\nHardware :\nNVIDIA A100-SXM4-\n40GB\n•\nSIZE :\namount [GiB] of \nmemory allocated \nfor the array of \nint32s to bin\n•\nK : number of bins\n| SIZE | K | scans [ms] |  sort [ms] |\n| ---- | --- | ------------ | ------------ |\n| 1.0 | 2 |   6.312960 |  12.408800 |\n| 2.0 | 2 |  12.815360 |  23.848961 |\n| 3.0 | 2 |  18.957312 |  35.225601 |\n| 4.0 | 2 |  25.231359 |  46.744576 |\n| 5.0 | 2 |     OOM |     OOM |\n| 1.0 | 3 |   8.346624 |  13.239296 |\n| 2.0 | 3 |  17.096704 |  25.428991 |\n| 3.0 | 3 |  25.315329 |  37.542912 |\n| 4.0 | 3 |  33.512447 |  49.816574 |\n| 1.0 | 4 |  10.435584 |  14.054400 |\n| 2.0 | 4 |  21.314560 |  26.914816 |\n| 3.0 | 4 |  31.436800 |  39.845886 |\n| 4.0 | 4 |     OOM |     OOM |\n| 1.0 | 5 |  12.476416 |  14.696448 |\n| 2.0 | 5 |  25.587711 |  28.393473 |\n| 3.0 | 5 |  37.469185 |  41.836544 |\n| 1.0 | 6 |  14.316544 |  15.219712 |\n| 2.0 | 6 |  29.404160 |  29.629440 | <-- takeover\n| 3.0 | 6 |  43.859966 |  43.844608 |\n| 1.0 | 7 |  16.387070 |  15.888384 |\n| 2.0 | 7 |  33.788929 |  30.767103 |\n| 3.0 | 7 |     OOM |     OOM |\n| 1.0 | 8 |  18.157568 |  16.523264 |\n| 2.0 | 8 |  37.882881 |  33.071102 |\nWhen the number of bins \ngrows past 8, the sort \nsolidifies as the fastest \napproach.\nOtherwise, the scans \ndominate for very few \nbins.\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 80,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n80\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n80\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 81,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n81\nFusion of Map and Pack\n❑Advantageous if most of \nthe elements of a map are \ndiscarded\n❑Map checks pairs for \ncollision\n❑Pack stores only actual \ncollisions\n❑Output BW ~ results \nreported, not number of \npairs tested\n❑Each element can output 0 \nor 1 element\n81\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1399
+    },
+    {
+      "physical_page": 82,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n82\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n82\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 83,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n83\nGeneralization of Pack: Expand\n❑Each element can \noutput any number of \nelements\n83\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1400
+    },
+    {
+      "physical_page": 84,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n84\nGeneralization of Pack: Expand\n❑Each element can \noutput any number of \nelements\n❑Results are fused \ntogether in order\n84\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 1400
+    },
+    {
+      "physical_page": 85,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n85\nParallel implementation of Expand\nInitialMask:  200103201\nExScanOf:     022233688\nif(InitialMask[i])\n  out[ExScanOf1[i]]= CopyOf(DataProduced[i]);\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1399
+    },
+    {
+      "physical_page": 86,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n86\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n86\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 87,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n87\nParallelizing Algorithms\n❑Common strategy: \n1. Divide up the computational domain into \nsections\n2. Work on the sections individually\n3. Combine the results\n❑Methods\nDivide-and-conquer\nFork-join (discussed in Chapter 8)\nGeometric decomposition\nPartitions\nSegments\n87\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 88,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n88\nPartitioning\n❑\n❑Data is divided into\nnon-overlapping\nequal-sized regions\n88\n1D\n2D\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 12,
+      "vector_drawing_count": 5526
+    },
+    {
+      "physical_page": 89,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n89\nPartitioning\n❑\n❑Data is divided into\nnon-overlapping\nequal-sized regions\n89\nAvoid write conflicts and \nrace conditions\n1D\n2D\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 5519
+    },
+    {
+      "physical_page": 90,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n90\nSegmentation\n❑Data is divided into non-uniform non-overlapping \nregions\n❑Start of each segment can be marked using:\nArray of integers\nArray of Boolean flags\n90\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 8,
+      "vector_drawing_count": 2330
+    },
+    {
+      "physical_page": 91,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n91\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n91\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 92,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n92\nArray of Structures (AoS)\n❑May lead to better cache utilization if \ndata is accessed randomly\n92\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1267
+    },
+    {
+      "physical_page": 93,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n93\nStructures of Arrays (SoA)\n❑Typically better for \nvectorization and \navoidance of false \nsharing\n93\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 1267
+    },
+    {
+      "physical_page": 94,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n94\nData Layout Options\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 4,
+      "vector_drawing_count": 1267
+    },
+    {
+      "physical_page": 95,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n95\nTable of Contents\n❑Gather Pattern\nShifts, Zip, Unzip\n❑Scatter Pattern\nCollision Rules: atomic, permutation, merge, \npriority\n❑Pack Pattern\nSplit, Unsplit, Bin\nFusing Map and Pack\nExpand\n❑Partitioning Data\n❑AoS vs. SoA\n❑Example Implementation: AoS vs. SoA\n95\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 5,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 96,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n96\nExample Implementation\n96\nAoS Code\nSoA Code\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 6,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 97,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n97\nAoS Code\n❑Most logical data \norganization layout\n❑Extremely difficult to \naccess memory for reads \n(gathers) and writes \n(scatters)\n❑Prevents efficient \nvectorization\n97\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 98,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Introduction to Parallel Computing, University of Oregon, IPCC\n98\nSoA Code\n❑Separate arrays for each \nstructure-field keeps \nmemory accesses \ncontiguous when \nvectorization is \nperformed over structure \ninstances\n98\nIntroduction to Parallel Computing, University of Oregon, IPCC\n",
+      "embedded_image_count": 7,
+      "vector_drawing_count": 2
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png",
+    "contact-003.png",
+    "contact-004.png",
+    "contact-005.png",
+    "contact-006.png",
+    "contact-007.png",
+    "contact-008.png",
+    "contact-009.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}

@@ -1,0 +1,544 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/lecture 17 - OpenMP 2.pdf",
+  "source_sha256": "ca9bed1f80ceef821fad420c6ad5b3d08d9dafdd5c5ca4a239c6b5243b18c94f",
+  "page_count": 66,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "OpenMP part 2\nAdvanced Algorithms and Parallel Programming\nSerena Curzel\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione e Bioingegneria\nserena.curzel@polimi.it\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 2,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n2\nRuntime functions\n❑The OpenMP standard defines an API for library calls\nthat perform a variety of functions to control execution\nof the program\n❑int omp_get_num_threads()\nReturns the number of threads that are currently in\nthe team executing the parallel region from which it\nis called\n❑int omp_get_thread_num()\nReturns an identifier for the thread making this call.\nThis number will be between 0 and\nomp_get_num_threads - 1. The master thread of\nthe team is thread 0\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 3,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n3\nRuntime functions\n❑void omp_set_num_threads(int num_threads)\nSets the number of threads that will be used in the\nnext parallel region\n❑double omp_get_wtime()\nProvides a wall clock timing routine\n❑double omp_get_wtick()\nReturns the number of seconds between two clock\nticks\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 4,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n4\nEnvironment variables\n❑Environment variables are set to control execution of\nall programs, for example with the export command\nin bash\n❑OMP_SCHEDULE\n❑OMP_NUM_THREADS\n❑OMP_NESTED\n❑OMP_STACKSIZE\n❑OMP_WAIT_POLICY\n❑OMP_PROC_BIND\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 5,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n5\nNested parallelism\n❑OpenMP parallel constructs can be nested to\nachieve different levels of parallelism\n❑Each thread that encounters a new parallel region\nspawns new threads\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 6,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n6\nNested parallelism\n❑Parallel worksharing constructs can also be nested\nsections\nfor\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 26
+    },
+    {
+      "physical_page": 7,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n7\nNested parallelism\n❑Parallel worksharing constructs can also be nested\nsections\nfor\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 27
+    },
+    {
+      "physical_page": 8,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n8\nNested parallelism\n❑Not all OpenMP\nimplementations include\nnested parallelism\n❑Useful variable:\nOMP_DISPLAY_ENV, if set\nto true, prints all\nsettings at program start\nIf set to verbose, adds\ninformation about\nvendor-specific\nextensions\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 9,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n9\nNested parallelism\n❑Enable/disable nested parallelism\nThrough the runtime function omp_set_nested()\nThrough the environment variable OMP_NESTED\nDefaults are implementation-dependent\n❑Set a default number of threads at different levels of\nnested parallelism with\nOMP_NUM_THREADS=<list,of,integers>\nIf the nesting level is deeper than the number of\nentries in the list, the last value is used for all\nsubsequent nested parallel regions.\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 10,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n10\nNested parallelism\n❑OMP_MAX_ACTIVE_LEVELS defines the upper limit on\nthe number of active parallel regions that may be\nnested\n❑OMP_THREAD_LIMIT avoids that recursive applications\ncreate too many threads\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 11,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n11\nNested parallelism\n❑Each thread starts a new team, so thread IDs start from\n0 again!\n❑omp_get_thread_num() is not enough to identify a\nthread\nID=0\nID=0\nID=1\nID=2\nID=0\nID=1\n0\n1\n0\n1\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 12,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n12\nNested parallelism\n❑Runtime functions for nested parallelism\nomp_get_thread_limit\nomp_get_max_active_levels\nomp_set_max_active_levels(int max_levels)\nomp_get_level\nomp_get_active_level\nactive regions only (i.e., with more than one thread)\nomp_get_ancestor_thread_num\nomp_get_team_size\nNested parallelism\n❑Runtime functions for nested parallelism\nomp_get_thread_limit\nomp_get_max_active_levels\nomp_set_max_active_levels(int max_levels)\nomp_get_level\nomp_get_active_level\nactive regions only (i.e., with more than one thread)\nomp_get_ancestor_thread_num\nomp_get_team_size\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 13,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n13\nExercises\nhttps://drive.google.com/file/d/100J_bPBEp5S_5dFJK6qvoh-\nhk6MPNvfp/view?usp=share_link\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 14,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n14\nint main ()\n{\n#pragma omp parallel\n{\nint id = omp_get_thread_num();\nprintf(\"Hello World from thread = %d\\n\", id);\n}\n}\nHello World - OpenMP\n❑What do you expect will be printed?\n❑How many threads are created?\n❑What happens if you ask for a number of threads\ngreater than the number of cores?\nRemember how the PThreads version of the same program looked like?\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 15,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n15\nvoid print_message(int threadIndex) {\nprintf(\"Thread number %d\\n\", threadIndex);\n}\nint main() {\n#pragma omp parallel num_threads(4)\n{\n#pragma omp for schedule(static, 4)\nfor (unsigned int ii = 0; ii < 10; ii++) {\nprint_message(ii);\n}\n}\nreturn 0;\n}\nIncremental parallelization\n❑This program is valid with and without OpenMP\n❑Try the following:\nAdd and remove -fopenmp\nInspect the generated compier IR\nRun the program\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 16,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n16\nCalculation of pi - integral\n❑Approximate the integral\nas the sum of the areas of\nsmall rectangles\n❑Each thread calculates the\nheight of a set of\nrectangles (map)\n❑The sum of all heights is\nmultiplied by the step size\nto get the area\ny\nx\n0\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 13
+    },
+    {
+      "physical_page": 17,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n17\nstatic long num_steps = 100000000;\ndouble step;\nint main ()\n{\ndouble pi, full_sum = 0.0;\ndouble start_time, run_time;\ndouble sum[4];\nstep = 1.0/(double) num_steps;\nomp_set_num_threads(4);\nfull_sum=0.0;\n#pragma omp parallel\n{\nint i;\nint id = omp_get_thread_num();\nint numthreads =\nomp_get_num_threads();\ndouble x;\nsum[id] = 0.0;\nfor (i=id; i<num_steps;\ni+=numthreads){\nx = (i+0.5)*step;\nsum[id] = sum[id] + 4.0/(1.0+x*x);\n}\n}\nCalculation of pi - integral\n❑How is work distributed?\n❑Is the result deterministic?\n❑How is access to the shared\nvariable solved?\n❑What happens if we increase\nthe number of threads?\nfor(i=0; i<4; i++)\nfull_sum += sum[i];\npi = step * full_sum;\nprintf(\"\\n pi is %f \\n\",pi);\n}\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 18,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n18\nCalculation of pi - integral\n❑Performance does not scale as we would expect →false\nsharing issue\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 19,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n19\nCalculation of pi - integral\n❑Solution 1: add synchronization\n❑Solution 2: use a work-sharing construct\n(map + reduction)\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 20,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n20\nstatic long num_steps = 100000000;\ndouble step;\nint main ()\n{\ndouble x, pi, sum = 0.0;\nstep = 1.0/(double) num_steps;\nsum = 0.0;\nomp_set_num_threads(4);\n#pragma omp parallel for private(x) reduction(+:sum)\nfor (i=1;i<= num_steps; i++)\n{\nx = (i-0.5)*step;\nsum = sum + 4.0/(1.0+x*x);\n}\npi = step * sum;\n}\nCalculation of pi - integral\n❑Version with parallel for and reduction\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 21,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n21\nTask Graph Exercises/1\n❑Calculate work and parallelism.\n❑Write an OpenMP implementation reflecting the structure of the\ntask graph.\n❑How many threads are active during the execution of Task 5?\n❑Is there a better parallel implementation (considering both\nperformance and resource usage)?\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 22,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n22\nThread cancellation\n❑Until OpenMP 3.1, parallel execution cannot be aborted\n• Parallel regions must always run to completion\n• Alternatively, the region does not start at all\n❑OpenMP 4.0 introduces cancellation\n• Best effort: does not guarantee to trigger\ntermination immediately\n❑Useful for divide-and-conquer algorithms (e.g., stop\nsearching when you find the element) and to handle\nerrors\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 23,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n23\nThread cancellation\n❑Cancel current thread\n❑Check if any thread requested cancellation\n❑A thread that wishes to terminate the execution must\nhave cancel in its execution path\n❑The cancel directive raises a flag\n❑When a thread encounters cancellation point, it\nchecks the cancellation flag\n#pragma omp cancel <construct-type>\n#pragma omp cancellation point\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 24,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n24\nThread cancellation\n❑The status of cancellation is also checked\n• At another cancel region\n• At a barrier (implicit or explicit)\n❑The user is responsible of setting cancellation points to\nensure timely cancellation\n❑There is an overhead in checking for cancellation, so\nOMP_CANCELLATION is disabled by default\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 25,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n25\nThread cancellation\n❑Thread 3 encounters a cancellation point, nothing\nhappens\ntime\nFlag = 0\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 26,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n26\nThread cancellation\n❑Thread 1 requests cancellation and waits at the next\nsynchronization point\ntime\nFlag = 1\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 11
+    },
+    {
+      "physical_page": 27,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n27\nThread cancellation\n❑Thread 0 checks for cancellation and terminates\ntime\nFlag = 1\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 18
+    },
+    {
+      "physical_page": 28,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n28\nThread cancellation\n❑A cancel directive first checks for the cancellation flag,\nthread 2 terminates\ntime\nFlag = 1\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 27
+    },
+    {
+      "physical_page": 29,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n29\nThread cancellation\n❑This time, thread 3 terminates\ntime\nFlag = 1\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 36
+    },
+    {
+      "physical_page": 30,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n30\nThread cancellation\n❑Thread 4 never encounters any cancellation points and\nit finishes execution normally\ntime\nFlag = 1\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 45
+    },
+    {
+      "physical_page": 31,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n31\nTasking in OpenMP\n❑Tasks are useful to parallelize algorithm with\nirregular and runtime-dependent execution flow\n❑Simplest example: while loop\n❑Queuing system that dynamically assigns work to\nthreads\n❑Simplest definition: an OpenMP task is a block of code\ncontained in a parallel region that can be executed\nsimultaneously with other tasks in the same region\n❑Tasks are not guaranteed to be executed where they\nare defined in the source code\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 32,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n32\nLinked list traversal in OpenMP\n❑Without tasks: →highly inefficient!\nwhile (p != NULL)\n{\np = p->next;\ncount++;\n}\np = head;\nfor(i=0; i<count; i++)\n{\nparr[i] = p;\np = p->next;\n}\n#pragma omp parallel for\nfor(i=0; i<count; i++)\nprocesswork(parr[i]);\n1. Measure how\nlong is the list\n2. Put the content\ninto an array\n3. Process array\nelements in\nparallel\nMost of the work\nis done here!\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 33,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n33\n#pragma omp parallel\n{\n#pragma omp master\nprintf(\"Threads:\n%d\\n\", omp_get_num_threads());\n#pragma omp single\n{\np=head;\nwhile (p)\n{\n#pragma omp task firstprivate(p)\n{\nprocesswork(p);\nprintf(\"I am thread %d\\n\", omp_get_thread_num());\n}\np = p->next;\n}\n}\n}\nLinked list traversal in OpenMP\n❑How many threads create the\ntasks?\n❑Which thread executes which\ntasks?\n❑Why do we need firstprivate?\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 34,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n34\nPrinting a sentence\nThreads start picking up work from the\nqueue when they get here!\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 8
+    },
+    {
+      "physical_page": 35,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n35\nPrinting a sentence\n❑Correction: use the\ntaskwait construct to\nforce the pending child\ntasks to complete before\nresuming execution\n❑Note that you could use master instead of single,\nbut there is no barrier on exit!\n❑Same concern if nowait is used\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 36,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n36\nTask synchronization\n❑When a thread encounters a task construct, the task\nis created but not immediately executed\n❑Tasks are guaranteed to be completed\n• At a barrier (implicit or explicit)\n• At task synchronization points\n❑taskwait forces completion of child tasks only,\ntaskgroup synchronizes also their descendants\n#pragma omp taskwait\n#pragma omp taskgroup\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 37,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n37\nTask dependences\n❑Tasks can be used to overlap computation and I/O\n(pipeline parallelism)\nRead\nchunk #1\nRead\nchunk #2\nRead\nchunk #3\nCompute\nchunk #1\nCompute\nchunk #2\nCompute\nchunk #3\nPost-process\nchunk #1\nPost-process\nchunk #2\nPost-process\nchunk #3\n❑After start-up, the three activities can be run at the\nsame time on different chunks of data\n❑The pipeline can be implemented through sections,\nbut communication and load imbalance are a\nproblem\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 38,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n38\nTask dependences\n❑By creating tasks instead of sections, each thread can\nexecute any task as long as its inputs are ready\n❑The depend clause indicates a dependence between\ntasks\nRead\nchunk #1\nCompute\nchunk #1\n#pragma omp task depend(out: variable)\n{read;}\n#pragma omp task depend(in: variable)\n{compute;}\n❑The priority clause can be used to hint that more\nimportant tasks should be executed more frequently\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 9
+    },
+    {
+      "physical_page": 39,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n39\nTask dependences\n/* Create tasks */\nThe parallel\nregion is a\nsingle region\ncreating tasks\nfor the other\nthreads\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 8
+    },
+    {
+      "physical_page": 40,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n40\nTask dependences\n/* Create tasks */\nData\nenvironment is\nnot trivial when\nusing tasks\nAssumption: we\nare going to\nprocess\nn_io_chunks\nof data\nTask\nsynchronization\npoint: barrier at\nthe end of the\nparallel region\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 15
+    },
+    {
+      "physical_page": 41,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n41\nTask dependences\nCompute ->\npostprocess\ndependence\nRead ->\ncompute\ndependence\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 42,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n42\nTask dependences\nBefore running\nthe program,\nOMP_MAX_TASK_\nPRIORITY has to\nbe set (default is\n0)\nNumbers are\nrelative, the\nexecution must\nnot depend on\nthem\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 15
+    },
+    {
+      "physical_page": 43,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n43\nTask dependences\n❑Possible execution order with 3 threads\nRead\nchunk #1\nRead\nchunk #2\nRead\nchunk #3\nCompute\nchunk #1\nCompute\nchunk #2\nCompute\nchunk #4\nPost-process\nchunk #4\nPost-process\nchunk #2\n❑As long as dependences are respected, the loop\niterations can be executed in an arbitrary order\n❑No explicit flush required (it is implied before and\nafter every task)\n❑Task scheduling overhead might be a problem\nRead\nchunk #4\nCompute\nchunk #3\nPost-process\nchunk #1\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 14
+    },
+    {
+      "physical_page": 44,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n44\nTasks and loops\n❑Covenience construct to simplify using tasks when\nthere is a loop in the code\n❑To keep the number of created tasks low, num_tasks\nsets the number of tasks that the runtime system can\ngenerate\n❑Each task gets assigned a number of iterations which\nis the minimum between grainsize and the total\nnumber of iterations\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 45,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n45\nTasks and loops\n❑Each iteration became a task\n❑Dependences are no longer needed\nRead\nchunk #1\nRead\nchunk #2\nRead\nchunk #3\nCompute\nchunk #1\nCompute\nchunk #2\nCompute\nchunk #4\nPost-process\nchunk #4\nPost-process\nchunk #2\nRead\nchunk #4\nCompute\nchunk #3\nPost-process\nchunk #1\n❑Larger units of work are scheduled, lower overhead,\nbut less flexibility to handle load imbalance\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 14
+    },
+    {
+      "physical_page": 46,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n46\nTask Graph Exercises/2\n❑Calculate work and span.\n❑Write an OpenMP implementation reflecting the structure of the\ntask graph.\n❑How many threads are active during the execution of Task 3? How\nmany during Task 5?\nW(T1)=50\nW(T2)=50\nW(T3)=50\nW(T4)=75\nW(T5)=75\nW(T6)=100\nW(T7)=100\nW(T8)=200\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 47,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n47\nSIMD Vectorization\n❑A SIMD processor exploits data parallelism by providing\ninstructions that operate on blocks of data (vectors)\n❑SIMD provides data parallelism at the instruction level, it\ncan be combined with other OpenMP constructs to\nachieve multi-level parallelism\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 48,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n48\nSIMD Vectorization\n❑SIMD instructions use SIMD registers\n❑Width of the register →vector length\n❑Similar latency as scalar instructions\n32 loads\n16 adds\n16 stores\n8 loads\n4 adds\n4 stores\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 49,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n49\nSIMD Vectorization\n❑Compilers deal with multiple issues to identify whether\na loop can be vectorized through SIMD instructions\nanalysis of dependences across iterations\nalias analysis of pointers\ndata layout/alignment issues\nconditional execution\nloop bounds not multiple of vector length\n❑Loop iterations at the beginning and end may not be\nvectorized (loop peeling, tail)\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 50,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n50\nLoop-Carried dependencies\n❑Can this loop be parallelized?\n• Test: can you reverse the loop and still get correct\nresults?\nvoid lcd_ex(float* a, float* b, size_t n,\nfloat c1, float c2) {\nfor (int i = 0; i < n; i++) {\na[i] = c1 * a[i + 17] + c2 * b[i];\n}\n}\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 51,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n51\nLoop-Carried dependencies\n❑Can this loop be vectorized?\n• Yes, only if vector length < distance length\nvoid lcd_ex(float* a, float* b, size_t n,\nfloat c1, float c2) {\nfor (int i = 0; i < n; i++) {\na[i] = c1 * a[i + 17] + c2 * b[i];\n}\n}\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 52,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n52\nOpenMP SIMD Vectorization\n❑The loop is divided into chunks, all iterations are\nexecuted by a single thread with SIMD vector\ninstructions\n• Chunks should fit a vector register for performance\n• Each iteration is executed by a SIMD lane\n❑The compiler will generate SIMD instructions, it is up to\nthe user to ensure this maintains correct behavior\n#pragma omp simd\n/* for loop */\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 53,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n53\nOpenMP SIMD Vectorization\n❑Data scope clauses (private, firstprivate,\nreduction, etc.) can be used in a simd directive\n❑A collapse clause can be used to fuse two perfectly\nnested loops (watch out for complexity!)\n❑The simdlen(size) clause suggests a preferred vector\nlength\n• Maybe the code will work better with a specific\nvector length\n• The compiler is free to ignore it\n• It can hurt performance but the results remain\ncorrect\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 54,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n54\nOpenMP SIMD Vectorization\n❑In the case of loop-carried dependencies, the vector\nlength must be smaller than the smallest dependence\ndistance in the loop\n❑The safelen clause sets an upper limit to the vector\nlength that the compiler cannot exceed\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 55,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n55\nOpenMP SIMD Vectorization\n❑Composite loop-SIMD work-sharing construct:\n❑Portable implementation\n❑Number of threads and scheduling policy greatly affect\nperformance\n• If the number of threads increases, work for each\nthread is smaller\n• Each thread should work with a chunk\ncorresponding to the vector length\n#pragma omp for simd\n/* for loop */\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 56,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n56\nOpenMP SIMD Vectorization\n❑Distribute iterations among threads in a team, then\neach thread uses SIMD instructions\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 57,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n57\nOpenMP SIMD Vectorization\n❑To avoid performance degradation, the simd: modifier\ncan be added to the scheduling directive\n#pragma omp for simd schedule(simd:static, 5)\nchunk_size = ceil(req_size/simd_len) * simd_len\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 58,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n58\nSIMD Functions\n❑Declare a function to be compiled for calls within a\nSIMD loop\n#pragma omp declare simd\n/* function definition */\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 59,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n59\nSIMD Functions\n❑Multiple directives can be added to generate multiple\ncompiled versions\nsame value\nfor all calls\nvalue changes linearly from\none call to the other\nis always/never called\nwithin a branch\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 18
+    },
+    {
+      "physical_page": 60,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n60\nOpenMP for heterogeneous\narchitectures\n❑Recent versions of the\nOpenMP standard support\nparallel execution on\nheterogeneous architectures\nhost CPU\none or more attached\naccelerators (GPUs, FPGAs,\nDSPs, …)\n❑The same code can be run on\nthe host and on the target\ndevice\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 61,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n61\nOpenMP for heterogeneous\narchitectures\n❑Offloads the execution of code to an accelerator device\n(if present)\n• If not present, continues execution on the host\n• Same when an if clause evaluates to false\n❑A thread on the target device executes the code\n❑Synchronous execution: the host thread blocks until the\ndevice thread has finished\n• Use the nowait clause to avoid\n#pragma omp target\n/* code region */\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 62,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n62\nOpenMP for heterogeneous\narchitectures\n❑The map clause copies variables that are needed by the\ntarget region in the target device memory\n• A mapped variable is a shared variable\n• Synchronization/consistency issues apply\n❑The initial device thread encounters a parallel region\nand spawns a team of device threads\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 63,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n63\nOpenMP for heterogeneous\narchitectures\n❑If mapping requires copy operations across distributed\nmemories, which are expensive!\nmap-enter: copy\na,b,c,d to the device\nmemory\nmap-exit: copy\na,b,c,d to the host\nmemory\ncompute: use\ndevice memory\nvariables\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 9
+    },
+    {
+      "physical_page": 64,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n64\nOpenMP for heterogeneous\narchitectures\n❑map-type gives information to the compiler to avoid\nunnecessary data transfers\n❑The default value is tofrom\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 65,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n65\nOpenMP for heterogeneous\narchitectures\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 66,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n66\nCredits & References\n❑OpenMP Tutorial by Blaise Barney, Lawrence Livermore\nNational Laboratory\nhttps://hpc.llnl.gov/training/tutorials\n❑UC Berkeley CS267: Applications of Parallel Computers\nhttps://sites.google.com/lbl.gov/cs267-spr2020\n❑Video series from Tim Mattson (Intel) Introduction to\nOpenMP\n❑Ruud van der Pas, Eric Stotzer, and Christian Terboven,\n“Using OpenMP-The Next Step. Affinity, Accelerators,\nTasking, and SIMD”, MIT Press 2017\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png",
+    "contact-003.png",
+    "contact-004.png",
+    "contact-005.png",
+    "contact-006.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}

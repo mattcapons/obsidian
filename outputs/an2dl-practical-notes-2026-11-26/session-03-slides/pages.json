@@ -1,0 +1,124 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 3/Lecture 3 - Cross Validation and Hyperparameters Tuning (Basla, Sgaravatti).pdf",
+  "source_sha256": "0d5e95ce216b8b62c4beb56f4c3b6530f89fad8f0d6892b8096618063317ff33",
+  "page_count": 14,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Exercise Session 3 –\nCrossvalidation & \nHyperparameter \ntuning\nRoberto Basla, Carlo Sgaravatti\nGoogle Drive folder \nwith the material\nhttps://boracchi.faculty.polimi.it/teaching/AN2DL.htm \n",
+      "embedded_image_count": 3,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 2,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to split a \ndataset?\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 3,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "⇒ Preliminary experiments or debugging during early development.\n+ Maximizes the amount of data used for \nlearning\n+ Computationally efficient, straightforward\n− Severely overestimates the performance \n(no generalisation measure)\n− High risk of overfitting\n− Unsuitable for model comparison\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 4,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "+ Simple to implement.\n+ Provides a basic estimate of generalisation \non unseen data.\n− No separate validation set for \nhyperparameter tuning.\n− Performance highly dependent on the \nspecific split.\n− May yield unstable results for small \ndatasets.\n⇒ Quick evaluation of baseline models or when data availability is high.\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 5,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "+ Enables hyperparameter optimisation \nwithout contaminating the test set.\n+ Provides a more reliable measure of \ngeneralisation.\n+ Widely regarded as the minimal\nstandard in empirical studies.\n− Reduces the amount of data\navailable for training.\n− Increases complexity and\ndata management effort.\n− Validation and test sets may not fully \nreflect the same distribution.\n⇒ Standard procedure for most supervised and unsupervised learning tasks, especially \nneural networks.\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 6,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "+ Produces a robust and less biased \nestimate of performance.\n+ Makes efficient use of limited\ndata.\n+ Reduces dependence on a single\ndata split.\n− Computationally more demanding.\n− Results can vary with the choice of k.\n⇒ Reliable model comparison, especially for small or medium-sized datasets.\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 7,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "+ Makes efficient use of limited\ndata.\n+ Reduces dependence on a single\ndata split.\n+ Enables the use of arbitrarily large k\n− Computationally more demanding.\n− Results can vary with the choice of k.\n⇒ Reliable model comparison, especially for small or medium-sized datasets.\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 8,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Credits Eugenio Lomurno\nHow to split a \ndataset?\nIt depends\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 9,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Hyperparameter \ntuning\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 10,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Batch Size\nThe number of training examples used to estimate the gradient and update the \nmodel weights in one optimization step.\nSmaller\nLarger\n+ Better generalization\n− Noisy gradients\n+ More frequent updates\n− Slower training time\n+ Lower memory usage\n− Under-utilization of GPUs\n+ Stable gradients\n− May learn the mean\n+ Faster training time\n− Higher memory usage\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 11,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Batch Size\nThe number of training examples used to estimate the gradient and update the \nmodel weights in one optimization step.\nStochastic: 𝐵𝑆 = 1\nBatch: 𝐵𝑆= |𝐷𝑎𝑡𝑎𝑠𝑒𝑡|\nhttps://stats.stackexchange.com/questions/153531/what-is-batch-size-in-neural-network\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 12,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Learning Rate\nThe size of the steps the optimizer takes in the parameter space during training.\nSmaller\nLarger\n+ Stable convergence\n− Slow training\n+ Finer optimization\n+ Fast initial learning\n− Unstable updates\n− Risk of divergence\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 13,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Learning Rate\nLoss\nparameter\nhttps://towardsai.net/p/machine-learning/analysis-of-learning-rate-in-gradient-descent-algorithm-using-python\nThe size of the steps the optimizer takes in the parameter space during training.\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 2
+    },
+    {
+      "physical_page": 14,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Model complexity\nThe capacity of the model to approximate complex functions, determined by the \nnumber of neurons per layer and the number of hidden layers.\nSmaller\nLarger\n+ Easier to train\n− Risks underfitting\n+ Less overfitting\n+ Faster training\n− Risk of lower performance\n+ Higher power\n− Harder to optimize\n+ Better for large datasets\n− Overfitting risk\n− More resource intensive\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}

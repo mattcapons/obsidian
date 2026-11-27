@@ -1,0 +1,971 @@
+{
+  "notebooks": [
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/NumPy Crash Course.ipynb",
+      "sha256": "6c5c494b89880eb02a64fd426620c7d7f3d5badf60fa47977b30f3ce2eea2ca6",
+      "cell_count": 59,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 7,
+          "coverage": "Array contracts"
+        },
+        {
+          "first": 8,
+          "last": 11,
+          "coverage": "Indexing and slicing"
+        },
+        {
+          "first": 12,
+          "last": 25,
+          "coverage": "Arithmetic, reductions and broadcasting"
+        },
+        {
+          "first": 26,
+          "last": 31,
+          "coverage": "Reshaping and combination"
+        },
+        {
+          "first": 32,
+          "last": 39,
+          "coverage": "Masks and randomness"
+        },
+        {
+          "first": 40,
+          "last": 45,
+          "coverage": "Matrix operations"
+        },
+        {
+          "first": 46,
+          "last": 53,
+          "coverage": "Advanced indexing and broadcasting"
+        },
+        {
+          "first": 54,
+          "last": 57,
+          "coverage": "Vectorisation"
+        },
+        {
+          "first": 58,
+          "last": 58,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/PyTorch Tensors Crash Course.ipynb",
+      "sha256": "c5cabab7f0ebac10f6b14a12b8ebcf6fe93cd9fa6e40e599ca07beecb1ebe1e0",
+      "cell_count": 25,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 8,
+          "coverage": "Tensor contracts and NumPy interoperability"
+        },
+        {
+          "first": 9,
+          "last": 17,
+          "coverage": "Operations, indexing and reductions"
+        },
+        {
+          "first": 18,
+          "last": 23,
+          "coverage": "Activations, comparison and concatenation"
+        },
+        {
+          "first": 24,
+          "last": 24,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/Python Crash Course.ipynb",
+      "sha256": "483c567611a2916c838fc90192a2f2a9f225226f82b9fcbf4feebc5b8e7ea6d4",
+      "cell_count": 59,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 20,
+          "coverage": "Data/configuration and control flow"
+        },
+        {
+          "first": 21,
+          "last": 35,
+          "coverage": "Functions, collections and loop control"
+        },
+        {
+          "first": 36,
+          "last": 41,
+          "coverage": "Files and resource management"
+        },
+        {
+          "first": 42,
+          "last": 51,
+          "coverage": "Imports and errors"
+        },
+        {
+          "first": 52,
+          "last": 57,
+          "coverage": "Classes and inheritance"
+        },
+        {
+          "first": 58,
+          "last": 58,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 1/Feedforward Neural Networks.ipynb",
+      "sha256": "3679d0ce75ac0bd5694268357ba3c29c48409d075ed75e740d3ea7be12ea9e85",
+      "cell_count": 48,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 4,
+          "coverage": "Overview and environment setup"
+        },
+        {
+          "first": 5,
+          "last": 13,
+          "coverage": "Inspect and split before fitting transformations"
+        },
+        {
+          "first": 14,
+          "last": 18,
+          "coverage": "Tensor contracts and training-only scaling"
+        },
+        {
+          "first": 19,
+          "last": 25,
+          "coverage": "Define the function the model computes"
+        },
+        {
+          "first": 26,
+          "last": 36,
+          "coverage": "Training, evaluation and monitoring"
+        },
+        {
+          "first": 37,
+          "last": 41,
+          "coverage": "Diagnostics and their limits"
+        },
+        {
+          "first": 42,
+          "last": 45,
+          "coverage": "Checkpoint reconstruction and test inference"
+        },
+        {
+          "first": 46,
+          "last": 46,
+          "coverage": "Penguins missing-value homework"
+        },
+        {
+          "first": 47,
+          "last": 47,
+          "coverage": "Credits/licence footer; linked source retained"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 2/Overfitting and Regularisation.ipynb",
+      "sha256": "535d53a3bd533fba75eba64ddecd23a6327b6d758050d65637da653d37a4db9a",
+      "cell_count": 66,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 4,
+          "coverage": "Overview and environment"
+        },
+        {
+          "first": 5,
+          "last": 13,
+          "coverage": "Text representation and imbalance metrics"
+        },
+        {
+          "first": 14,
+          "last": 18,
+          "coverage": "Encoding and split"
+        },
+        {
+          "first": 19,
+          "last": 23,
+          "coverage": "Baseline architecture and configuration"
+        },
+        {
+          "first": 24,
+          "last": 29,
+          "coverage": "Penalties and checkpoint selection"
+        },
+        {
+          "first": 30,
+          "last": 53,
+          "coverage": "Six controlled experiments"
+        },
+        {
+          "first": 54,
+          "last": 57,
+          "coverage": "Comparison and weight diagnostics"
+        },
+        {
+          "first": 58,
+          "last": 63,
+          "coverage": "Selected test and text inference"
+        },
+        {
+          "first": 64,
+          "last": 64,
+          "coverage": "Rare-class homework considerations"
+        },
+        {
+          "first": 65,
+          "last": 65,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 3/Cross Validation and Tuning.ipynb",
+      "sha256": "8ad86218f7e71330a9545aee202ceee2a954cbf8570cef02974efe54b533b9a8",
+      "cell_count": 72,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 5,
+          "coverage": "Environment and split-policy overview"
+        },
+        {
+          "first": 6,
+          "last": 13,
+          "coverage": "Data inspection and encoding"
+        },
+        {
+          "first": 14,
+          "last": 16,
+          "coverage": "Split-local preprocessing"
+        },
+        {
+          "first": 17,
+          "last": 21,
+          "coverage": "Fresh model and training configuration"
+        },
+        {
+          "first": 22,
+          "last": 31,
+          "coverage": "Holdout and repeated random splitting"
+        },
+        {
+          "first": 32,
+          "last": 54,
+          "coverage": "Grid search and interacting decisions"
+        },
+        {
+          "first": 55,
+          "last": 60,
+          "coverage": "Random search and Optuna"
+        },
+        {
+          "first": 61,
+          "last": 63,
+          "coverage": "Actual search budget and comparison"
+        },
+        {
+          "first": 64,
+          "last": 68,
+          "coverage": "Member testing and assessment limitation"
+        },
+        {
+          "first": 69,
+          "last": 70,
+          "coverage": "Ensemble scaling and unsupported expected-score claim"
+        },
+        {
+          "first": 71,
+          "last": 71,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 4/Timeseries Classification.ipynb",
+      "sha256": "67f31fbe10c6938c623ed116edbf62c6177a036b1597de42d8730e447ade0084",
+      "cell_count": 80,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 4,
+          "coverage": "Overview and environment"
+        },
+        {
+          "first": 5,
+          "last": 11,
+          "coverage": "Recording quality and imbalance"
+        },
+        {
+          "first": 12,
+          "last": 20,
+          "coverage": "Recording split, standardisation and windows"
+        },
+        {
+          "first": 21,
+          "last": 28,
+          "coverage": "Flattened and recurrent contracts"
+        },
+        {
+          "first": 29,
+          "last": 33,
+          "coverage": "Clipping and shared helpers"
+        },
+        {
+          "first": 34,
+          "last": 62,
+          "coverage": "Seven model experiments"
+        },
+        {
+          "first": 63,
+          "last": 66,
+          "coverage": "Comparison and diagnostic limits"
+        },
+        {
+          "first": 67,
+          "last": 73,
+          "coverage": "Recording CV and window/stride search"
+        },
+        {
+          "first": 74,
+          "last": 78,
+          "coverage": "Inference and per-member scaling"
+        },
+        {
+          "first": 79,
+          "last": 79,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 5/Timeseries Forecasting.ipynb",
+      "sha256": "7d6f210ae2ea2ece693b3406c3d64aac35fc751653b186e6a921da02ee3e7571",
+      "cell_count": 58,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 4,
+          "coverage": "Overview and environment"
+        },
+        {
+          "first": 5,
+          "last": 13,
+          "coverage": "Inspect and chronologically split"
+        },
+        {
+          "first": 14,
+          "last": 18,
+          "coverage": "Input/target windows"
+        },
+        {
+          "first": 19,
+          "last": 21,
+          "coverage": "Baselines and scaled RMSE"
+        },
+        {
+          "first": 22,
+          "last": 30,
+          "coverage": "AMP, scheduling and minimisation"
+        },
+        {
+          "first": 31,
+          "last": 36,
+          "coverage": "Direct forecasting"
+        },
+        {
+          "first": 37,
+          "last": 42,
+          "coverage": "Block-autoregressive rollout"
+        },
+        {
+          "first": 43,
+          "last": 49,
+          "coverage": "Encoder-decoder attention and teacher forcing"
+        },
+        {
+          "first": 50,
+          "last": 52,
+          "coverage": "Common-horizon error analysis"
+        },
+        {
+          "first": 53,
+          "last": 56,
+          "coverage": "Reload, test and descriptive uncertainty band"
+        },
+        {
+          "first": 57,
+          "last": 57,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 6/Convolutional Neural Networks.ipynb",
+      "sha256": "8f1820ee3b39f5226bae3570aaa0829f272b3f85ab095325cb521e5c682a12ed",
+      "cell_count": 62,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 4,
+          "coverage": "Environment"
+        },
+        {
+          "first": 5,
+          "last": 9,
+          "coverage": "CIFAR data and class balance"
+        },
+        {
+          "first": 10,
+          "last": 14,
+          "coverage": "Convolution mechanism, formulas and fixed kernels"
+        },
+        {
+          "first": 15,
+          "last": 17,
+          "coverage": "Channel-first preparation"
+        },
+        {
+          "first": 18,
+          "last": 25,
+          "coverage": "Architecture shape/parameter contracts"
+        },
+        {
+          "first": 26,
+          "last": 48,
+          "coverage": "AMP loop and four experiments"
+        },
+        {
+          "first": 49,
+          "last": 52,
+          "coverage": "Validation/cost comparison"
+        },
+        {
+          "first": 53,
+          "last": 56,
+          "coverage": "Learned filters and hooked activations"
+        },
+        {
+          "first": 57,
+          "last": 60,
+          "coverage": "Inference and confident errors"
+        },
+        {
+          "first": 61,
+          "last": 61,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 6/Template Matching CIFAR-10.ipynb",
+      "sha256": "4b3a84868aae281e0362cc75794c5e15388fe8b9e816308127944d4be6b6416e",
+      "cell_count": 30,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 4,
+          "coverage": "Environment"
+        },
+        {
+          "first": 5,
+          "last": 9,
+          "coverage": "Data and linear scores"
+        },
+        {
+          "first": 10,
+          "last": 12,
+          "coverage": "Training mean-image preparation"
+        },
+        {
+          "first": 13,
+          "last": 17,
+          "coverage": "Template classifier and hinge objective"
+        },
+        {
+          "first": 18,
+          "last": 20,
+          "coverage": "SGD, regularised criterion and callback"
+        },
+        {
+          "first": 21,
+          "last": 22,
+          "coverage": "Weight-template snapshots"
+        },
+        {
+          "first": 23,
+          "last": 25,
+          "coverage": "Reconstruction and scores"
+        },
+        {
+          "first": 26,
+          "last": 28,
+          "coverage": "Mosaic correlation and omitted bias"
+        },
+        {
+          "first": 29,
+          "last": 29,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 6/Template Matching MNIST.ipynb",
+      "sha256": "ce050b334412b420de193415f61108178c8394f4dbb76128c3a9f3b507855f8b",
+      "cell_count": 30,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 4,
+          "coverage": "Environment"
+        },
+        {
+          "first": 5,
+          "last": 9,
+          "coverage": "Data and linear scores"
+        },
+        {
+          "first": 10,
+          "last": 12,
+          "coverage": "Training mean-image preparation"
+        },
+        {
+          "first": 13,
+          "last": 17,
+          "coverage": "Template classifier and hinge objective"
+        },
+        {
+          "first": 18,
+          "last": 20,
+          "coverage": "SGD, regularised criterion and callback"
+        },
+        {
+          "first": 21,
+          "last": 22,
+          "coverage": "Weight-template snapshots"
+        },
+        {
+          "first": 23,
+          "last": 25,
+          "coverage": "Reconstruction and scores"
+        },
+        {
+          "first": 26,
+          "last": 28,
+          "coverage": "Mosaic correlation and omitted bias"
+        },
+        {
+          "first": 29,
+          "last": 29,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 7/Image Augmentation and Image Retrieval.ipynb",
+      "sha256": "741520f125f70c4ddacf3ead5b3ab7519579577234bb56943a2635a58ead9cd5",
+      "cell_count": 59,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 4,
+          "coverage": "Environment"
+        },
+        {
+          "first": 5,
+          "last": 14,
+          "coverage": "BloodMNIST and transformation preview"
+        },
+        {
+          "first": 15,
+          "last": 18,
+          "coverage": "Training subset and dynamic Dataset"
+        },
+        {
+          "first": 19,
+          "last": 24,
+          "coverage": "Fixed CNN and configuration"
+        },
+        {
+          "first": 25,
+          "last": 45,
+          "coverage": "Six augmentation-policy experiments"
+        },
+        {
+          "first": 46,
+          "last": 50,
+          "coverage": "Validation selection and assessment"
+        },
+        {
+          "first": 51,
+          "last": 53,
+          "coverage": "TTA selection and duplicate-view caveats"
+        },
+        {
+          "first": 54,
+          "last": 57,
+          "coverage": "L2-normalised embeddings and precision@k"
+        },
+        {
+          "first": 58,
+          "last": 58,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    },
+    {
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 7/Transfer Learning and Fine-Tuning.ipynb",
+      "sha256": "c5806e8178a00a10c4774631ac2232af67ffebf03c0b0dea28f9d0948a81d5f2",
+      "cell_count": 47,
+      "ranges": [
+        {
+          "first": 0,
+          "last": 4,
+          "coverage": "Environment"
+        },
+        {
+          "first": 5,
+          "last": 13,
+          "coverage": "Pet split and pretrained preprocessing"
+        },
+        {
+          "first": 14,
+          "last": 19,
+          "coverage": "Head and freezing policies"
+        },
+        {
+          "first": 20,
+          "last": 31,
+          "coverage": "Scratch, frozen-head and fine-tuning phases"
+        },
+        {
+          "first": 32,
+          "last": 34,
+          "coverage": "Accuracy and complete-procedure cost"
+        },
+        {
+          "first": 35,
+          "last": 43,
+          "coverage": "Reload, TTA and class-level errors"
+        },
+        {
+          "first": 44,
+          "last": 45,
+          "coverage": "New RGB photograph preprocessing"
+        },
+        {
+          "first": 46,
+          "last": 46,
+          "coverage": "Credits/licence footer"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "physical_page": 1,
+      "action": "Cover/section divider: no independent technical scheme"
+    },
+    {
+      "physical_page": 2,
+      "action": "Cover/section divider: no independent technical scheme"
+    },
+    {
+      "physical_page": 3,
+      "action": "Embedded actual page and explained beside its concept"
+    },
+    {
+      "physical_page": 4,
+      "action": "Embedded actual page and explained beside its concept"
+    },
+    {
+      "physical_page": 5,
+      "action": "Embedded actual page and explained beside its concept"
+    },
+    {
+      "physical_page": 6,
+      "action": "Embedded actual page and explained beside its concept"
+    },
+    {
+      "physical_page": 7,
+      "action": "Embedded actual page and explained beside its concept"
+    },
+    {
+      "physical_page": 8,
+      "action": "Overview collage repeats split schemes on pages 3-7, embedded there at readable size"
+    },
+    {
+      "physical_page": 9,
+      "action": "Cover/section divider: no independent technical scheme"
+    },
+    {
+      "physical_page": 10,
+      "action": "Textual parameter tradeoffs with a decorative small-to-large scale: integrated into the explanation; no additional mechanism diagram"
+    },
+    {
+      "physical_page": 11,
+      "action": "Embedded actual page and explained beside its concept"
+    },
+    {
+      "physical_page": 12,
+      "action": "Textual parameter tradeoffs with a decorative small-to-large scale: integrated into the explanation; no additional mechanism diagram"
+    },
+    {
+      "physical_page": 13,
+      "action": "Embedded actual page and explained beside its concept"
+    },
+    {
+      "physical_page": 14,
+      "action": "Textual parameter tradeoffs with a decorative small-to-large scale: integrated into the explanation; no additional mechanism diagram"
+    }
+  ],
+  "transcripts": [
+    {
+      "session": 1,
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 1/Roberto Basla's Personal Room-20261006 1002-1 (transcribed on 26-nov-2026 17-58-48).txt",
+      "words": 8822,
+      "timestamps": "not supplied",
+      "quality": "read in full; resolve spoken/code differences explicitly",
+      "anchors": [
+        {
+          "anchor": "we always need to check",
+          "found": true,
+          "character_offset": 8459,
+          "context": "rust this? Well, yes, it's from a public library, but in general, no, we always need to check that the data is actually consistent with its description. And it happens fairly often with public datasets as well. If you ever "
+        },
+        {
+          "anchor": "test set is actually going to be forgotten",
+          "found": true,
+          "character_offset": 11989,
+          "context": "in and validation to train the model, to set some parameters, but the test set is actually going to be forgotten up until the end of our pipeline. So this is just for final evaluation. We divide this, and then again in the next few lines, we "
+        },
+        {
+          "anchor": "we have to reset everything",
+          "found": true,
+          "character_offset": 35670,
+          "context": "in your curve going on. So let's see again the training. First though we have to reset everything, otherwise we are just going to basically continue our training. So let's reset the model, let's reset the optimizer, which was s"
+        },
+        {
+          "anchor": "accuracy though is computed",
+          "found": true,
+          "character_offset": 36480,
+          "context": "these three numbers, so the logits we saw earlier. Yeah, exactly. The accuracy though is computed on, for example, the training set. It's going to be hard boundary. So basically if you move the parameters a bit and you, for exa"
+        }
+      ]
+    },
+    {
+      "session": 2,
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 2/Sala riunioni personale di Carlo Sgaravatti-20261012 0802-1 (transcribed on 26-nov-2026 18-09-04).txt",
+      "words": 5727,
+      "timestamps": "not supplied",
+      "quality": "severely corrupted: only intelligible notebook-consistent fragments used",
+      "anchors": [
+        {
+          "anchor": "copy the state of the model",
+          "found": true,
+          "character_offset": 17435,
+          "context": ", when can we ask you before? We also have the best ACP here. We just copy the state of the model so that we can test for the best ACP at the end of the year. So if we go down, these are not what we recommend. They have lost th"
+        },
+        {
+          "anchor": "does not have any learnable parameters",
+          "found": true,
+          "character_offset": 22452,
+          "context": "opout rate. What changes do we have? Nothing. This is because dropout does not have any learnable parameters. This because dropout does not all the learnable parameters find the other layers. Because dropout does not all the learnable par"
+        }
+      ]
+    },
+    {
+      "session": 3,
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 3/Sala riunioni personale di Carlo Sgaravatti-20261013 1007-3 (transcribed on 26-nov-2026 18-01-47).txt",
+      "words": 9394,
+      "timestamps": "not supplied",
+      "quality": "read in full; resolve spoken/code differences explicitly",
+      "anchors": [
+        {
+          "anchor": "20% of the 80%",
+          "found": true,
+          "character_offset": 14120,
+          "context": "f we go back here, 20% of the data will be reserved for test set, and 20% of the 80% will be reserved for validation, which means 16%. In the end, 64% of the data will be used for training. This is the class distri"
+        },
+        {
+          "anchor": "standard deviation",
+          "found": true,
+          "character_offset": 24210,
+          "context": " performance of the model, it is that it's around 0.57 with a certain standard deviation. Of course, if we use more splits with a larger K, you have a better estimate. But it is usually important also to look at the st"
+        },
+        {
+          "anchor": "number of epochs we use",
+          "found": true,
+          "character_offset": 50103,
+          "context": "chs. So if we want to train a final model on the whole dataset, which number of epochs we use, we cannot tell it. Actually, we can do this only when we tune the number of epochs. Another solution may be just, for example, t"
+        },
+        {
+          "anchor": "ensemble",
+          "found": true,
+          "character_offset": 50379,
+          "context": "at is the best one. So the solution that we see here is that we do an ensemble. \n\nSo I will just skip this inference, which is exactly the same, and I'm just commenting this one. Final model is an ensemble of"
+        }
+      ]
+    },
+    {
+      "session": 4,
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 4/Sala riunioni personale di Carlo Sgaravatti-20261026 0904-1 (transcribed on 26-nov-2026 17-53-17).txt",
+      "words": 9556,
+      "timestamps": "not supplied",
+      "quality": "read in full; resolve spoken/code differences explicitly",
+      "anchors": [
+        {
+          "anchor": "not splitting the data with respect to the users",
+          "found": true,
+          "character_offset": 4492,
+          "context": " time series will be different from different users. Actually, we are not splitting the data with respect to the users, but if the dataset is unbalanced with respect to the users, we may have that the model tend to learn very well, for example, mor"
+        },
+        {
+          "anchor": "gradient clipping",
+          "found": true,
+          "character_offset": 18540,
+          "context": "the function to train. We just add a new parameter that is called the gradient clipping. It is useful because recurrent neural networks are usually very unstable, they can suffer also for gradient exploding. We will s"
+        },
+        {
+          "anchor": "last hidden state",
+          "found": true,
+          "character_offset": 27005,
+          "context": ", but actually this is the behavior of torch. So we will use only the last hidden state, which is equal to the number of layers. So we have the hidden state for each intermediate recurrent layer. In this case, we use "
+        },
+        {
+          "anchor": "gradient with respect to the first",
+          "found": true,
+          "character_offset": 42932,
+          "context": " So vanishing gradient in the recurrent neural network means that the gradient with respect to the first steps, with the first time steps is small because of the vanishing gradient. We see this in this cell which models which plots ho"
+        }
+      ]
+    },
+    {
+      "session": 5,
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 5/Roberto Basla's Personal Room-20261027 1047-1 (transcribed on 26-nov-2026 17-56-01).txt",
+      "words": 8474,
+      "timestamps": "not supplied",
+      "quality": "read in full; resolve spoken/code differences explicitly",
+      "anchors": [
+        {
+          "anchor": "auto-regression for both",
+          "found": true,
+          "character_offset": 39405,
+          "context": "the architectures, while the inference to strategies, as you said, is auto-regression for both this case and sequence to sequence. Yes, thank you for clarifying that. And again, the architectural model is a bit different. An"
+        },
+        {
+          "anchor": "teacher forcing",
+          "found": true,
+          "character_offset": 27485,
+          "context": "nother detail on sequence to sequence that we are going to see now is teacher forcing. So during autoregression, we saw that we could just move the window, append the prediction, and we could go on and predict the f"
+        },
+        {
+          "anchor": "learning rate scheduler",
+          "found": true,
+          "character_offset": 19007,
+          "context": "es too much. The only thing is that you can see the code here for the learning rate scheduler. So it's just a reduce LR on plateau. So in case you have a plateau on the validation loss, so you are going to reduce the learni"
+        },
+        {
+          "anchor": "ran again",
+          "found": true,
+          "character_offset": 40453,
+          "context": "rent from the ones that you see on the blackboard, because I actually ran again the past training to show you the time lapse. And as you can see, for as much as you may set the seed, The GPU, the computer is n"
+        }
+      ]
+    },
+    {
+      "session": 6,
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 6/Roberto Basla's Personal Room-20261109 0901-1 (transcribed on 26-nov-2026 17-46-54).txt",
+      "words": 10229,
+      "timestamps": "not supplied",
+      "quality": "read in full; resolve spoken/code differences explicitly",
+      "anchors": [
+        {
+          "anchor": "template matching",
+          "found": true,
+          "character_offset": 291,
+          "context": "ple of data sets, but first I want to introduce you to the concept of template matching. This is something you should have seen during the lectures and it's about finding some templates, some things, images that you c"
+        },
+        {
+          "anchor": "receptive field",
+          "found": true,
+          "character_offset": 35542,
+          "context": "le filter is going to see of the process image. That's the concept of receptive field that hopefully I'm not spoiling you, but basically, it's what a deeper layer sees of the input image. And using this kind of smal"
+        },
+        {
+          "anchor": "explainability",
+          "found": true,
+          "character_offset": 51478,
+          "context": "lls us that there are many subjects. It's all question marks, because explainability for deep neural network is a field by itself. So trying to understand what our model does is hard. So it's a black box. It's trai"
+        },
+        {
+          "anchor": "annotators",
+          "found": true,
+          "character_offset": 53324,
+          "context": "u, but I see most as a frog. So the model got it right, but maybe the annotators didn't. And that's, again, another problem with this kind of big data. You have data sets with millions of images for training yo"
+        }
+      ]
+    },
+    {
+      "session": 7,
+      "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 7/Roberto Basla's Personal Room-20261116 0857-1 (transcribed on 26-nov-2026 17-50-08).txt",
+      "words": 10179,
+      "timestamps": "not supplied",
+      "quality": "read in full; resolve spoken/code differences explicitly",
+      "anchors": [
+        {
+          "anchor": "photometric transformations instead",
+          "found": true,
+          "character_offset": 20922,
+          "context": "s still get updated, so the network keeps learning. What happens with photometric transformations instead? Well, we modify the brightness. We modify the contrast of the image. And we see that maybe in this case, it's not that good. Ind"
+        },
+        {
+          "anchor": "do not require a gradient",
+          "found": true,
+          "character_offset": 39037,
+          "context": " be frozen. And you basically freeze these layers by saying that they do not require a gradient. So they do not get a gradient, and they do not get updated. There is also the part about the batch normalization. So you might h"
+        },
+        {
+          "anchor": "batch normalization",
+          "found": true,
+          "character_offset": 39157,
+          "context": "adient, and they do not get updated. There is also the part about the batch normalization. So you might have seen that batch norm is one of those layers that behaves differently, so in training or in evaluation. And als"
+        },
+        {
+          "anchor": "there is not just one right way",
+          "found": true,
+          "character_offset": 37758,
+          "context": "that actually provide the semantics for cats or dog. All this to say, there is not just one right way to do it. So you might fine-tune all the network. You might fine-tune only the last part. It always depends on the task. It alway"
+        }
+      ]
+    }
+  ],
+  "logbook": {
+    "text": "All extracted paragraphs reviewed; advice 25/11 and 26/11 integrated; social/cultural links omitted from technical requirements",
+    "media": "Five embedded media objects visually inspected; decorative images/logos and a validation meme, no technical diagram requiring embedding"
+  },
+  "figures": {
+    "pages": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      11,
+      13
+    ],
+    "visual_review": "Both deck contact sheets, each finished page render, and all four 800-pixel reading proofs inspected"
+  },
+  "missing": [
+    "Session 8 notebook and transcript",
+    "official challenge brief/rules/submission schema",
+    "galaxy data"
+  ],
+  "scope": "All practical implementation topics assigned; setup/boilerplate summarised and source credit footers retained in originals, not reproduced as concepts."
+}

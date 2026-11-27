@@ -1,0 +1,649 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/lecture 16 - OpenMP 1.pdf",
+  "source_sha256": "7a888812d971e5823f00ce9c3def2487093905aff10f7df2d11ee6c8c281d51e",
+  "page_count": 79,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "POSIX Threads\nOpenMP Part 1\nAdvanced Algorithms and Parallel Programming\nSerena Curzel\nPolitecnico di Milano\nDipartimento di Elettronica, Informazione e Bioingegneria\nserena.curzel@polimi.it\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 2,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n2\nDesign of a parallel algorithm\n❑Which metrics need to be taken into account?\nTIME COMPLEXITY: quantifies the amount of time required\nto produce a solution\nAND\nRESOURCE COMPLEXITY: quantifies how many resources\nare needed to produce the solution in that time\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 3,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n3\nQualitative Evaluation\n❑To analyze a parallel algorithm we can consider its\nstructure (DAG):\n❑Node = task\n❑Edge = data dependence\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 4,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n4\nQualitative Evaluation\n❑Note:\nConcurrent tasks = they can be executed\nindependently from each other\nParallel tasks = they are executed at the same time\n(because multiple computing resources are available)\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 5,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n5\nQualitative Evaluation\n❑Work W: number of operations performed\nIt can be higher than the sequential version of the\nalgorithm due to communication overhead etc.\n❑Span S: longest chain of dependences (i.e., critical path)\nwhich determines the minimal time required to\nexecute the algorithm\nW = 9\nS = 5\nAssumuming:\nW(A*) == 1\nS(A*) == 1\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 6,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n6\nQualitative Evaluation\n❑Example assumptions:\nW(op) = 1, S(op) = 1\n❑Composition rules:\nW(e1,e2) = W(e1) + W(e2)\nS(e1,e2) = S(e1) + S(e2)\nW(e1,e2) = W(e1) + W(e2)\nS(e1,e2) = max(S(e1), S(e2))\nConcatenate\nParallel\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 7,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n7\nQualitative Evaluation\n❑Parallelism P: measures the efficiency in the utilization\nof resources\n❑Average number of processors that are not idle\n❑The actual number of processors needed to run the\nalgorithm at full speed will be larger\nW = 9\nS = 5\nP = 1.8\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 8,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n8\nQualitative Evaluation\n❑Comparison of two different algorithms:\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 9,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n9\nQualitative Evaluation\n❑Good parallel algorithms are designed to have\nLowest possible work (to reduce resource usage)\nHighest possible parallelism (decreasing span)\n❑There is a trade-off between the two quantities\nFor example, reducing the span could mean adding\ncommunication/synchronization overhead\n❑Qualitative evaluation may not be enough\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 10,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n10\nFrom algorithm to program:\nMemory architectures\n❑Distributed memory\n❑Shared memory\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 11,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n11\nParallelization and Communication\n❑CUDA:\nDifferent kernels-CPU code: explicit parallelism and\ncommunication\nThreads of the same kernel: implicit parallelism and\ncommunication\nTECHNOLOGY\nParallelism\nCommunication\nVerilog/VHDL\nExplicit\nExplicit\nMPI\nImplicit\nExplicit\nPThread\nExplicit\nImplicit\nOpenMP\nExplicit\nImplicit\nCUDA\nImplicit/Explicit\nImplicit/Explicit\nApache Spark\nImplicit\nImplicit\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 76
+    },
+    {
+      "physical_page": 12,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n12\nMix of parallelism technologies:\nMPI + OpenMP\n❑First scenario:\nMPI used to express coarser parallelism (Multi CPU)\nOpenMP used to express finer parallelism (Multi\ncore)\n❑Second scenario:\nMPI used to implement communications\nOpenMP used to parallelize computation\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 13,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n13\nShared memory (without threads)\n❑Simplest model\n❑Processes share a\ncommon address space\n❑No explicit\ncommunication\n❑Difficult to maintain\nlocality\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 14,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n14\nThreads model\n❑Single process with multiple threads that can execute\nconcurrently\n❑Each thread has local data, but it can access all\nresources acquired by the main process\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 15,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n15\nProcesses and threads\n❑A UNIX process is created by\nthe operating system\n❑Processes contain information\nabout program resources and\nprogram execution state\nProcess ID, process group\nID, user ID, and group ID,\nEnvironment\nWorking directory\nProgram instructions\netc.\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 16,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n16\nProcesses and threads\n❑A thread is an independent\nstream of instructions within\na process\n❑Threads can be scheduled to\nrun by the operating system\n❑Any thread can execute at the\nsame time as other threads\n❑Threads have local resources\nand can access the shared\nprocess resources\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 17,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n17\nThreads\n❑A thread can be seen as any \"procedure\" that runs\nindependently from its main program\n❑Example of multi-thread program:\nmain calls some procedures\nall the procedures are run simultaneously and/or\nindependently by the operating system\n❑Threads can be created dynamically during execution\n❑Duplicate only the bare essential resources\nMulti-thread is “lighter” than multi-processes\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 18,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n18\nThreads\n❑Threads exists within a process and share most of the\nprocess resources\nChanges made by one thread to shared system\nresources (such as closing a file) will be seen by all\nother threads\nTwo pointers having the same value point to the\nsame data\nImplicit communication by reading and writing\nshared variables\nReading and writing to the same memory locations\nrequires explicit synchronization by the\nprogrammer\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 19,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n19\nData Race\n❑Data race or race condition occurs when\nTwo threads (or processes) access the same\nvariables, and at least one does a write\nAccesses are concurrent, so they could happen at\nthe same time\n❑Race condition on the global variable s →\nsynchronization is needed\nMain process\nThread 1\nThread 2\nstatic int s = 0;\ns = s + f(i);\ns = s + g(i);\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 20,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n20\nDesigning threaded programs\n❑Can my program be implemented with threads?\nCan it be organized in discrete, concurrent tasks?\nIs it thread-safe?\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 21,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n21\nThreads implementations\n❑The programmer is responsible for handling\nparallelism and synchronization, usually through\nA library of subroutines\nA set of compiler directives\n❑Historically, hardware vendors have implemented their\nown proprietary versions of threads\n❑We will see two different standards:\nPOSIX Threads (Pthreads)\nOpenMP\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 22,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n22\nPthreads\n❑IEEE POSIX 1003.1c standard (1995) specifies the API to\nexplicitly manage threads\n❑Standard is (slightly) evolving:\nIEEE Std 1003.1-2017/Open Group Base Specification\nIssue 7\n❑API is a set of C language programming types and\nprocedure calls\nHeader file: pthread.h\nLibrary (stand-alone or part of another library)\nAdd -pthread to the gcc options on Linux\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 23,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n23\nThe Pthreads API\n❑Thread management\nCreation\nJoining\nDetaching\nSet/query attributes\n❑Synchronization\nMutexes: Control access to mutual exclusion\nsections\nCondition variables: Control conditional inter-\nthreads communications\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 24,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n24\nThread Management:\nCreation\n❑Once created, threads are peers, and may create other\nthreads: there is no implied hierarchy or dependency\nbetween threads.\n❑The maximum number of threads depends on the\nimplementation\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 25,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n25\nThread Management:\nCreation\n❑thread: identifier for the new thread returned by the\nsubroutine\n❑attr: used to set thread attributes\nJoinable/detached\nScheduling\nStack size\n❑start_routine: the C routine that the thread will\nexecute once it is created.\n❑arg: argument passed to start_routine. It must be\npassed by address as a pointer cast of type void\nint pthread_create(pthread_t * thread, const pthread_attr_t * attr,\nvoid * (* start_routine) (void *), void *arg)\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 26,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n26\nThread Management:\nTermination\n❑The thread returns from its starting routine\n❑The thread makes a call to the pthread_exit\nsubroutine\n❑The thread is canceled by another thread via the\npthread_cancel routine\n❑The entire process is terminated\n• (Created threads survive if main calls\npthread_exit)\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 27,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n27\nThread Management:\nJoining\n❑pthread_join blocks the calling thread until the\nspecified thread terminates\n❑retval will contain the copy of the argument of\npthread_exit\nint pthread_join(pthread_t thread, void ** retval)\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 28,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n28\nThread Management:\nJoining vs. Detaching\n❑Threads can be created as joinable or detached\n❑A joinable thread can become detached (not vice versa)\n❑Explicitly set joinable or detached attribute\nDefault attribute should be joinable\nNot all implementations adopt this default\nDetached threads may consume less resources\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 29,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n29\nThread Management:\nExercise\nint D1,D2,D3;\nvoid *return_value;\npthread_t th1, th2, th3;\npthread_attr_t attr;\nvoid task1(){\nD1 = 7;\nD2 = 5;\nD3 = 3; }\nvoid* task2(void*){\nD3 = D1 + 5;\npthread_exit((void *) 0); }\nvoid* task3(void *){\nD1 = D1 + 2;\ntask4(); }\nvoid task4(){\nD1 = D1 + 4;\npthread_exit((void *) 0); }\nvoid task5(){\nD2 = D2 + 3;\nD3 = D3 + 3; }\nvoid* task6(void*){\nD2 = D2 + 7;\nD1 = 5;\npthread_exit((void *) 0); }\nvoid task7(){\nTemp = D1;\nD2 = D2 + Temp;\nD1 = D1 + 2; }\nint main(int argc, char ** argv) {\npthread_attr_init(&attr);\npthread_attr_setdetachstate(&attr,\nPTHREAD_CREATE_JOINABLE);\ntask1();\npthread_create(&th2, &attr, task2, NULL);\npthread_create(&th3, &attr, task3, NULL);\ntask5();\npthread_join(th2, &return_value);\npthread_join(th3, &return_value);\npthread_create(&th1, &attr, task6, NULL);\ntask7();\npthread_join(th1, &return_value);\nprintf(\"%d %d %d\\n\", D1, D2, D3); }\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 30,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n30\nThread Management:\nExercise\n❑Draw a diagram with the threads, the tasks they execute, and\nsynchronization points.\n❑Assume that all tasks are atomic (i.e., threads do not interfere with\neach other). What are the possible values printed at the end?\n❑What happens if tasks are not atomic?\n❑Does Task 4 always execute before Task 6?\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 31,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n31\nThread Management:\nJoining through Barriers\n❑pthread_join requires to wait for a specific thread\nexit\n❑Several threads can be synchronized among them\nthrough barriers\nall the threads of the group need to wait for all the\nother threads, then they can resume working\n❑count is the number of threads to be waited\n❑Not all implementations include barriers!\nint pthread_barrier_init(pthread_barrier_t * barrier,\npthread_barrierattr_t * attr, unsigned int count)\nint pthread_barrier_wait(pthread_barrier_t * barrier)\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 32,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n32\nSynchronization:\nMutexes\n❑Mutex (mutual exclusion) variables are the basic\nmethod to protect shared data when multiple writes\noccur\n❑Only one thread can lock a mutex variable at any given\ntime\n❑If several threads try to lock a mutex only one thread\nwill be successful\n❑Threads that could not acquire the mutex are blocked\npthread_mutex_lock(&my_lock);\n/* critical section */\npthread_mutex_unlock(&my_lock);\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 33,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n33\nSynchronization:\nMutexes\nThread 1\nThread 2\nlock(a);\nlock(b);\nlock(b);\nlock(a);\n❑Three types of mutexes:\nNormal\nRecursive\nError check\n❑Less blocking overhead: trylock\nThe thread can keep on working while the lock is not\navailable\n❑Multiple mutexes can lead to deadlocks\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 34,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n34\nSynchronization:\nCondition Variables\n❑Mutexes implement synchronization by serializing data\naccesses\n❑Condition variables allow threads to synchronize\nexplicitly by signaling the meeting of a condition\n❑Without condition variables, the programmer would\nneed to poll to check if the condition is met\nThread 1\nThread 2\nlock(a);\nwait on(cond, a);\ndo work;\nunlock(a);\nlock(a);\ndo work;\nsignal(cond);\nunlock(a);\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 35,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n35\nExamples Link\nhttps://colab.research.google.com/drive/19e-\n2QBftsBi2CNJCPE54Bcy5SLMfQGDL?usp=sharing\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 36,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n36\nvoid *PrintHello(void *threadid)\n{\n// some long computation\nprintf(\"%ld: Hello World!\\n\", (long) threadid);\npthread_exit(NULL);\n}\nint main()\n{\npthread_t threads[5];\nint rc;\nlong t;\nfor(t=0; t<5; t++){\nprintf(\"In main: creating thread %ld\\n\", t);\nrc = pthread_create(&threads[t], NULL, PrintHello, (void *)t);\nif (rc){\nprintf(\"ERROR; return code from pthread_create() is %d\\n\", rc);\nexit(-1);\n}\n}\n}\nHello World - Pthreads\n❑There is an error in here. What will\nhappen at runtime?\n❑Are the printed messages going to be\nin order?\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 37,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n37\npthread_mutex_t mux;\npthread_cond_t cond;\nint actual_condition = 0;\nvoid *message(void * tID) {\nif (*((unsigned int *) tID) == 0)\n{\npthread_mutex_lock(&mux);\nprintf(\"Hello, \");\nactual_condition = 1;\npthread_cond_signal(&cond);\npthread_mutex_unlock(&mux);\n}\nelse\n{\npthread_mutex_lock(&mux);\nwhile (actual_condition == 0)\n{\npthread_cond_wait(&cond, &mux);\n}\nprintf(\"World!\\n\");\npthread_mutex_unlock(&mux);\n}\nreturn 0;\n}\nMutexes and conditional variables\nint main() {\nunsigned int idx[2];\npthread_t threads[2];\npthread_attr_t attr;\npthread_attr_init(&attr);\npthread_attr_setdetachstate(&attr,\nPTHREAD_CREATE_JOINABLE);\npthread_mutex_init(&mux, NULL);\npthread_cond_init(&cond, NULL);\nfor (unsigned int ii = 0; ii < 2; ii++) {\nidx[ii] = ii;\npthread_create(&threads[ii], &attr, message,\n(void *) &idx[ii]);\n}\npthread_join(threads[1], NULL);\npthread_mutex_destroy(&mux);\npthread_cond_destroy(&cond);\npthread_attr_destroy(&attr);\nreturn 0;\n}\n❑Synchronization constructs enforce execution order\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 38,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n38\nCalculation of pi - Montecarlo/1\n❑Ratio between areas can\nbe approximated by\nratio between internal\nand external points\n❑Main computation:\ncheck if a point is\ninternal or not\n❑Each point can be\nchecked in parallel\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 39,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n39\npthread_barrier_init(&barrier, NULL, num_threads + 1);\nfor(index = 0; index < num_threads; index++)\n{\nindexes[index] = index;\npthread_create(&threads[index], &attr, check_points, (void *) &indexes[index]);\n}\n/* Wait the end of all the threads */\npthread_barrier_wait(&barrier);\ndouble pi = (4.0 * inside_points)/num_points;\nCalculation of pi - Montecarlo/2\nfor(i = 0; i < num_points_per_thread; i++)\n{\ndouble x = (rand_r(&seed)) / (double) RAND_MAX;\ndouble y = (double) rand_r(&seed) / (double) RAND_MAX;\nif(x*x + y*y <= 1)\nlocal_count++;\n}\npthread_mutex_lock(&mutex);\ninside_points += local_count;\npthread_mutex_unlock(&mutex);\npthread_barrier_wait(&barrier);\n❑How is access to the shared\nvariable solved?\n❑Why is the index argument\npassed like that?\n❑Why do we need the barrier?\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 40,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n40\nMulti rate band pass filter/1\nFIR FILTER\nFIR FILTER\nDOWNSAMPLE\nUPSAMPLE\n❑Pipeline implementation with four\nthreads\n❑Stages work on “windows” of input,\nnot on single samples: y[i] = f(x[i], x[i-\n1], x[i-2], …)\n❑Buffer between stages:\n►Producer cannot overwrite data not yet read\nby Consumer\n►Buffer size should be minimized\nProducer\nConsumer\nConsumer Window\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 20
+    },
+    {
+      "physical_page": 41,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n41\nMulti rate band pass filter/2\npthread_create(&threads[0], &attr, convolution_1, NULL);\npthread_create(&threads[1], &attr, downsample, NULL);\npthread_create(&threads[2], &attr, upsample, NULL);\npthread_create(&threads[3], &attr, convolution_2, NULL);\nmain\nfor(index = 0; index < WINDOW_SIZE; index++)\n{\nunsigned int coefficient_index = 0;\nfor(coefficient_index = 0; coefficient_index < FILTER_SIZE; coefficient_index++)\n{\nbuffer[out_buffer_position] += filter[coefficient_index] * input[in_position];\n}\nout_buffer_position++;\nif(out_buffer_position == BUFFER_SIZE)\n{\nout_buffer_position = 0;\n}\n}\npthread_barrier_wait(&barrier);\nconvolution\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 42,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n42\nProducer – consumer work queue/1\nPRODUCER\nCONSUMER\n❑Producer places a task in the work queue, if it is empty\n❑Consumer picks a task from the work queue, if it is full,\nand executes it\n❑Single producer, single consumer, single task (but easily\nscalable)\nWork queue\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 43,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n43\nvoid *producer(void\n*producer_thread_data) {\nint inserted;\nstruct task my_task;\nwhile (!done()) {\ninserted = 0;\ncreate_task(&my_task);\nwhile (inserted == 0) {\npthread_mutex_lock(&queue_lock);\nif (task_available == 0) {\ninsert_into_queue(my_task);\ntask_available = 1;\ninserted = 1;\n}\npthread_mutex_unlock(&queue_lock);\n}\n}\n}\nProducer – consumer work queue/2\nvoid *consumer(void *consumer_thread_data)\n{\nint extracted;\nstruct task my_task;\nwhile (!done()) {\nextracted = 0;\nwhile (extracted == 0) {\npthread_mutex_lock(&queue_lock);\nif (task_available == 1) {\nextract_from_queue(&my_task);\ntask_available = 0;\nextracted = 1;\n}\npthread_mutex_unlock(&queue_lock);\n}\nprocess_task(my_task);\n}\n}\n❑How can we reduce the locking\noverhead?\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 44,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n44\nOpenMP\n❑OpenMP (Open Multi-Processing) is an API for multi-\nthreaded shared memory programming\nProvides compiler directives (~80%), library\nroutines (~19%), and environment variables (~1%)\nNeeds compiler support\nHeader omp.h\nAdd -fopenmp to the gcc options on Linux\n❑Evolving standard (first specification in 1997, version\n5.1 in 2020)\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 45,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n45\nOpenMP\n❑Standardization and portability\nStandard across a variety of shared memory\narchitectures and platforms\nSupports Fortran, C and C++\nScalable from embedded systems to the\nsupercomputer\n❑Ease of use\nSimple and limited set of directives →3 or 4 are\nenough to implement significant parallelism\nIncremental parallelization of a serial program\nCoarse-grained and fine-grained parallelism\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 46,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n46\nOpenMP\n❑OpenMP is based on the fork-join paradigm:\nA master thread forks a specified number of slave\nthreads\nTasks are divided among slaves\nSlaves run concurrently as the runtime environment\nallocates threads to different processors\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 47,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n47\nOpenMP C/C++ Syntax\n❑Preprocessor directives called pragma (pragmatic\ninformation).\nThey are the main part of the OpenMP standard\nIdentify tasks and their synchronizations\n#pragma omp <name> [list of clauses]\n❑Auxiliary C functions\nUsed to set and get relevant information such as\nnumber of available threads\nUsed to manage explicit locks\n❑Environment variables\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 48,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n48\nOpenMP\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 49,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n49\nParallel control structures\n#pragma omp parallel\n{\n/* parallel section */\n}\n❑OpenMP programs execute serially until they reach a\nparallel directive\nThe thread that was executing the code spawns a\ngroup of slave threads and becomes the master\n(thread ID 0)\nThe code in the structured block is replicated, each\nthread executes a copy\nAt the end of the block there is an implied barrier,\nonly the master thread continues\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 50,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n50\nParallel control structures\n❑Optional clauses to the parallel directive:\nConditional parallelization with if(condition)\nNumber of spawned threads with\nnum_threads(int)\nData scope clauses (see later)\n❑Under the hood, your compiler might replace the\ndirective with a Pthreads implementation\n#pragma omp parallel num_threads (8)\nfor (i = 0; i < 8; i++)\npthread_create(...);\nfor (i = 0; i < 8; i++)\npthread_join(...);\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 9
+    },
+    {
+      "physical_page": 51,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n51\nParallel control structures\n❑The number of threads in a parallel region is\ndetermined by the following factors, in order of\nprecedence:\nEvaluation of the if clause\nValue of the num_threads clause\nUse of the omp_set_num_threads() library\nfunction\nSetting of the OMP_NUM_THREADS environment\nvariable\nImplementation default, e.g., the number of CPUs\non a node.\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 52,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n52\nWork sharing\n❑Work-sharing constructs divide the execution of a code\nregion among the members of the team that encounter\nit\nA work-sharing construct must be enclosed within a\nparallel region for the directive to execute in\nparallel\nWork-sharing constructs do not launch new threads\nThere is no implied barrier upon entry to a work-\nsharing construct, however there is an implied\nbarrier at the end of a work sharing construct\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 53,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n53\nWork sharing\nfor: shares iterations of\na loop across the team\n(data parallelism)\nsections: breaks work\ninto separate, discrete\nsections, each\nexecuted by a thread\n(functional parallelism)\nsingle/master: serializes\na section of code.\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 54,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n54\n❑Parallelize execution of iterations\nIterations number cannot be internally modified\n❑Possible clauses include:\nschedule describing how iterations of the loop are\ndivided among the threads in the team\nnowait to avoid synchronizing at the end of the\nparallel loop.\nData-scope clauses (see later)\nWork sharing\n#pragma omp parallel\n{\n#pragma omp for\n/* for loop */\n}\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 55,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n55\nWork sharing\n❑A reduction variable in a loop aggregates (e.g.,\naccumulates) a value that:\ndepends on each iteration of the loop\ndoes not depend on the iteration order\n❑The reduction (operator: list) clause helps to\nperform a reduction\nA private copy of each variable in the list is updated\nby each thread\nAt the end the reduction operation is applied to all\nprivate copies and the end result is written into a\nglobal variable\nAvailable operators: + * - & | ^ && || min max\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 56,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n56\nWork sharing\n❑Most typical for schedules\nstatic: loop iterations are divided into blocks of\nsize chunk and then statically assigned to threads. If\nchunk is not specified, the iterations are evenly (if\npossible) divided contiguously among the threads\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 57,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n57\nWork sharing\n❑Most typical for schedules\ndynamic: loop iterations are divided into blocks of\nsize chunk and distributed at runtime among the\nthreads; when a thread finishes one chunk, it is\ndynamically assigned another. The default chunk\nsize is 1\nStatic\nDynamic\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 58,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n58\nWork sharing\n❑Most typical for schedules\nruntime: depends on the environment variable\nOMP_SCHEDULE\nguided: static, gradually decreases the chunk size\n(chunk specifies the smallest one)\n",
+      "embedded_image_count": 2,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 59,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n59\nWork sharing\n❑Trade-off between low overhead (large chunks, static\nscheduling) and load balancing (small chunks, dynamic\nscheduling)\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 60,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n60\nWork sharing\n#pragma omp parallel\n{\n#pragma omp sections\n{\n#pragma omp section\n{\n/* code section 1 */\n}\n#pragma omp section\n{\n/* code section 2 */\n}\n}\n}\n❑Specifies that the\nenclosed section(s) of\ncode are to be\nexecuted in parallel\n❑Each section is\nexecuted once by a\nthread in the team\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 61,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n61\nWork sharing\n❑single specifies that a section of a code is executed\nonly by a single thread\n❑master specifies that a section of a code is executed\nonly by the master\n#pragma omp parallel\n{\n#pragma omp single\n{\n/* code section */\n}\n#pragma omp master\n{\n/* code section */\n}\n}\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 62,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n62\nSynchronization\n❑The critical directive specifies a region of code that\nmust be executed by only one thread at a time\n❑The optional name enables multiple different critical\nregions:\nnames act as global identifiers: different critical\nregions with the same name are treated as the same\nregion\nall critical sections which are unnamed are\ntreated as the same section\n#pragma omp critical [name]\n{\n/* code section */\n}\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 63,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n63\nSynchronization\n❑The barrier directive synchronizes all threads in the\nteam\n❑When a barrier directive is reached, a thread will wait\nat that point until all other threads have reached that\nbarrier. All threads then resume executing in parallel\nthe code that follows the barrier\n❑Not very used because of implicit synchronization of\nother constructs\n#pragma omp barrier\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 64,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n64\nSynchronization\n❑The atomic directive ensures that a specific storage\nlocation is accessed atomically\n❑Multiple reads and writes are not allowed\n❑Only valid for the following statement, not for a\nstructured block\n#pragma omp atomic\n/* statement */\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 65,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n65\nData environment\n❑OpenMP is based upon the shared memory\nprogramming model so most variables are shared by\ndefault\n❑The OpenMP Data Scope Attribute Clauses are used to\nexplicitly define how variables should be scoped. They\ninclude:\nprivate\nshared\ndefault\nreduction\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 66,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n66\nData environment\n❑Data Scope Attribute Clauses are used in conjunction\nwith several directives to\ndefine how and which data variables in the serial\nsection of the program are transferred to the\nparallel sections\ndefine which variables will be visible to all threads in\nthe parallel sections and which variables will be\nprivately allocated to all threads\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 67,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n67\nData environment\n❑The private clause declares variables in its list to be\nprivate to each thread\n❑private variables behave as follows:\na new object of the same type is declared once for\neach thread in the team\nall references to the original object are replaced with\nreferences to the new object\nassume that each variable is uninitialized for each\nthread – or use firstprivate\n#pragma omp <name> private (list)\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 68,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n68\nData environment\n❑The shared clause declares variables in its list to be\nshared among all threads in the team\n❑A shared variable exists in only one memory location\nand all threads can read or write to that address\n❑It is the programmer's responsibility to ensure that\nmultiple threads properly access shared variables\n#pragma omp <name> shared (list)\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 69,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n69\nData environment\n❑The scope of all variables is set to shared or none\ndefault(shared)is already the default, so it can\nbe omitted\n❑Specific variables can be exempted from the default\nusing specific clauses (private, shared, etc.)\n❑Using none as a default requires that the programmer\nexplicitly scope all variables\n❑In some implementations default (private) is also\nan option\n#pragma omp <name> default (shared | none)\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 70,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n70\nThe OpenMP memory model\n❑Threads have private memory and they can access a\nshared memory (single address space)\n❑Variables are scoped through appropriate clauses\n❑What happens when a thread modifies a shared\nvariable? When do the other threads see the modified\nvalue? →Memory consistency model\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 71,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n71\nThe OpenMP memory model\n❑When does Thread 0 see the modification to y?\nWhen does Thread 1 see the modification to x?\n❑The compiler does not know how threads will\ninteract. What happens if it moves the assignment to\nx after the if construct?\n❑In what order are variables stored in the main\nmemory?\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 72,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n72\nThe OpenMP memory model\n❑Sequential memory consistency: each thread\nperforms loads and stores in the original sequential\norder, and stores are atomic\n❑Only one thread executes function_call\n❑Excludes optimizations that move instructions, limits\nperformance\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 73,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n73\nThe OpenMP memory model\n❑OpenMP employs a relaxed memory consistency\nmodel, i.e., all threads have the same view of\nmemory at specific points in the code (consistency\npoints)\n❑In between such points each thread has its own\ntemporary view of memory which may be different\nfrom the temporary view of other threads\n❑Read-only data →no consistency issues\n❑Shared data that needs to be modified →possible\ndata races\n❑The user needs to know when a shared variable may\nbe read reliably\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 74,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n74\nThe OpenMP memory model\nWith a relaxed consistency\nmodel, how do I know the\nnext thread is going to read\nthe most up-to-date version\nof sum?\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 8
+    },
+    {
+      "physical_page": 75,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n75\nThe OpenMP memory model\n❑The flush directive enforces global consistency of\nshared variables\n❑Between a flush and the next update of shared\nvariables all threads are guaranteed to have the\nsame global view of all shared memory\n❑Without flush-set all shared variables are affected;\nif possible, don’t use a flush-set\nCompilers are allowed to move flush constructs if\nthey have a disjoint set\nDifficult to use correctly, invalid behavior\n#pragma omp flush [flush-set]\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 76,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n76\nThe OpenMP memory model\n❑All threads must execute the same flush to\nguarantee consistency\n❑To simplify development, a flush construct is\nimplied:\nDuring a barrier region\nAt entry and exit of parallel and critical\nAt exit from worksharing constructs, unless\nnowait is specified\n❑A flush construct is not implied\nAt entry of worksharing constructs\nAt entry and exit of master\n#pragma omp flush [flush-set]\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 77,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n77\nThe OpenMP memory model\nEnsures we read\nexecution_state[i] correctly\nAvoids hanging forever\nAssuming master controls the value of execution_state[i], it will also\nneed a flush after changing it\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 78,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n78\nCredits & References\n❑Introduction to Parallel Computing, and POSIX Threads\nProgramming by B. Barney, Lawrence Livermore National\nLaboratory https://hpc.llnl.gov/training/tutorials\n❑UC Berkeley CS267: Applications of Parallel Computers\nhttps://sites.google.com/lbl.gov/cs267-spr2020\n❑Introduction to Parallel Computing, A. Grama, A. Gupta, Gg.\nKarypis, V. Kumar\nhttps://www.cs.purdue.edu/homes/ayg/book/Slides/\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 79,
+      "width_points": 720.0,
+      "height_points": 540.0,
+      "text": "Serena Curzel\n79\nCredits & References\n❑I.Foster, “Designing and Building Parallel Programs”,\nAddison-Wesley, 1995\n❑Video series from Tim Mattson (Intel) Introduction to\nOpenMP\n❑Ruud van der Pas, Eric Stotzer, and Christian Terboven,\n“Using OpenMP-The Next Step. Affinity, Accelerators,\nTasking, and SIMD”, MIT Press 2017\n❑Victor Eijkhout, “The art of HPC”,\nhttps://theartofhpc.com\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png",
+    "contact-003.png",
+    "contact-004.png",
+    "contact-005.png",
+    "contact-006.png",
+    "contact-007.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/NumPy Crash Course.ipynb",
+    "bytes": 31782,
+    "sha256": "6c5c494b89880eb02a64fd426620c7d7f3d5badf60fa47977b30f3ce2eea2ca6"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/PyTorch Tensors Crash Course.ipynb",
+    "bytes": 16544,
+    "sha256": "c5cabab7f0ebac10f6b14a12b8ebcf6fe93cd9fa6e40e599ca07beecb1ebe1e0"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/Python Crash Course.ipynb",
+    "bytes": 24039,
+    "sha256": "483c567611a2916c838fc90192a2f2a9f225226f82b9fcbf4feebc5b8e7ea6d4"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 1/Feedforward Neural Networks.ipynb",
+    "bytes": 29691,
+    "sha256": "3679d0ce75ac0bd5694268357ba3c29c48409d075ed75e740d3ea7be12ea9e85"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 1/Roberto Basla's Personal Room-20261006 1002-1 (transcribed on 26-nov-2026 17-58-48).txt",
+    "bytes": 47422,
+    "sha256": "47ba26c1ba3ab91d304ea615906157023140bc331d31d1d85f9a4fab41f47621"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 2/Overfitting and Regularisation.ipynb",
+    "bytes": 52410,
+    "sha256": "535d53a3bd533fba75eba64ddecd23a6327b6d758050d65637da653d37a4db9a"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 2/Sala riunioni personale di Carlo Sgaravatti-20261012 0802-1 (transcribed on 26-nov-2026 18-09-04).txt",
+    "bytes": 30449,
+    "sha256": "01bae588cdbefcf790a128a519c2a2b5b0dee7b7134823c9a137331dbc26a21d"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 3/Cross Validation and Tuning.ipynb",
+    "bytes": 59208,
+    "sha256": "8ad86218f7e71330a9545aee202ceee2a954cbf8570cef02974efe54b533b9a8"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 3/Lecture 3 - Cross Validation and Hyperparameters Tuning (Basla, Sgaravatti).pdf",
+    "bytes": 1083109,
+    "sha256": "0d5e95ce216b8b62c4beb56f4c3b6530f89fad8f0d6892b8096618063317ff33"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 3/Sala riunioni personale di Carlo Sgaravatti-20261013 1007-3 (transcribed on 26-nov-2026 18-01-47).txt",
+    "bytes": 50957,
+    "sha256": "9690f3f586709982c7c42c11b7f174575e4b6dce4177a082ae0a0503abb77605"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 4/Sala riunioni personale di Carlo Sgaravatti-20261026 0904-1 (transcribed on 26-nov-2026 17-53-17).txt",
+    "bytes": 51574,
+    "sha256": "078eb6ce04b541a6838f28318634ee01a483401a2cc30cee9700cd3bc497c9f6"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 4/Timeseries Classification.ipynb",
+    "bytes": 69640,
+    "sha256": "67f31fbe10c6938c623ed116edbf62c6177a036b1597de42d8730e447ade0084"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 5/Roberto Basla's Personal Room-20261027 1047-1 (transcribed on 26-nov-2026 17-56-01).txt",
+    "bytes": 45399,
+    "sha256": "4b65e5732be90f04049d51c907c470450ec608a8754ad61fbb352bf12ebaa5c4"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 5/Timeseries Forecasting.ipynb",
+    "bytes": 47557,
+    "sha256": "7d6f210ae2ea2ece693b3406c3d64aac35fc751653b186e6a921da02ee3e7571"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 6/Convolutional Neural Networks.ipynb",
+    "bytes": 46672,
+    "sha256": "8f1820ee3b39f5226bae3570aaa0829f272b3f85ab095325cb521e5c682a12ed"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 6/Roberto Basla's Personal Room-20261109 0901-1 (transcribed on 26-nov-2026 17-46-54).txt",
+    "bytes": 54202,
+    "sha256": "ab74f3342349f37af1201f7c7a3ad2a835864b07fee23c29a4ec4c878d49d05d"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 6/Template Matching CIFAR-10.ipynb",
+    "bytes": 27660,
+    "sha256": "4b3a84868aae281e0362cc75794c5e15388fe8b9e816308127944d4be6b6416e"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 6/Template Matching MNIST.ipynb",
+    "bytes": 27242,
+    "sha256": "ce050b334412b420de193415f61108178c8394f4dbb76128c3a9f3b507855f8b"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 7/Image Augmentation and Image Retrieval.ipynb",
+    "bytes": 45889,
+    "sha256": "741520f125f70c4ddacf3ead5b3ab7519579577234bb56943a2635a58ead9cd5"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 7/Roberto Basla's Personal Room-20261116 0857-1 (transcribed on 26-nov-2026 17-50-08).txt",
+    "bytes": 55349,
+    "sha256": "88312c96e6955c4af349b79372ab9f2d15a908282c26387ce52fb24c8a9a7485"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 7/Transfer Learning and Fine-Tuning.ipynb",
+    "bytes": 41447,
+    "sha256": "c5806e8178a00a10c4774631ac2232af67ffebf03c0b0dea28f9d0948a81d5f2"
+  },
+  {
+    "path": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Logbook.docx",
+    "bytes": 7927414,
+    "sha256": "71f66b69364ca71309196b5f7a8a42c45b375421d516f81696e6294eaf150f94"
+  }
+]

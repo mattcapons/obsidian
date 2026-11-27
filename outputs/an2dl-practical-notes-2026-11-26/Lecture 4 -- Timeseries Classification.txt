@@ -1,0 +1,1208 @@
+SOURCE: University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 4/Timeseries Classification.ipynb
+METADATA: {"colab": {"provenance": [], "gpuType": "T4"}, "kernelspec": {"name": "python3", "display_name": "Python 3"}, "language_info": {"name": "python"}, "accelerator": "GPU"}
+
+CELL 0 [markdown]
+# **Artificial Neural Networks and Deep Learning**
+
+---
+
+## **Lecture 4: Timeseries Classification**
+
+<img src="https://drive.google.com/uc?export=view&id=1bqyr7B5pobErjh_NZLDXwlpunaLuvOE5" width="500"/>
+
+CELL 1 [markdown]
+### 🌐 **Google Drive Connection**
+
+CELL 2 [code]
+from google.colab import drive
+drive.mount("/gdrive")
+current_dir = "/gdrive/My\\ Drive/[2026-2027]\\ AN2DL/Lecture\\ 4"
+%cd $current_dir
+
+CELL 3 [markdown]
+### ⚙️ **Libraries Import**
+
+CELL 4 [code]
+# Install the libraries that are not preinstalled on Colab
+!pip install -q torchinfo
+
+# Set seed for reproducibility
+SEED = 42
+
+import os
+import re
+import copy
+import time
+import random
+from itertools import product
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from IPython.display import clear_output
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+
+import torch
+from torch import nn
+from torch.utils.data import TensorDataset, DataLoader
+from torchinfo import summary
+
+# Trained weights are saved in this folder, one file per model
+MODELS_DIR = 'models/Timeseries Classification'
+os.makedirs(MODELS_DIR, exist_ok=True)
+
+
+def weights_path(name):
+    """File where the weights of the model called `name` are saved."""
+    return f"{MODELS_DIR}/{re.sub(r'[^A-Za-z0-9]+', '_', name).strip('_').lower()}.pt"
+
+
+# Seed the Python, NumPy and PyTorch random number generators
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+
+# Use the GPU when available; cuDNN then picks the fastest algorithms for the fixed input sizes
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+torch.backends.cudnn.benchmark = True
+print(f"PyTorch version: {torch.__version__}")
+print(f"Device: {device}")
+
+# Shared plot style: colour-blind-safe palette, light grid
+PALETTE = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948']
+sns.set_theme(style='whitegrid', palette=PALETTE, font_scale=1.2,
+              rc={'grid.color': '#e1e0d9', 'axes.edgecolor': '#c3c2b7', 'lines.linewidth': 2})
+
+CELL 5 [markdown]
+### ⏳ **Data Loading**
+
+The WISDM activity recognition dataset: accelerometer readings, along three axes and 20 times per second, from smartphones kept in the front pocket of 36 users while walking, jogging, going up or down stairs, sitting and standing. About 1.1 million readings in total.
+
+CELL 6 [code]
+# Download the dataset once; later runs reuse the local copy
+DATASET_NAME = "activities_recognition.txt"
+DATASET_ID = "1QqyAJndGqPa-pWgyI63SuBAT__GnmL1b"
+if not os.path.exists(DATASET_NAME):
+    !gdown -q {DATASET_ID} -O {DATASET_NAME}
+
+# One reading per row: user, activity, timestamp and acceleration along the three axes
+columns = ['user_id', 'activity', 'timestamp', 'x_axis', 'y_axis', 'z_axis']
+df = pd.read_csv(DATASET_NAME, header=None, names=columns).dropna()
+SENSORS = ['x_axis', 'y_axis', 'z_axis']
+df[SENSORS] = df[SENSORS].astype(np.float32)
+
+# Recording glitches: readings with timestamp 0, almost all with zero acceleration on the three axes,
+# which is impossible with gravity acting on the phone; they are removed
+glitches = df['timestamp'] == 0
+print(f"Readings with timestamp 0, removed: {glitches.sum():,}, per activity: "
+      f"{df.loc[glitches, 'activity'].value_counts().to_dict()}")
+df = df[~glitches]
+print(f"Readings: {len(df):,}, users: {df['user_id'].nunique()}")
+
+CELL 7 [markdown]
+### 🔎 **Exploration and Data Analysis**
+
+CELL 8 [code]
+df.head()
+
+CELL 9 [code]
+# Readings per activity, from the most to the least frequent: the classes are unbalanced
+counts = df['activity'].value_counts()
+class_names = counts.index.tolist()
+num_classes = len(class_names)
+
+fig, ax = plt.subplots(figsize=(12, 4.5))
+ax.bar(class_names, counts.values, color=PALETTE[0])
+for i, count in enumerate(counts.values):
+    ax.text(i, count, f"{count / counts.sum():.0%}", ha='center', va='bottom')
+ax.set(title='Readings per activity', ylabel='Readings')
+ax.grid(axis='x', visible=False)
+plt.tight_layout()
+plt.show()
+
+CELL 10 [code]
+# Readings per user: some users contribute much more than others
+fig, ax = plt.subplots(figsize=(16, 4))
+per_user = df['user_id'].value_counts().sort_index()
+ax.bar(per_user.index.astype(str), per_user.values, color=PALETTE[0])
+ax.set(title='Readings per user', xlabel='User', ylabel='Readings')
+ax.grid(axis='x', visible=False)
+ax.margins(x=0.01)
+plt.tight_layout()
+plt.show()
+
+CELL 11 [code]
+# Ten seconds (200 readings) of each activity, from the first user who recorded it
+fig, axes = plt.subplots(2, 3, figsize=(16, 7), sharex=True, sharey=True)
+for ax, activity in zip(axes.flat, class_names):
+    recording = df[df['activity'] == activity]
+    recording = recording[recording['user_id'] == recording['user_id'].iloc[0]]
+    for colour, sensor in zip(PALETTE, SENSORS):
+        ax.plot(np.arange(200) / 20, recording[sensor].values[:200], color=colour, linewidth=1.2, label=sensor)
+    ax.set(title=activity)
+for ax in axes[1]:
+    ax.set_xlabel('Seconds')
+for ax in axes[:, 0]:
+    ax.set_ylabel('Acceleration (m/s²)')
+axes[0, 0].legend(loc='upper right', fontsize=10)
+plt.tight_layout()
+plt.show()
+
+CELL 12 [markdown]
+### 🔄 **Data Preprocessing**
+
+A **recording** is all the readings of one user doing one activity. The data are split by recording, never by reading or by window: the windows of a recording overlap and are strongly correlated, so a recording shared between training and test would leak into the test score.
+
+`split_recordings` makes one split in two stratified steps, as in Lecture 3:
+1. 15% of the recordings of each activity go to the test set;
+2. 15% of the remaining recordings of each activity go to the validation set, the others to training.
+
+The same person can therefore appear in training with one activity and in testing with another. Each value of `split` gives a different random draw, which the cross-validation later on relies on; `split=0`, Split 1 in the cross-validation, is the split of the experiments below.
+
+CELL 13 [code]
+def split_recordings(recordings, split, test_size, seed=SEED):
+    """Training, validation and test recordings of one split, drawn at random and stratified by activity."""
+    # Test recordings first, then the validation ones from the rest; the split index changes the random draw
+    train_val, test = train_test_split(recordings, test_size=test_size, random_state=seed + split,
+                                       stratify=recordings['activity'])
+    train, val = train_test_split(train_val, test_size=test_size, random_state=seed + split,
+                                  stratify=train_val['activity'])
+    return train['recording'], val['recording'], test['recording']
+
+
+# One recording per user and activity, named after both
+df['recording'] = df['user_id'].astype(str) + '_' + df['activity']
+recordings = df[['recording', 'activity']].drop_duplicates()
+print(f"Recordings: {len(recordings)}")
+
+TEST_SIZE = 0.15
+train_recordings, val_recordings, test_recordings = split_recordings(recordings, 0, TEST_SIZE)
+df_train, df_val, df_test = [df[df['recording'].isin(part)]
+                             for part in (train_recordings, val_recordings, test_recordings)]
+
+print(f"Training set:   {len(train_recordings)} recordings, {len(df_train):,} readings")
+print(f"Validation set: {len(val_recordings)} recordings, {len(df_val):,} readings")
+print(f"Test set:       {len(test_recordings)} recordings, {len(df_test):,} readings")
+
+CELL 14 [code]
+# Recordings of each activity in the three sets
+pd.DataFrame({name: part.groupby('activity')['recording'].nunique()
+              for name, part in zip(['Training', 'Validation', 'Test'], [df_train, df_val, df_test])}
+             ).reindex(class_names).fillna(0).astype(int)
+
+CELL 15 [markdown]
+Lectures 1 and 3 scaled the inputs to [0, 1] with min-max scaling. Here the readings are **standardised** instead: each axis minus its mean, divided by its standard deviation, with the statistics of the training recordings. Recurrent networks learn more steadily from inputs centred on zero.
+
+CELL 16 [code]
+# Activities as integers, from the most to the least frequent
+label_mapping = {name: i for i, name in enumerate(class_names)}
+
+# Integer labels, and standardisation with the statistics of the training recordings only
+mean, std = df_train[SENSORS].mean(), df_train[SENSORS].std()
+scaled = []
+for part in (df_train, df_val, df_test):
+    part = part.assign(label=part['activity'].map(label_mapping))
+    part[SENSORS] = (part[SENSORS] - mean) / std
+    scaled.append(part)
+df_train, df_val, df_test = scaled
+df_train.head()
+
+CELL 17 [markdown]
+The networks classify **windows** of `WINDOW_SIZE` consecutive readings, each labelled with the activity of its recording. `build_sequences` cuts them:
+1. **one recording at a time**, so that a window never mixes two users or two activities;
+2. **one continuous stretch at a time**: where two consecutive timestamps are more than a second apart the phone stopped recording, and a window never crosses the pause;
+3. **a new window every `STRIDE` readings** along the stretch. With `WINDOW_SIZE = 200` and `STRIDE = 50`, a stretch of 1,000 readings gives windows starting at readings 0, 50, 100, …, 800: 17 windows, each sharing 150 readings with the next.
+
+The last readings of a stretch, fewer than `STRIDE`, are left out rather than padded with made-up values, and a stretch shorter than a window gives none.
+
+<img src="https://images.openai.com/static-rsc-4/NrSTvF2O8J73Vd0v-tuQyqyQZh4TeIAO0YJH9XDdzv9hIlLIzNHyzlAxWwFBTMM_biyzMDRteqF2e7O02-oOEnMP1ceRF8sKpVXVdpVTFEJTfD6iwJoNnR86dddkFPL-TwLKdF_11HJoJmJqGmFQ1ViSU0PAyhEBzteHuRmLxKSQWrEPrcPWSxIpTxXGqSWm?purpose=fullsize" width=700\>
+
+CELL 18 [code]
+def build_sequences(df, window, stride):
+    """Cut each continuous stretch of each recording (one user, one activity) into overlapping windows."""
+    X, y = [], []
+    for _, recording in df.groupby('recording', sort=False):
+        # Timestamps are in nanoseconds: a jump of more than a second starts a new stretch,
+        # and counting the jumps so far numbers the stretches 0, 1, 2, ...
+        stretch = (recording['timestamp'].diff().abs() > 1e9).cumsum()
+        for _, part in recording.groupby(stretch, sort=False):
+            values = part[SENSORS].values.astype(np.float32)
+            # A window starts every `stride` readings, as long as it fits in the stretch
+            for start in range(0, len(values) - window + 1, stride):
+                X.append(values[start:start + window])
+                # The window takes the activity of its recording
+                y.append(part['label'].iloc[0])
+    # X: (windows, window, 3 axes), y: (windows,)
+    return np.array(X), np.array(y, dtype=np.int64)
+
+CELL 19 [code]
+# Windows of 10 seconds (200 readings at 20 Hz), a new one every 2.5 seconds (50 readings)
+WINDOW_SIZE = 200
+STRIDE = 50
+
+X_train, y_train = build_sequences(df_train, WINDOW_SIZE, STRIDE)
+X_val, y_val = build_sequences(df_val, WINDOW_SIZE, STRIDE)
+X_test, y_test = build_sequences(df_test, WINDOW_SIZE, STRIDE)
+
+# Each window is a sequence of WINDOW_SIZE readings of 3 values
+input_shape = X_train.shape[1:]
+print(f"Training set:   {X_train.shape}, {y_train.shape}")
+print(f"Validation set: {X_val.shape}, {y_val.shape}")
+print(f"Test set:       {X_test.shape}, {y_test.shape}")
+
+CELL 20 [code]
+# Pair windows with labels in PyTorch datasets
+train_ds = TensorDataset(torch.from_numpy(X_train), torch.from_numpy(y_train))
+val_ds = TensorDataset(torch.from_numpy(X_val), torch.from_numpy(y_val))
+test_ds = TensorDataset(torch.from_numpy(X_test), torch.from_numpy(y_test))
+
+# Number of windows processed before each weight update
+BATCH_SIZE = 512
+
+# Shuffle only the training data; validation and test keep a fixed order
+train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True)
+val_loader = DataLoader(val_ds, batch_size=BATCH_SIZE)
+test_loader = DataLoader(test_ds, batch_size=BATCH_SIZE)
+
+# Inspect one training batch: (batch, time steps, features)
+xb, yb = next(iter(train_loader))
+print(f"Features batch shape: {xb.shape}")
+print(f"Labels batch shape: {yb.shape}")
+
+CELL 21 [markdown]
+### 🛠️ **Model Building**
+
+#### **Feed-Forward Baseline**
+
+The network of the previous lectures, as a reference: each window is flattened into 600 numbers (200 readings × 3 axes) and classified at once. It has no built-in notion of time: two neighbouring readings are, for it, just two unrelated inputs.
+
+CELL 22 [code]
+class FeedForwardClassifier(nn.Module):
+    """Flatten the window, then `hidden_layers` layers of `hidden_size` neurons with ReLU and dropout."""
+
+    def __init__(self, input_shape, hidden_layers, hidden_size, num_classes, dropout_rate=0.0):
+        super().__init__()
+        layers, width = [nn.Flatten()], int(np.prod(input_shape))
+        for _ in range(hidden_layers):
+            layers += [nn.Linear(width, hidden_size), nn.ReLU(), nn.Dropout(dropout_rate)]
+            width = hidden_size
+
+        # Output layer: one logit per class
+        layers.append(nn.Linear(width, num_classes))
+        self.net = nn.Sequential(*layers)
+
+    def forward(self, x):
+        return self.net(x)
+
+CELL 23 [markdown]
+#### **Recurrent Classifier**
+
+A recurrent network reads the window one reading at a time and updates a hidden state; the classifier looks at the final hidden state of the last layer (of both directions, if the network is bidirectional). `rnn_type` picks the cell: plain RNN, LSTM or GRU.
+
+CELL 24 [code]
+class RecurrentClassifier(nn.Module):
+    """Recurrent layers (RNN, LSTM or GRU), then a linear classifier on the last hidden state."""
+
+    def __init__(self, input_size, hidden_size, num_layers, num_classes, rnn_type='GRU',
+                 bidirectional=False, dropout_rate=0.0):
+        super().__init__()
+        self.rnn_type, self.num_layers, self.hidden_size = rnn_type, num_layers, hidden_size
+        self.bidirectional = bidirectional
+
+        # Dropout between recurrent layers only, so it needs at least two of them
+        rnn_class = {'RNN': nn.RNN, 'LSTM': nn.LSTM, 'GRU': nn.GRU}[rnn_type]
+        self.rnn = rnn_class(input_size, hidden_size, num_layers, batch_first=True,
+                             bidirectional=bidirectional, dropout=dropout_rate if num_layers > 1 else 0.0)
+
+        # Output layer: one logit per class, from the forward and backward states if bidirectional
+        self.classifier = nn.Linear(hidden_size * (2 if bidirectional else 1), num_classes)
+
+    def forward(self, x):
+        # x: (batch, time steps, features); hidden: (layers * directions, batch, hidden size)
+        _, hidden = self.rnn(x)
+        if self.rnn_type == 'LSTM':
+            hidden = hidden[0]   # an LSTM returns (hidden state, cell state)
+
+        if self.bidirectional:
+            # Last layer, forward and backward directions side by side
+            hidden = hidden.view(self.num_layers, 2, -1, self.hidden_size)
+            last = torch.cat([hidden[-1, 0], hidden[-1, 1]], dim=1)
+        else:
+            last = hidden[-1]
+        return self.classifier(last)
+
+CELL 25 [code]
+# Architecture shared by all the experiments
+HIDDEN_LAYERS = 2
+HIDDEN_SIZE = 128
+DROPOUT_RATE = 0.2
+
+
+def make_model(rnn_type=None, bidirectional=False):
+    """Build a fresh model, reseeded: the feed-forward baseline, or a recurrent classifier of type `rnn_type`."""
+    torch.manual_seed(SEED)
+    if rnn_type is None:
+        return FeedForwardClassifier(input_shape, HIDDEN_LAYERS, HIDDEN_SIZE, num_classes, DROPOUT_RATE).to(device)
+    return RecurrentClassifier(input_shape[-1], HIDDEN_SIZE, HIDDEN_LAYERS, num_classes, rnn_type,
+                               bidirectional, DROPOUT_RATE).to(device)
+
+
+summary(make_model(), input_size=(BATCH_SIZE, *input_shape))
+
+CELL 26 [code]
+# A GRU for comparison: its weights are shared across the time steps, so their number does not depend on the window length
+summary(make_model('GRU'), input_size=(BATCH_SIZE, *input_shape))
+
+CELL 27 [markdown]
+### 🧮 **Hyperparameters**
+
+CELL 28 [code]
+LEARNING_RATE = 1e-3
+EPOCHS = 300
+
+# Metric monitored on the validation set: the activities are unbalanced, so the macro F1 score
+METRIC = 'f1'
+
+# Epochs without improvement of the validation metric before early stopping
+PATIENCE = 50
+
+criterion = nn.CrossEntropyLoss()
+
+CELL 29 [markdown]
+### 🧠 **Model Training**
+
+From this lecture on the networks train on a GPU, when one is available: the loops of the previous lectures already move the model and every batch to `device`, so they run there as they are. Recurrent networks need one addition to the training loop, shown next.
+
+CELL 30 [markdown]
+`train_one_epoch` gains **gradient clipping**. Backpropagating through 200 time steps multiplies the gradient by the recurrent weights 200 times, so it can suddenly explode, and one huge update can undo much of the training. When the norm of all the gradients together exceeds `max_norm`, `clip_grad_norm_` scales them down to that norm, keeping their direction.
+
+<img src="https://assets.mbrenndoerfer.com/_optimized/notebooks/13_gradient_clipping_files/gradient-clipping-by-norm-480w.webp" width=350>
+<img src="https://cdn.prod.website-files.com/5ef788f07804fb7d78a4127a/62413ba4c52c4d6813913a21_QKC8Of4QpnlBmiNeyJPmh6OydgHvLD0Jl2ZGTEHOr6E6v7TS7wRPyQzYP_M2tvs_RTAT1IUGKB4lqot7omTMokDUqchMGxwEI9VfL9vpHFSgavE6GTX_b0BkoxKMsOV3yxt6iybv.png" width=400>
+
+CELL 31 [code]
+def train_one_epoch(model, loader, criterion, optimizer, device, metric, max_norm=1.0):
+    """Run one training epoch with gradient clipping; return mean loss and the metric."""
+    model.train()
+    total_loss, targets, preds = 0.0, [], []
+
+    for x, y in loader:
+        x, y = x.to(device), y.to(device)
+        logits = model(x)
+        loss = criterion(logits, y)
+
+        # Backward pass, then clip the norm of the gradients before the weight update
+        optimizer.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), max_norm)
+        optimizer.step()
+
+        total_loss += loss.item() * x.size(0)
+        targets.append(y.cpu())
+        preds.append(logits.argmax(dim=1).cpu())
+
+    return total_loss / len(loader.dataset), score(torch.cat(targets), torch.cat(preds), metric)
+
+CELL 32 [markdown]
+The other helpers are collapsed in the next cell. `evaluate` is the one of Lecture 3, and so is `fit`, which now also records the training time. `record_parameters` treats recurrent layers as layers too, so the gradient histograms cover the whole network.
+
+CELL 33 [code]
+# @title Training and evaluation helpers
+
+def score(y_true, y_pred, metric):
+    """Monitored metric: 'accuracy', or 'f1' for the F1 score averaged over the classes (macro)."""
+    if metric == 'accuracy':
+        return accuracy_score(y_true, y_pred)
+    return f1_score(y_true, y_pred, average='macro', zero_division=0)
+
+
+def evaluate(model, loader, criterion, device, metric):
+    """Return mean loss and the metric on a loader, without updating the weights."""
+    model.eval()
+    total_loss, targets, preds = 0.0, [], []
+    with torch.no_grad():
+        for x, y in loader:
+            x, y = x.to(device), y.to(device)
+            logits = model(x)
+            total_loss += criterion(logits, y).item() * x.size(0)
+            targets.append(y.cpu())
+            preds.append(logits.argmax(dim=1).cpu())
+    return total_loss / len(loader.dataset), score(torch.cat(targets), torch.cat(preds), metric)
+
+
+def plot_history(history, max_epochs=None):
+    """Plot training and validation curves of the loss and of the metric, marking the best epoch."""
+    titles = {'loss': 'Loss', 'accuracy': 'Accuracy', 'f1': 'F1 score (macro)'}
+    metrics = [key.removeprefix('train_') for key in history if key.startswith('train_')]
+    fig, axes = plt.subplots(1, len(metrics), figsize=(16, 4.5))
+    epochs = range(1, len(history['train_loss']) + 1)
+
+    for ax, metric in zip(axes, metrics):
+        ax.plot(epochs, history[f'train_{metric}'], color=PALETTE[0], label='Training')
+        ax.plot(epochs, history[f'val_{metric}'], color=PALETTE[1], label='Validation')
+        if 'best_epoch' in history:
+            ax.axvline(history['best_epoch'], color='#898781', linestyle='--', linewidth=1, label='Best epoch')
+        ax.set(title=titles.get(metric, metric), xlabel='Epoch', xlim=(1, max_epochs or len(epochs)))
+        ax.legend()
+
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_histograms(tensors, epochs, kind='values'):
+    """TensorBoard-style histograms of each tensor over the recorded epochs, the oldest at the back.
+
+    For gradients, exact zeros are left out and the axis covers the central 98% of the values.
+    """
+    ramp = ['#cde2fb', '#0d366b'] if kind == 'values' else ['#fbd6c4', '#7a2a0a']
+    colours = sns.blend_palette(ramp, as_cmap=True)
+    kernel = np.exp(-0.5 * np.linspace(-2, 2, 9) ** 2)
+    fig, axes = plt.subplots(1, len(tensors), figsize=(4.5 * len(tensors), 5), squeeze=False)
+
+    for ax, (name, slices) in zip(axes[0], tensors.items()):
+        if kind == 'gradients':
+            # Exact zeros (neurons inactive on the batch) would dwarf the rest: leave them out
+            slices = [values[values != 0] for values in slices]
+        pooled = np.concatenate(slices)
+        n = len(slices)
+
+        # Values: the full range; gradients: the central 98%, so that a few outliers do not squeeze the plot.
+        # The range is widened by 15% on each side so the smoothed tails are not clipped
+        low, high = (pooled.min(), pooled.max()) if kind == 'values' else np.percentile(pooled, [1, 99])
+        margin = 0.15 * (high - low) + 1e-8
+        bins = np.linspace(low - margin, high + margin, 81)
+        centres = (bins[:-1] + bins[1:]) / 2
+
+        # Histogram of each slice, smoothed with a small Gaussian into a curve
+        counts = np.stack([np.convolve(np.histogram(values, bins)[0], kernel, mode='same') for values in slices])
+        heights = 5 * counts / max(counts.max(), 1)
+
+        # One ridge per slice, from the oldest (top, back) to the newest (bottom, front)
+        for k, height in enumerate(heights):
+            ax.fill_between(centres, n - 1 - k, n - 1 - k + height, facecolor=colours(k / max(1, n - 1)),
+                            edgecolor='white', linewidth=0.6, zorder=k)
+
+        ticks = range(0, n, max(1, round(n / 5)))   # about five evenly spaced epoch labels
+        ax.set_yticks([n - 1 - k for k in ticks], [epochs[k] for k in ticks])
+        ax.yaxis.tick_right()
+        ax.yaxis.set_label_position('right')
+        ax.set(title=name, xlabel='Value' if kind == 'values' else 'Gradient', ylabel='Epoch',
+               xlim=(bins[0], bins[-1]))
+        # A few ticks in scientific notation, so that small gradients stay readable
+        ax.xaxis.set_major_locator(plt.MaxNLocator(5))
+        ax.ticklabel_format(axis='x', style='sci', scilimits=(-2, 3))
+        ax.grid(False)
+
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_parameters(history):
+    """Histograms of the output layer's weights and bias, then of the gradients of every layer."""
+    record = history['parameters']
+    plot_histograms(record['values'], record['epochs'], kind='values')
+    plot_histograms(record['gradients'], record['epochs'], kind='gradients')
+
+
+def predict(model, loader, device):
+    """Return true and predicted labels for every sample in a loader."""
+    model.eval()
+    targets, preds = [], []
+    with torch.no_grad():
+        for x, y in loader:
+            preds.append(model(x.to(device)).argmax(dim=1).cpu())
+            targets.append(y)
+    return torch.cat(targets).numpy(), torch.cat(preds).numpy()
+
+
+def print_metrics(y_true, y_pred):
+    """Print accuracy, the macro precision, recall and F1 score, and the weighted F1 score."""
+    print(f"Accuracy:            {accuracy_score(y_true, y_pred):.4f}")
+    print(f"Precision (macro):   {precision_score(y_true, y_pred, average='macro', zero_division=0):.4f}")
+    print(f"Recall (macro):      {recall_score(y_true, y_pred, average='macro', zero_division=0):.4f}")
+    print(f"F1 score (macro):    {f1_score(y_true, y_pred, average='macro', zero_division=0):.4f}")
+    print(f"F1 score (weighted): {f1_score(y_true, y_pred, average='weighted', zero_division=0):.4f}")
+
+
+def plot_confusion_matrix(y_true, y_pred, class_names, top=None, normalize=False, title='Confusion matrix'):
+    """Plot a confusion matrix: rows are true classes, columns predicted classes.
+
+    With `top`, keep the `top` largest true classes and merge all the others into 'Other'
+    (so the Other/Other cell also counts mix-ups among the merged classes). With `normalize`,
+    each row sums to 1 and the diagonal holds the recall of each class.
+    """
+    if top is not None and top < len(class_names):
+        largest = np.argsort(np.bincount(y_true, minlength=len(class_names)), kind='stable')[::-1][:top]
+        merge = np.full(len(class_names), top)
+        merge[largest] = np.arange(top)
+        y_true, y_pred = merge[y_true], merge[y_pred]
+        class_names = [class_names[k] for k in largest] + ['Other']
+    cm = confusion_matrix(y_true, y_pred, labels=range(len(class_names)),
+                          normalize='true' if normalize else None)
+    size = 2 + min(1.1, 7 / len(class_names)) * len(class_names)
+    fig, ax = plt.subplots(figsize=(size + 1, size))
+    sns.heatmap(cm, annot=True, fmt='.2f' if normalize else 'd', cmap='Blues', cbar=False,
+                square=True, xticklabels=class_names, yticklabels=class_names, ax=ax)
+    ax.set(xlabel='Predicted label', ylabel='True label', title=title)
+    plt.setp(ax.get_xticklabels(), rotation=30, ha='right')
+    ax.tick_params(axis='y', rotation=0)
+    plt.tight_layout()
+    plt.show()
+
+
+def fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, metric='f1',
+        patience=0, verbose=10, live=0, track_parameters=0):
+    """Train for up to `epochs` epochs and return the history.
+
+    With patience > 0, stop after `patience` epochs without improvement of the validation
+    metric and restore the weights of the best epoch. Monitoring options: a log line every
+    `verbose` epochs, live plots every `live` epochs, parameters recorded every
+    `track_parameters` epochs (0 switches each of them off; verbose=0 also hides the summary).
+    """
+    history = {'train_loss': [], 'val_loss': [], f'train_{metric}': [], f'val_{metric}': []}
+    if track_parameters:
+        history['parameters'] = {'epochs': [], 'values': {}, 'gradients': {}}
+    best_score, best_state, wait = -np.inf, None, 0
+    log, start = [], time.time()
+
+    for epoch in range(1, epochs + 1):
+        train_loss, train_score = train_one_epoch(model, train_loader, criterion, optimizer, device, metric)
+        val_loss, val_score = evaluate(model, val_loader, criterion, device, metric)
+        for key, value in zip(['train_loss', 'val_loss', f'train_{metric}', f'val_{metric}'],
+                              [train_loss, val_loss, train_score, val_score]):
+            history[key].append(value)
+        if track_parameters and (epoch == 1 or epoch % track_parameters == 0):
+            record_parameters(model, history['parameters'], epoch)
+
+        # Keep a copy of the best weights seen so far
+        if val_score > best_score:
+            best_score, wait = val_score, 0
+            history['best_epoch'] = epoch
+            best_state = copy.deepcopy(model.state_dict())
+        else:
+            wait += 1
+        stop = patience > 0 and wait >= patience
+
+        # Which of the log line and the live plots are due at this epoch
+        last = epoch == epochs or stop
+        line = (f"Epoch {epoch:3d}/{epochs} | Train: loss {train_loss:.4f}, {metric} {train_score:.4f} | "
+                f"Val: loss {val_loss:.4f}, {metric} {val_score:.4f}")
+        log_now = verbose > 0 and (epoch == 1 or epoch % verbose == 0 or last)
+        live_now = live > 0 and (epoch == 1 or epoch % live == 0 or last)
+        if log_now:
+            log.append(line)
+            if not live:
+                print(line)
+
+        # Redraw the plots in place, with the log below ending on the current epoch
+        if live_now:
+            clear_output(wait=True)
+            plot_history(history, max_epochs=epochs)
+            print('\n'.join(log if log_now else log + [line]))
+        if stop:
+            if verbose:
+                print(f"Early stopping at epoch {epoch}")
+            break
+
+    # With early stopping, go back to the weights of the best epoch
+    if patience > 0:
+        model.load_state_dict(best_state)
+    history['seconds'] = time.time() - start
+    if verbose:
+        kept = 'weights restored' if patience > 0 else 'weights of the last epoch kept'
+        print(f"Best epoch {history['best_epoch']} | val {metric} {best_score:.4f} ({kept})")
+    return history
+
+
+def record_parameters(model, record, epoch, max_values=10_000):
+    """Append the output layer's weights and bias and the gradients of every layer (at most `max_values` each).
+
+    Layers are the linear and recurrent modules, in the order they are defined; the output layer is the last linear one.
+    """
+    layers = [module for module in model.modules() if isinstance(module, (nn.Linear, nn.RNNBase))]
+    output_layer = [module for module in layers if isinstance(module, nn.Linear)][-1]
+
+    def sample(tensor):
+        # Copy, so that later in-place weight updates do not change the stored values; drop inf and NaN
+        tensor = tensor.detach().flatten()
+        tensor = tensor[torch.isfinite(tensor)]
+        return tensor[::max(1, tensor.numel() // max_values)].cpu().numpy().copy()
+
+    record['epochs'].append(epoch)
+    for name, param in (('Output layer weights', output_layer.weight), ('Output layer bias', output_layer.bias)):
+        record['values'].setdefault(name, []).append(sample(param))
+    for i, layer in enumerate(layers, start=1):
+        grad = torch.cat([param.grad.flatten() for param in layer.parameters() if param.grad is not None])
+        record['gradients'].setdefault(f'Layer {i} ({type(layer).__name__})', []).append(sample(grad))
+
+CELL 34 [code]
+# Trained models and their histories, one entry per experiment
+models, histories = {}, {}
+
+CELL 35 [markdown]
+#### **Experiment 1: Feed-Forward Baseline**
+
+The flattened window through the feed-forward network: the reference the recurrent networks must beat.
+
+CELL 36 [code]
+%%time
+model = make_model()
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5, track_parameters=5)
+models['Feed-forward'], histories['Feed-forward'] = model, history
+torch.save(model.state_dict(), weights_path('Feed-forward'))
+
+CELL 37 [code]
+# The gradients of each layer: how the recurrent layers learn
+plot_histograms(history['parameters']['gradients'], history['parameters']['epochs'], kind='gradients')
+
+CELL 38 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 39 [markdown]
+#### **Experiment 2: Recurrent Neural Network (RNN)**
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Recurrent_neural_network_unfold.svg/1280px-Recurrent_neural_network_unfold.svg.png" width="600"/>
+
+The plain recurrent cell. Over 200 time steps its gradients tend to vanish or explode, which makes it hard to connect the end of the window with its beginning; clipping tames the explosions.
+
+At each time step $t$, the RNN updates its hidden state using the current input $x_t$ and the previous hidden state $h_{t-1}$:
+
+$$
+h_t = \tanh(W_{ih}x_t + b_{ih} + W_{hh}h_{t-1} + b_{hh})
+$$
+
+where:
+- $x_t$ is the input at time step $t$.
+- $h_t$ is the hidden state at time step $t$.
+- $W_{ih}, W_{hh}$ are learnable weight matrices.
+- $b_{ih}, b_{hh}$ are learnable biases.
+
+The hidden state acts as a **memory of previous inputs**, allowing the network to capture temporal dependencies.
+
+CELL 40 [code]
+%%time
+model = make_model('RNN')
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5, track_parameters=5)
+models['RNN'], histories['RNN'] = model, history
+torch.save(model.state_dict(), weights_path('RNN'))
+
+CELL 41 [code]
+# The gradients of each layer: how the recurrent layers learn
+plot_histograms(history['parameters']['gradients'], history['parameters']['epochs'], kind='gradients')
+
+CELL 42 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 43 [markdown]
+#### **Experiment 3: Bidirectional RNN**
+
+<img src="https://ar5iv.labs.arxiv.org/html/1303.5778/assets/figures/brnn_output.svg" width="400"/>
+
+Two RNNs, one reading the window forwards and one backwards; the classifier sees both final states.
+
+CELL 44 [code]
+%%time
+model = make_model('RNN', bidirectional=True)
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5, track_parameters=5)
+models['BiRNN'], histories['BiRNN'] = model, history
+torch.save(model.state_dict(), weights_path('BiRNN'))
+
+CELL 45 [code]
+# The gradients of each layer: how the recurrent layers learn
+plot_histograms(history['parameters']['gradients'], history['parameters']['epochs'], kind='gradients')
+
+CELL 46 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 47 [markdown]
+#### **Experiment 4: Long Short-Term Memory (LSTM)**
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Long_Short-Term_Memory.svg/1280px-Long_Short-Term_Memory.svg.png" width="600"/>
+
+LSTMs introduce a **cell state** $c_t$, which carries information across many time steps, and three gates to control the flow of information across time, deciding what to keep in, add to and read from a cell state.
+
+**Forget gate** — determines how much of the previous cell state to retain:
+
+$$
+f_t = \sigma(W_{if}x_t + b_{if} + W_{hf}h_{t-1} + b_{hf})
+$$
+
+**Input gate** — determines how much new information to write:
+
+$$
+i_t = \sigma(W_{ii}x_t + b_{ii} + W_{hi}h_{t-1} + b_{hi})
+$$
+
+**Candidate cell state** — computes new information:
+
+$$
+g_t = \tanh(W_{ig}x_t + b_{ig} + W_{hg}h_{t-1} + b_{hg})
+$$
+
+**Cell state update** — combines retained and new information:
+
+$$
+c_t = f_t \odot c_{t-1} + i_t \odot g_t
+$$
+
+**Output gate** — determines which information is exposed:
+
+$$
+o_t = \sigma(W_{io}x_t + b_{io} + W_{ho}h_{t-1} + b_{ho})
+$$
+
+**Hidden state update:**
+
+$$
+h_t = o_t \odot \tanh(c_t)
+$$
+
+Here, $\sigma$ is the sigmoid activation and $\odot$ denotes element-wise multiplication.
+
+The cell state provides a more direct path for information and gradients to propagate across time, helping mitigate the **vanishing gradient problem**.
+
+
+CELL 48 [code]
+%%time
+model = make_model('LSTM')
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5, track_parameters=5)
+models['LSTM'], histories['LSTM'] = model, history
+torch.save(model.state_dict(), weights_path('LSTM'))
+
+CELL 49 [code]
+# The gradients of each layer: how the recurrent layers learn
+plot_histograms(history['parameters']['gradients'], history['parameters']['epochs'], kind='gradients')
+
+CELL 50 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 51 [markdown]
+#### **Experiment 5: Bidirectional LSTM**
+
+<img src="https://ar5iv.labs.arxiv.org/html/1303.5778/assets/figures/brnn_output.svg" width="400"/>
+
+The LSTM in both directions.
+
+CELL 52 [code]
+%%time
+model = make_model('LSTM', bidirectional=True)
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5, track_parameters=5)
+models['BiLSTM'], histories['BiLSTM'] = model, history
+torch.save(model.state_dict(), weights_path('BiLSTM'))
+
+CELL 53 [code]
+# The gradients of each layer: how the recurrent layers learn
+plot_histograms(history['parameters']['gradients'], history['parameters']['epochs'], kind='gradients')
+
+CELL 54 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 55 [markdown]
+#### **Experiment 6: Gated Recurrent Unit (GRU)**
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Gated_Recurrent_Unit.svg/1280px-Gated_Recurrent_Unit.svg.png" width="600"/>
+
+GRUs simplify LSTMs by using two gates instead of three and a single hidden state, without a separate cell state, so it hase fewer parameters than the LSTM.
+
+**Reset gate** — controls how much previous information is used to compute the candidate state:
+
+$$
+r_t = \sigma(W_{ir}x_t + b_{ir} + W_{hr}h_{t-1} + b_{hr})
+$$
+
+**Update gate** — controls the balance between old and new information:
+
+$$
+z_t = \sigma(W_{iz}x_t + b_{iz} + W_{hz}h_{t-1} + b_{hz})
+$$
+
+**Candidate hidden state:**
+
+$$
+n_t = \tanh(W_{in}x_t + b_{in} + r_t \odot (W_{hn}h_{t-1} + b_{hn}))
+$$
+
+**Hidden state update:**
+
+$$
+h_t = (1-z_t)\odot n_t + z_t\odot h_{t-1}
+$$
+
+Here, $\sigma$ is the sigmoid activation and $\odot$ denotes element-wise multiplication.
+
+Unlike LSTMs, GRUs do not maintain a separate cell state. The update gate directly controls how much of the previous hidden state is preserved.
+
+GRUs typically use fewer parameters than LSTMs with the same input and hidden dimensions.
+
+CELL 56 [code]
+%%time
+model = make_model('GRU')
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5, track_parameters=5)
+models['GRU'], histories['GRU'] = model, history
+torch.save(model.state_dict(), weights_path('GRU'))
+
+CELL 57 [code]
+# The gradients of each layer: how the recurrent layers learn
+plot_histograms(history['parameters']['gradients'], history['parameters']['epochs'], kind='gradients')
+
+CELL 58 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 59 [markdown]
+#### **Experiment 7: Bidirectional GRU**
+
+<img src="https://ar5iv.labs.arxiv.org/html/1303.5778/assets/figures/brnn_output.svg" width="400"/>
+
+The GRU in both directions.
+
+CELL 60 [code]
+%%time
+model = make_model('GRU', bidirectional=True)
+optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+history = fit(model, train_loader, val_loader, criterion, optimizer, device, EPOCHS, metric=METRIC,
+              patience=PATIENCE, verbose=10, live=5, track_parameters=5)
+models['BiGRU'], histories['BiGRU'] = model, history
+torch.save(model.state_dict(), weights_path('BiGRU'))
+
+CELL 61 [code]
+# The gradients of each layer: how the recurrent layers learn
+plot_histograms(history['parameters']['gradients'], history['parameters']['epochs'], kind='gradients')
+
+CELL 62 [code]
+y_true, y_pred = predict(model, val_loader, device)
+print_metrics(y_true, y_pred)
+plot_confusion_matrix(y_true, y_pred, class_names, normalize=True, title='Confusion matrix (validation set)')
+
+CELL 63 [markdown]
+### 📈 **Results Comparison**
+
+What each model costs and what it delivers: the validation F1 score of the restored model, the number of parameters and the training time, then the validation curves side by side.
+
+CELL 64 [code]
+# One row per experiment: parameters, epochs, training time and the F1 score of the restored model
+comparison = pd.DataFrame({name: {'Parameters': sum(p.numel() for p in models[name].parameters()),
+                                  'Epochs': len(history['train_loss']),
+                                  'Best epoch': history['best_epoch'],
+                                  'Minutes': history['seconds'] / 60,
+                                  'Validation F1 score': max(history[f'val_{METRIC}'])}
+                           for name, history in histories.items()}).T.astype(float)
+best_name = comparison['Validation F1 score'].idxmax()
+comparison.round({'Minutes': 1, 'Validation F1 score': 4}).astype({'Parameters': int, 'Epochs': int, 'Best epoch': int})
+
+CELL 65 [code]
+# Performance, size and cost side by side, models sorted by F1 score: the best in orange, the baseline in grey
+ranked = comparison.sort_values('Validation F1 score', ascending=False)
+colours = [PALETTE[1] if name == best_name else '#b5b3aa' if name == 'Feed-forward' else PALETTE[0]
+           for name in ranked.index]
+panels = [('Validation F1 score', 'F1 score (macro)', '{:.3f}'),
+          ('Parameters', 'Parameters (thousands)', '{:.0f}k'),
+          ('Minutes', 'Training time (minutes)', '{:.1f}')]
+
+fig, axes = plt.subplots(1, 3, figsize=(18, 4.5), sharey=True)
+for ax, (column, title, fmt) in zip(axes, panels):
+    values = ranked[column] / (1000 if column == 'Parameters' else 1)
+    ax.barh(ranked.index, values, color=colours, height=0.6)
+    for i, value in enumerate(values):
+        ax.text(value, i, ' ' + fmt.format(value), va='center', fontsize=11)
+    ax.set(title=title, xlim=(0, values.max() * 1.2))
+    ax.grid(axis='y', visible=False)
+axes[0].invert_yaxis()
+plt.tight_layout()
+plt.show()
+
+CELL 66 [code]
+# Validation curves, one colour per experiment, smoothed over 5 epochs to show the trend
+fig, axes = plt.subplots(1, 2, figsize=(18, 4.8))
+for colour, (name, history) in zip(PALETTE, histories.items()):
+    for ax, key in zip(axes, ['val_loss', f'val_{METRIC}']):
+        trend = pd.Series(history[key]).rolling(5, min_periods=1).mean()
+        ax.plot(range(1, len(trend) + 1), trend, color=colour, linewidth=1.5, label=name)
+axes[0].set(title='Validation loss (5-epoch average)', xlabel='Epoch')
+axes[1].set(title='Validation F1 score (macro, 5-epoch average)', xlabel='Epoch')
+axes[1].legend(loc='lower right', fontsize=10)
+plt.tight_layout()
+plt.show()
+print(f"Best experiment on the validation set: {best_name}")
+
+CELL 67 [markdown]
+### 🧠 **Cross-Validation and Tuning**
+
+The comparison above rests on a single split of the recordings, and a few validation recordings per activity are a small sample. As in Lecture 3, **K-shuffle-split** cross-validation repeats the whole procedure on K random splits, for the architecture of the best experiment. On each split, `train_on_split`:
+1. draws the training, validation and test recordings with `split_recordings`, the first split being the one of the experiments;
+2. standardises the readings with the statistics of that split's training recordings;
+3. cuts each set into windows with `build_sequences`;
+4. trains a new network, initialised with the same seed, with early stopping on the validation F1 score, and returns its best validation score.
+
+The score of a configuration is the mean of its K validation scores; the network of a split never sees the test recordings of that split, kept for the inference. The helpers of Lecture 3, adapted to these steps, are collapsed in the next cell. How long this section takes depends on the architecture: a bidirectional network does twice the work of a unidirectional one. `live` and `track_parameters` stay off for these many trainings.
+
+CELL 68 [code]
+# @title Cross-validation helpers (Lecture 3, split by recording)
+
+def make_split(df, split, window, stride, batch_size):
+    """Loaders of one split: recordings drawn by `split_recordings`, standardised, cut into windows."""
+    # Training, validation and test readings of this split, with integer labels
+    recordings = df[['recording', 'activity']].drop_duplicates()
+    parts = [df[df['recording'].isin(names)].assign(label=lambda part: part['activity'].map(label_mapping))
+             for names in split_recordings(recordings, split, TEST_SIZE)]
+    # Standardisation statistics from the training recordings of this split only
+    mean, std = parts[0][SENSORS].mean(), parts[0][SENSORS].std()
+    loaders = []
+    for i, part in enumerate(parts):
+        part[SENSORS] = (part[SENSORS] - mean) / std
+        # Windows of the given size and stride; only the training loader is shuffled
+        X, y = build_sequences(part, window, stride)
+        loaders.append(DataLoader(TensorDataset(torch.from_numpy(X), torch.from_numpy(y)),
+                                  batch_size=batch_size, shuffle=i == 0))
+    return loaders
+
+
+def train_on_split(df, config, split, criterion, device, epochs, patience, metric):
+    """Train the network described by `config` on one split; return the best validation score, history and model."""
+    train_loader, val_loader, _ = make_split(df, split, config['window'], config['stride'], config['batch_size'])
+    torch.manual_seed(SEED)
+    # No cell type means the feed-forward baseline, whose input size follows the window
+    if config['rnn_type'] is None:
+        model = FeedForwardClassifier((config['window'], len(SENSORS)), config['hidden_layers'], config['hidden_size'],
+                                      num_classes, config['dropout_rate'])
+    else:
+        model = RecurrentClassifier(len(SENSORS), config['hidden_size'], config['hidden_layers'], num_classes,
+                                    config['rnn_type'], config['bidirectional'], config['dropout_rate'])
+    model = model.to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=config['learning_rate'])
+    history = fit(model, train_loader, val_loader, criterion, optimizer, device, epochs, metric=metric,
+                  patience=patience, verbose=0)
+    return max(history[f'val_{metric}']), history, model
+
+
+def cross_validate(df, config, k, **train_settings):
+    """Train `config` on each of the k splits; return the best validation scores, the histories and the models."""
+    scores, histories, models = zip(*[train_on_split(df, config, split, **train_settings) for split in range(k)])
+    return np.array(scores), list(histories), list(models)
+
+
+def grid_search(df, base_config, grid, k, **train_settings):
+    """Cross-validate every combination of the values in `grid`, the other hyperparameters taken from `base_config`."""
+    results = []
+    for values in product(*grid.values()):
+        changes = dict(zip(grid, values))
+        config = {**base_config, **changes}
+        start = time.time()
+        scores, _, _ = cross_validate(df, config, k, **train_settings)
+        results.append({'changes': changes, 'config': config, 'scores': scores, 'seconds': time.time() - start})
+        print(', '.join(f"{name} {value:g}" for name, value in changes.items()) +
+              f" | F1 score {scores.mean():.4f} ± {scores.std():.4f}")
+    return results
+
+
+def best_result(results):
+    """The result with the highest mean validation score."""
+    return max(results, key=lambda result: result['scores'].mean())
+
+
+def plot_heatmap(results, title):
+    """Mean validation score of each cell of a two-hyperparameter grid, annotated with mean ± standard deviation; the best cell framed."""
+    row, col = results[0]['changes']
+    row_values = sorted({result['changes'][row] for result in results})
+    col_values = sorted({result['changes'][col] for result in results})
+    means = np.zeros((len(row_values), len(col_values)))
+    labels = np.empty(means.shape, dtype=object)
+    for result in results:
+        i, j = row_values.index(result['changes'][row]), col_values.index(result['changes'][col])
+        means[i, j] = result['scores'].mean()
+        labels[i, j] = f"{result['scores'].mean():.3f}\n± {result['scores'].std():.3f}"
+
+    fig, ax = plt.subplots(figsize=(2 * len(col_values) + 3, 1.2 * len(row_values) + 2))
+    sns.heatmap(means, annot=labels, fmt='', cmap='Blues', ax=ax,
+                xticklabels=[f"{value:g}" for value in col_values],
+                yticklabels=[f"{value:g}" for value in row_values],
+                cbar_kws={'label': 'Mean validation F1 score (macro)'})
+    best = np.unravel_index(means.argmax(), means.shape)
+    ax.add_patch(plt.Rectangle((best[1], best[0]), 1, 1, fill=False, edgecolor=PALETTE[1], linewidth=3))
+    ax.set(title=title, xlabel=col, ylabel=row)
+    ax.tick_params(axis='y', rotation=0)
+    plt.tight_layout()
+    plt.show()
+
+CELL 69 [code]
+%%time
+# The architecture of the best experiment on K splits of the recordings: its cell type
+# (None for the feed-forward baseline) and whether it is bidirectional
+K = 5
+chosen = models[best_name]
+recurrent = isinstance(chosen, RecurrentClassifier)
+BASE_CONFIG = {'window': WINDOW_SIZE, 'stride': STRIDE, 'batch_size': BATCH_SIZE,
+               'rnn_type': chosen.rnn_type if recurrent else None, 'bidirectional': recurrent and chosen.bidirectional,
+               'hidden_layers': HIDDEN_LAYERS, 'hidden_size': HIDDEN_SIZE, 'dropout_rate': DROPOUT_RATE,
+               'learning_rate': LEARNING_RATE}
+TRAIN_SETTINGS = {'criterion': criterion, 'device': device, 'epochs': EPOCHS, 'patience': PATIENCE, 'metric': METRIC}
+
+print(f"Architecture: {best_name}")
+base_scores, split_histories, _ = cross_validate(df, BASE_CONFIG, K, **TRAIN_SETTINGS)
+for split, split_score in enumerate(base_scores, start=1):
+    print(f"Split {split}: validation F1 score {split_score:.4f}")
+print(f"Mean over {K} splits: {base_scores.mean():.4f} ± {base_scores.std():.4f}")
+
+CELL 70 [code]
+# Validation curves of the K splits, a dot on the best epoch of each
+fig, axes = plt.subplots(1, 2, figsize=(16, 4.5))
+for split, (colour, split_history) in enumerate(zip(PALETTE, split_histories), start=1):
+    epochs = range(1, len(split_history['val_loss']) + 1)
+    best_epoch = split_history['best_epoch']
+    axes[0].plot(epochs, split_history['val_loss'], color=colour, linewidth=1.5, label=f'Split {split}')
+    axes[1].plot(epochs, split_history[f'val_{METRIC}'], color=colour, linewidth=1.5, label=f'Split {split}')
+    axes[1].scatter(best_epoch, split_history[f'val_{METRIC}'][best_epoch - 1], color=colour, s=50, zorder=3)
+axes[0].set(title='Validation loss', xlabel='Epoch')
+axes[1].set(title='Validation F1 score (macro)', xlabel='Epoch')
+axes[0].legend()
+plt.tight_layout()
+plt.show()
+
+CELL 71 [markdown]
+Split 1 is the split of the experiments above. The spread over the splits comes from which recordings end up in the validation set: people move differently, and a few recordings per activity are a small sample.
+
+#### **Window Size and Stride**
+
+Longer windows give the network more context per decision, but fewer and more correlated examples; a smaller stride gives more, overlapping windows, and slower epochs. Each combination is cross-validated as above, with the windows rebuilt at its size and stride on every split; the winner has the highest mean validation score.
+
+CELL 72 [code]
+%%time
+# Three splits instead of K for the grid, to keep the search short
+GRID_SPLITS = 3
+window_results = grid_search(df, BASE_CONFIG, {'window': [50, 100, 200], 'stride': [25, 50]}, GRID_SPLITS,
+                             **TRAIN_SETTINGS)
+
+CELL 73 [code]
+plot_heatmap(window_results, 'Window size and stride')
+winner = best_result(window_results)
+print(f"Best windows: {winner['config']['window']} readings, stride {winner['config']['stride']} "
+      f"| F1 score {winner['scores'].mean():.4f} ± {winner['scores'].std():.4f}")
+
+CELL 74 [markdown]
+### 🕹️ **Inference**
+
+The configuration chosen by the grid search, trained again on every split, with the weights of each model saved; then each model is loaded from its file and evaluated on the test recordings of its split, which that model never saw.
+
+CELL 75 [code]
+%%time
+val_scores, _, split_models = cross_validate(df, winner['config'], K, **TRAIN_SETTINGS)
+for split, model in enumerate(split_models):
+    torch.save(model.state_dict(), weights_path(f'tuned windows split {split + 1}'))
+
+CELL 76 [code]
+def model_from_config(config):
+    """A fresh network described by `config`, as `train_on_split` builds it."""
+    if config['rnn_type'] is None:
+        model = FeedForwardClassifier((config['window'], len(SENSORS)), config['hidden_layers'],
+                                      config['hidden_size'], num_classes, config['dropout_rate'])
+    else:
+        model = RecurrentClassifier(len(SENSORS), config['hidden_size'], config['hidden_layers'], num_classes,
+                                    config['rnn_type'], config['bidirectional'], config['dropout_rate'])
+    return model.to(device)
+
+
+# Load each model from its file and test it on the test recordings of its split
+test_scores = []
+for split in range(K):
+    model = model_from_config(winner['config'])
+    model.load_state_dict(torch.load(weights_path(f'tuned windows split {split + 1}'), map_location=device))
+    split_test_loader = make_split(df, split, winner['config']['window'], winner['config']['stride'], BATCH_SIZE)[2]
+    y_true, y_pred = predict(model, split_test_loader, device)
+    test_scores.append(score(y_true, y_pred, METRIC))
+    print(f"Split {split + 1}: validation F1 score {val_scores[split]:.4f} | test F1 score {test_scores[-1]:.4f}")
+print(f"Mean over {K} splits: validation {val_scores.mean():.4f} ± {val_scores.std():.4f} | "
+      f"test {np.mean(test_scores):.4f} ± {np.std(test_scores):.4f}")
+
+CELL 77 [markdown]
+#### **The Final Model**
+
+The final model is the **ensemble** of the `K` networks above: every member standardises the windows with the statistics of its own training recordings, and the ensemble averages the class probabilities of the members. Its expected score on new recordings is the mean of the members' test scores above.
+
+CELL 78 [code]
+class Ensemble(nn.Module):
+    """Average of the class probabilities of several networks, each with the input scaling of its own training set."""
+
+    def __init__(self, members, shifts, scales):
+        super().__init__()
+        self.members = nn.ModuleList(members)
+        self.register_buffer('shifts', torch.as_tensor(np.stack(shifts), dtype=torch.float32))
+        self.register_buffer('scales', torch.as_tensor(np.stack(scales), dtype=torch.float32))
+
+    def forward(self, x):
+        probabilities = [torch.softmax(member((x - shift) / scale), dim=1)
+                         for member, shift, scale in zip(self.members, self.shifts, self.scales)]
+        return torch.stack(probabilities).mean(dim=0)
+
+
+def split_statistics(df, split):
+    """Mean and standard deviation of the readings of the training recordings of one split, as in `make_split`."""
+    recordings = df[['recording', 'activity']].drop_duplicates()
+    train = df[df['recording'].isin(split_recordings(recordings, split, TEST_SIZE)[0])]
+    return train[SENSORS].mean().values, train[SENSORS].std().values
+
+
+members, shifts, scales = [], [], []
+for split in range(K):
+    member = model_from_config(winner['config'])
+    member.load_state_dict(torch.load(weights_path(f'tuned windows split {split + 1}'), map_location=device))
+    mean, std = split_statistics(df, split)
+    members.append(member.eval()), shifts.append(mean), scales.append(std)
+final_model = Ensemble(members, shifts, scales).to(device).eval()
+torch.save(final_model.state_dict(), weights_path('final ensemble'))
+print(f"Final model: ensemble of {K} networks, windows of {winner['config']['window']} readings, "
+      f"saved in {weights_path('final ensemble')}")
+print(f"Expected F1 score on new recordings: {np.mean(test_scores):.4f} ± {np.std(test_scores):.4f} "
+      f"(mean over the test recordings of the splits)")
+
+CELL 79 [markdown]
+#  
+<img src="https://airlab.deib.polimi.it/wp-content/uploads/2019/07/airlab-logo-new_cropped.png" width="350">
+
+##### Connect with us:
+- <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" width="14"> **LinkedIn:**  [AIRLab Polimi](https://www.linkedin.com/company/airlab-polimi/)
+- <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" width="14"> **Instagram:** [airlab_polimi](https://www.instagram.com/airlab_polimi/)
+
+##### Contributors:
+- **Eugenio Lomurno**: eugenio.lomurno@polimi.it
+- **Alberto Archetti**: alberto.archetti@polimi.it
+- **Roberto Basla**: roberto.basla@polimi.it
+- **Carlo Sgaravatti**: carlo.sgaravatti@polimi.it
+
+```
+   Copyright 2026 Eugenio Lomurno, Alberto Archetti, Roberto Basla, Carlo Sgaravatti
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```

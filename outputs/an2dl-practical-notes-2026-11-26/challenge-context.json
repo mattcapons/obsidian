@@ -1,0 +1,17 @@
+{
+  "source": "User's AN2DL practical-study-note request, 2026-11-26",
+  "independently_verified_against_official_brief": false,
+  "task": "Galaxy image classification",
+  "training_images": 4328,
+  "test_images": 14736,
+  "height": 256,
+  "width": 256,
+  "channels": 3,
+  "classes": 10,
+  "class_distribution": "imbalanced, as stated by the user; data not inspected",
+  "evaluation_metric": "weighted F1-score",
+  "permitted": ["general-purpose pretrained models"],
+  "prohibited": ["external datasets", "astronomy-specific pretrained models"],
+  "local_advice_source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Logbook.docx",
+  "missing": ["official challenge description and rules", "submission specification", "galaxy dataset", "Session 8 notebook and transcript"]
+}

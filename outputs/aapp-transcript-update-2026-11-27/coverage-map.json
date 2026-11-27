@@ -1,0 +1,1103 @@
+[
+  {
+    "deck": "03-Patterns-c.pdf",
+    "note": "Parallel Patterns - Data Movement and Layout.md",
+    "page_count": 98,
+    "source_sha256": "e5177b95e567ec77f37705e66d30427342f3bcc6a6dccf5c5946ac50304b36dd",
+    "figure_prefix": "aapp-h2-data",
+    "figure_folder": "Parallel Patterns - Data Movement and Layout",
+    "figure_pages": [
+      10,
+      20,
+      24,
+      28,
+      32,
+      40,
+      42,
+      48,
+      49,
+      52,
+      53,
+      55,
+      56,
+      58,
+      59,
+      60,
+      65,
+      68,
+      71,
+      75,
+      76,
+      79,
+      81,
+      84,
+      89,
+      90,
+      92,
+      93,
+      94,
+      96
+    ],
+    "sections": [
+      {
+        "physical_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "section": "Overview"
+      },
+      {
+        "physical_pages": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "section": "Gather values through an index map"
+      },
+      {
+        "physical_pages": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "section": "Exploit regular gathers"
+      },
+      {
+        "physical_pages": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "section": "Scatter with an explicit collision rule"
+      },
+      {
+        "physical_pages": [
+          55,
+          56,
+          57,
+          58,
+          59,
+          60
+        ],
+        "section": "Turn PageRank push into pull"
+      },
+      {
+        "physical_pages": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68
+        ],
+        "section": "Pack and unpack with prefix offsets"
+      },
+      {
+        "physical_pages": [
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "section": "Split, unsplit and bin stably"
+      },
+      {
+        "physical_pages": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85
+        ],
+        "section": "Fuse filtering and allocate variable output"
+      },
+      {
+        "physical_pages": [
+          86,
+          87,
+          88,
+          89,
+          90
+        ],
+        "section": "Partition the data domain"
+      },
+      {
+        "physical_pages": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98
+        ],
+        "section": "Choose a layout for the access pattern"
+      }
+    ],
+    "status": "source-checked; all supplied slide topics covered; remaining speech boundary disclosed",
+    "transcripts": [
+      {
+        "file": "fourth.txt",
+        "scope": "Opening gather definition and PRAM discussion; overlaps the next recording.",
+        "edition": "current year",
+        "physical_pages": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      },
+      {
+        "file": "Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt",
+        "scope": "Gather recap through shifts, scatter, PageRank, pack/grouping, expand, partitioning and AoS/SoA.",
+        "edition": "current year",
+        "physical_pages": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98
+        ]
+      }
+    ],
+    "transcript_mapping_precision": "Content/slide-topic matches, not timestamps or exact per-page audio boundaries.",
+    "awaiting_speech_pages": [],
+    "figure_omissions": [
+      {
+        "physical_pages": [
+          7,
+          8,
+          9
+        ],
+        "reason": "Gather loop is typed and explained; the completed address/ownership scheme is included on page 10."
+      },
+      {
+        "physical_pages": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22
+        ],
+        "reason": "Gather animation/address highlights are consolidated in the completed page-10 scheme and solved page-20 quiz."
+      },
+      {
+        "physical_pages": [
+          27,
+          29,
+          31
+        ],
+        "reason": "Regular zip/unzip schemes are included with the real/imaginary examples on pages 28 and 32."
+      },
+      {
+        "physical_pages": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          43
+        ],
+        "reason": "Scatter code is represented by its exact write-side formula; final ownership/collision diagram and worked quiz are retained on pages 40 and 42."
+      },
+      {
+        "physical_pages": [
+          45,
+          46,
+          47,
+          50,
+          51
+        ],
+        "reason": "Intermediate atomic/merge animation states are consolidated in pages 48 and 52, with permutation and priority independently retained."
+      },
+      {
+        "physical_pages": [
+          54,
+          57
+        ],
+        "reason": "Scatter-to-gather tradeoff and index inversion are explained with the complete PageRank construction on pages 55\u201360; page 58 contains the histogram/scan/fill scheme."
+      },
+      {
+        "physical_pages": [
+          62,
+          63,
+          64,
+          66,
+          67
+        ],
+        "reason": "Pack animation is consolidated in page 65, unpack in page 68. The page-66 input-label discrepancy is explained in the note."
+      },
+      {
+        "physical_pages": [
+          70,
+          72,
+          73,
+          74
+        ],
+        "reason": "Completed split and unsplit schemes are retained on pages 71 and 75; full correct destination formulas, one-scan derivation and typed trace replace repeated code panels."
+      },
+      {
+        "physical_pages": [
+          77,
+          78
+        ],
+        "reason": "The bin mapping is derived with explicit counts/offsets/destinations next to page 76; multiple-scan and stable-sort implementations are compared in prose."
+      },
+      {
+        "physical_pages": [
+          83,
+          85
+        ],
+        "reason": "Completed expand diagram on page 84 plus full numeric offsets and interval-copy explanation cover the mechanism; scalar CopyOf notation is qualified."
+      },
+      {
+        "physical_pages": [
+          88
+        ],
+        "reason": "The same partition scheme is retained in its final annotated page-89 form."
+      },
+      {
+        "physical_pages": [
+          97,
+          98
+        ],
+        "reason": "Both code layouts are already shown together on page 96; their access-pattern differences and nonstandard array notation are explained beside it."
+      }
+    ],
+    "figure_review": "Every exported figure inspected on 850-pixel reading proofs; dense pages and weighted DAG arrows additionally checked at full resolution.",
+    "note_sha256": "51aa5ae2109a099f391299e87641320ae6eda1c6f5802d8a82c872cefc82cfb6"
+  },
+  {
+    "deck": "lecture 16 - OpenMP 1.pdf",
+    "note": "OpenMP - Foundations and POSIX Threads.md",
+    "page_count": 79,
+    "source_sha256": "7a888812d971e5823f00ce9c3def2487093905aff10f7df2d11ee6c8c281d51e",
+    "figure_prefix": "aapp-h2-omp1",
+    "figure_folder": "OpenMP - Foundations and POSIX Threads",
+    "figure_pages": [
+      5,
+      8,
+      10,
+      13,
+      14,
+      15,
+      16,
+      24,
+      27,
+      34,
+      38,
+      40,
+      41,
+      42,
+      46,
+      53,
+      57,
+      59,
+      70,
+      71
+    ],
+    "sections": [
+      {
+        "physical_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "section": "Analyze work, span and useful parallelism"
+      },
+      {
+        "physical_pages": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "section": "Understand the shared process"
+      },
+      {
+        "physical_pages": [
+          19,
+          20,
+          21
+        ],
+        "section": "Recognize conflicting accesses"
+      },
+      {
+        "physical_pages": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "section": "Create threads and manage their lifetimes"
+      },
+      {
+        "physical_pages": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "section": "Choose the required synchronization"
+      },
+      {
+        "physical_pages": [
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "section": "Apply synchronization to parallel patterns"
+      },
+      {
+        "physical_pages": [
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53
+        ],
+        "section": "Express teams and divide work with OpenMP"
+      },
+      {
+        "physical_pages": [
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61
+        ],
+        "section": "Schedule loops and independent sections"
+      },
+      {
+        "physical_pages": [
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "section": "Control synchronization and data scope"
+      },
+      {
+        "physical_pages": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "section": "Establish visibility with a correct memory protocol"
+      },
+      {
+        "physical_pages": [
+          78,
+          79
+        ],
+        "section": "Overview"
+      }
+    ],
+    "status": "source-checked; all supplied slide topics covered; remaining speech boundary disclosed",
+    "transcripts": [
+      {
+        "file": "Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt",
+        "scope": "Work/span, architectures, Pthreads lifecycle/exercise and barrier/mutex introduction.",
+        "edition": "current year",
+        "physical_pages": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+        "scope": "Mutex details, condition variables, examples, OpenMP through data scope; opening recap overlaps earlier material.",
+        "edition": "current year",
+        "physical_pages": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ]
+      },
+      {
+        "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+        "scope": "Opening memory-model continuation; introductory recap overlaps earlier constructs.",
+        "edition": "current year",
+        "physical_pages": [
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ]
+      }
+    ],
+    "transcript_mapping_precision": "Content/slide-topic matches, not timestamps or exact per-page audio boundaries.",
+    "awaiting_speech_pages": [],
+    "figure_omissions": [
+      {
+        "physical_pages": [
+          3,
+          6,
+          7
+        ],
+        "reason": "The completed unit DAG is included on page 5; composition rules and average-parallelism formulas are typed and derived."
+      },
+      {
+        "physical_pages": [
+          11,
+          12
+        ],
+        "reason": "Technology classification and mixed MPI/OpenMP roles are consolidated in prose and linked to the existing foundations chapter; no distinct additional execution scheme."
+      },
+      {
+        "physical_pages": [
+          19,
+          20
+        ],
+        "reason": "Shared-update interleavings are traced in prose; the small design-workflow cartoons duplicate decomposition/fork-join ideas already pictured in pages 14 and 46."
+      },
+      {
+        "physical_pages": [
+          25,
+          26,
+          28,
+          29,
+          30
+        ],
+        "reason": "Lifecycle signatures and the entire exercise ordering are typed; page 27 retains the join timeline. Numerical exercise outcomes are derived from the source code, with its abstraction made explicit."
+      },
+      {
+        "physical_pages": [
+          31,
+          32,
+          33,
+          36,
+          37
+        ],
+        "reason": "Barrier counts and deadlock/condition predicates are explained with typed protocols; page 34 supplies the condition-variable scheme. Code-only panels are not duplicated as images."
+      },
+      {
+        "physical_pages": [
+          39,
+          43
+        ],
+        "reason": "Monte Carlo aggregation and queue polling are explained with precise ownership/completion reasoning beside pages 38 and 42; condition-variable alternative is described."
+      },
+      {
+        "physical_pages": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          54,
+          55
+        ],
+        "reason": "API taxonomy and code-only control examples are consolidated in the concept sections, with page 46 fork/join and page 53 work-sharing schemes. Compiler-to-Pthreads translation remains explicitly schematic."
+      },
+      {
+        "physical_pages": [
+          56,
+          58
+        ],
+        "reason": "All schedule shapes are included in the combined page-59 diagram; page 57 independently preserves the balancing timeline."
+      },
+      {
+        "physical_pages": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "reason": "Construct/code panels become typed syntax, scope/synchronization tables, and explanations. Work-sharing diagrams are already retained on page 53."
+      },
+      {
+        "physical_pages": [
+          72,
+          73,
+          74,
+          75,
+          76,
+          77
+        ],
+        "reason": "Page 70 gives the memory structure and page 71 the two-flag thought experiment; text supplies the at-most-once qualification, correct publication protocol, and flush/volatile limits instead of copying unsafe polling code."
+      }
+    ],
+    "figure_review": "Every exported figure inspected on 850-pixel reading proofs; dense pages and weighted DAG arrows additionally checked at full resolution.",
+    "note_sha256": "21f33b21a5041260871d47817259170840b3ae108caefa43c5f52c1d249f48ad"
+  },
+  {
+    "deck": "lecture 17 - OpenMP 2.pdf",
+    "note": "OpenMP - Runtime, Tasks and SIMD.md",
+    "page_count": 66,
+    "source_sha256": "ca9bed1f80ceef821fad420c6ad5b3d08d9dafdd5c5ca4a239c6b5243b18c94f",
+    "figure_prefix": "aapp-h2-omp2",
+    "figure_folder": "OpenMP - Runtime, Tasks and SIMD",
+    "figure_pages": [
+      5,
+      7,
+      11,
+      16,
+      18,
+      21,
+      30,
+      34,
+      35,
+      37,
+      41,
+      43,
+      45,
+      46,
+      48,
+      51,
+      56,
+      57,
+      58,
+      60,
+      63,
+      65
+    ],
+    "sections": [
+      {
+        "physical_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "section": "Control teams and nested execution"
+      },
+      {
+        "physical_pages": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "section": "Compute an integral without false sharing"
+      },
+      {
+        "physical_pages": [
+          21
+        ],
+        "section": "Implement and improve the weighted task graph"
+      },
+      {
+        "physical_pages": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "section": "Cancel work cooperatively"
+      },
+      {
+        "physical_pages": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "section": "Create tasks and wait for the right completion"
+      },
+      {
+        "physical_pages": [
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "section": "Express pipelines through task dependencies"
+      },
+      {
+        "physical_pages": [
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "section": "Combine thread parallelism and SIMD"
+      },
+      {
+        "physical_pages": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65
+        ],
+        "section": "Offload computation and account for transfers"
+      },
+      {
+        "physical_pages": [
+          66
+        ],
+        "section": "Overview"
+      }
+    ],
+    "status": "source-checked; all supplied slide topics covered; remaining speech boundary disclosed",
+    "transcripts": [
+      {
+        "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+        "scope": "Runtime/nesting, pi/false sharing, weighted DAG, cancellation, tasks through taskwait/taskgroup. Recording ends after this topic.",
+        "edition": "current year",
+        "physical_pages": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ]
+      }
+    ],
+    "transcript_mapping_precision": "Content/slide-topic matches, not timestamps or exact per-page audio boundaries.",
+    "awaiting_speech_pages": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "figure_omissions": [
+      {
+        "physical_pages": [
+          6,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15
+        ],
+        "reason": "Nested work-sharing diagram is retained on page 7 and team hierarchy on pages 5/11; runtime/environment choices and examples are typed."
+      },
+      {
+        "physical_pages": [
+          17,
+          19,
+          20
+        ],
+        "reason": "The integral formula/false-sharing diagram is retained on pages 16/18; corrected loop and reduction code are typed. Generic map/reduce fusion was already pictured in the earlier reduce/scan note."
+      },
+      {
+        "physical_pages": [
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "reason": "Cancellation animation states are consolidated in the completed page-30 timeline, with event order explained in prose."
+      },
+      {
+        "physical_pages": [
+          32,
+          33,
+          36
+        ],
+        "reason": "List-array preparation and task code are explained and replaced with a readable typed list-task example. The sentence before/after synchronization states are both retained on pages 34 and 35."
+      },
+      {
+        "physical_pages": [
+          38,
+          39,
+          40,
+          42
+        ],
+        "reason": "The full dependency code panel is retained on page 41; stable tokens, data lifetimes, firstprivate captures, sibling constraints and priority hints are explained in typed code/prose beside it."
+      },
+      {
+        "physical_pages": [
+          44
+        ],
+        "reason": "The taskloop directive in this source combines mutually exclusive clauses; the note explicitly corrects it rather than promoting the code as a valid template. Page 45 retains the merged-work timeline."
+      },
+      {
+        "physical_pages": [
+          47,
+          49,
+          50,
+          52,
+          53,
+          54,
+          55
+        ],
+        "reason": "SIMD mechanism is included in page 48, dependence figure in page 51, and thread/lane hierarchy in page 56; exact clause/safety rules and loop restrictions are typed."
+      },
+      {
+        "physical_pages": [
+          59
+        ],
+        "reason": "The vector-call transformation is retained on page 58; uniform/linear/branch clauses are explained next to it instead of duplicating a code-only panel."
+      },
+      {
+        "physical_pages": [
+          61,
+          62,
+          64
+        ],
+        "reason": "Offload architecture and movement are retained on pages 60/63/65; mapping types and corrected initialized parallel-code assumptions are explained in typed tables/code."
+      }
+    ],
+    "figure_review": "Every exported figure inspected on 850-pixel reading proofs; dense pages and weighted DAG arrows additionally checked at full resolution.",
+    "note_sha256": "0bbe1991a2ae33f339952760607ff04afb0db981cd2fb6668e289e7a38f1a3da"
+  }
+]

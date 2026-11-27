@@ -11,7 +11,7 @@ transcript_status: current-edition-core-covered
 ---
 # Parallel Patterns - Reduce and Scan
 
-[[AAPP Index|Course index]] · Previous: [[Parallel Patterns - Dependencies and Map]]
+[[AAPP Index|Course index]] · Previous: [[Parallel Patterns - Dependencies and Map]] · Next: [[Parallel Patterns - Data Movement and Layout]]
 
 ## Overview and collective patterns
 
@@ -252,15 +252,9 @@ For example, to scan $f(x_i)$, compute the mapped values while building local su
 
 ## Lecture extension: indexed gather
 
-The end of [[fourth.txt]] introduces gather using slides not included in the four supplied decks. Preserve its central definition here as a labelled lecture extension, while leaving a full future deck note to its actual source material:
+The end of [[fourth.txt]] continues into indexed gather: each output selects an input through an index map, with exclusive output writes and potentially repeated input reads. The corresponding [[03-Patterns-c.pdf]] is now available, and the 17 November recording resumes that discussion.
 
-$$
-b_i=a_{I_i},\qquad 0\le i<m.
-$$
-
-The index collection $I$ selects and reorders values from the input collection $a$. For `[A,B,C,D,E,F]` and indices `[1,5,1]`, the output is `[B,F,B]`. With separate output storage, each iteration owns its `b[i]`; repeated input indices create concurrent reads, not concurrent writes. A CREW model can support those reads directly, while EREW needs a suitable alternative. Valid indices and any input/output aliasing still require checking.
-
-For constant-cost accesses, work is $\Theta(m)$ and ideal CREW time with $m$ processors is $\Theta(1)$. The transcript's final use of the word “scatter” conflicts with the read-by-index formula being described; that formula is indexed gather. This access-pattern use of “gather” is distinct from assuming the exact interface of MPI_Gather. The missing extension slides remain an explicit source gap.
+Continue with [[Parallel Patterns - Data Movement and Layout#Gather values through an index map]] for the definition, worked source diagrams, access-model conditions and the subsequent scatter/pack patterns. The earlier transcript's final “scatter” label does not change the read-by-index operation into scatter; the operation being described is gather. This source gap is now resolved.
 
 ## Synthesis and revision
 

@@ -1,0 +1,93 @@
+{
+  "cited_accessible_primary_pages": [
+    {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc/Volatiles.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_barrier_wait.3p.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_create.3.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_join.3.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2024-0/vectorization-programming-guidelines.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpse60.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpse73.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpse74.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpse85.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpse92.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpse93.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpse99.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpsu101.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpsu107.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpsu132.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpsu14.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpsu145.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpsu33.html",
+      "access": "opened and read during this run"
+    },
+    {
+      "url": "https://www.openmp.org/spec-html/5.2/openmpsu62.html",
+      "access": "opened and read during this run"
+    }
+  ],
+  "inaccessible_exercise_links": [
+    "https://colab.research.google.com/drive/19e-2QBftsBi2CNJCPE54Bcy5SLMfQGDL?usp=sharing",
+    "https://drive.google.com/file/d/100J_bPBEp5S_5dFJK6qvoh-hk6MPNvfp/view?usp=share_link"
+  ],
+  "limits": "Linked exercise documents could not be fetched; their unseen content is not reconstructed. No notebook, benchmark or device-code execution."
+}

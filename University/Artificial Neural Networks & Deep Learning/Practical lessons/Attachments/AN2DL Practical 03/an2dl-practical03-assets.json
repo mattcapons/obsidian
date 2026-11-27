@@ -1,0 +1,56 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Lecture 3/Lecture 3 - Cross Validation and Hyperparameters Tuning (Basla, Sgaravatti).pdf",
+  "source_sha256": "0d5e95ce216b8b62c4beb56f4c3b6530f89fad8f0d6892b8096618063317ff33",
+  "page_count": 14,
+  "assets": [
+    {
+      "file": "an2dl-practical03-slide-003.png",
+      "physical_page": 3,
+      "crop_normalized": null,
+      "dpi": 160,
+      "sha256": "8bd7f8d1c21f826bf7a87c77f38429dbf4509ddd484044a6fde1725fa2b1ea48"
+    },
+    {
+      "file": "an2dl-practical03-slide-004.png",
+      "physical_page": 4,
+      "crop_normalized": null,
+      "dpi": 160,
+      "sha256": "32fdc6aea67176ac95191482b794802e8a75d123737e431051015d636ea9a4dc"
+    },
+    {
+      "file": "an2dl-practical03-slide-005.png",
+      "physical_page": 5,
+      "crop_normalized": null,
+      "dpi": 160,
+      "sha256": "ac96ab629c2cb0f7e839b2dbf79a4e103f8e6d382c6c934325fc8c735215949d"
+    },
+    {
+      "file": "an2dl-practical03-slide-006.png",
+      "physical_page": 6,
+      "crop_normalized": null,
+      "dpi": 160,
+      "sha256": "20eed2d250650d9d28c9424c5bf48acb072b06ef7bfc0490b1db64f07031495b"
+    },
+    {
+      "file": "an2dl-practical03-slide-007.png",
+      "physical_page": 7,
+      "crop_normalized": null,
+      "dpi": 160,
+      "sha256": "45081203288127441a1b1e8f1d9fe3de64a9074e91fa1f38eff7806b7d4856f6"
+    },
+    {
+      "file": "an2dl-practical03-slide-011.png",
+      "physical_page": 11,
+      "crop_normalized": null,
+      "dpi": 160,
+      "sha256": "338e70e0285c0de2a4a22fe17bcfc7c1d78af3a361f6e8e452044198567019c0"
+    },
+    {
+      "file": "an2dl-practical03-slide-013.png",
+      "physical_page": 13,
+      "crop_normalized": null,
+      "dpi": 160,
+      "sha256": "b1c16fce607a5a28203a8c7ce188a301c951418afe3eceed1cec1bc86b262d16"
+    }
+  ]
+}

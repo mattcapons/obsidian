@@ -1,0 +1,161 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/lecture 17 - OpenMP 2.pdf",
+  "source_sha256": "ca9bed1f80ceef821fad420c6ad5b3d08d9dafdd5c5ca4a239c6b5243b18c94f",
+  "page_count": 66,
+  "assets": [
+    {
+      "file": "aapp-h2-omp2-slide-005.png",
+      "physical_page": 5,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "13381d7e97edc003b3e9c3883ee07b5212a55206949dc7736401550e44eceb23"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-007.png",
+      "physical_page": 7,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "af3f52d4b2d77b334259926d0a69425f105d8319ad5507554105da815ac00e55"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-011.png",
+      "physical_page": 11,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "5143d9d1b286c83c6a29e450b6bcdf765058ccebe599be08845a9cccfe41be03"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-016.png",
+      "physical_page": 16,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "f66e53de5130c989d834e7d3951f8ad7abcf99454c8fca3bef51d757508c70d5"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-018.png",
+      "physical_page": 18,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "11d5c11296e1582d7a53fe5e489eb532f7bb56e053e846790ed6c002ce69fb50"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-021.png",
+      "physical_page": 21,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "3b3ce583f9e9a95fcad24dd1cdee072b52f48d70e4cda70bfe3471219a0b2951"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-030.png",
+      "physical_page": 30,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "5774853bedeedeff2f9263d2bef54e9ae7efc63d1f2072e436fff440a054ddd1"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-034.png",
+      "physical_page": 34,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "90b9548c034e6203fd4ce0bf641e7ff6f51b7b1691e694a1aace0020ffcccf01"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-035.png",
+      "physical_page": 35,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "40e7cba47848c26039920ad5c486e4bc3a04bdad7bb561054ca89d05b303b2cc"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-037.png",
+      "physical_page": 37,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "43c9f2d660d3f4b081dd76e11a2a096c5705ad96beae6e0cfc8330d50b506a31"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-041.png",
+      "physical_page": 41,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "0bdbe32826bc141acd4f7103e0c471406e0a886ab257962b255ed9c6fde947fc"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-043.png",
+      "physical_page": 43,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "2a83f7c1c7f16a2d9d715249a4ae2f106d532357b8f3e4d6c0a03f71b41fba24"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-045.png",
+      "physical_page": 45,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "78d548809fcbec6b27c78e071a6d060012c2ebef440a8491a39f6d09e691ff43"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-046.png",
+      "physical_page": 46,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "b9b3856a565596196fbef4846bbeaf9b840133dcbc8f020e15306be84f703bc8"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-048.png",
+      "physical_page": 48,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "7888e1d182dfcab58a9e8235730fc7c17fd6237d8bd54a109128ec56c0ab39e1"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-051.png",
+      "physical_page": 51,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "2286cc6002d529f4fe59e75491fe21f7e533a1a819967cc75faebedecd31abe1"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-056.png",
+      "physical_page": 56,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "4e684f644e2a636d619ac62e231199b9fb0b71431d4b9f894ddf1c61e12f4947"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-057.png",
+      "physical_page": 57,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "ec1a78b058866eb9d1cbd7612a065e758e2a35ce1928ceeb50321681699807d2"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-058.png",
+      "physical_page": 58,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "3e1a5d03bc18084bbc64cc33be9b53c6ac3b48cc50e9285c0dc1949383bb984e"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-060.png",
+      "physical_page": 60,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "6906ae9ca6457f46d050523af9083fd02267c715953f06b4a2cf2f4ee41032ab"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-063.png",
+      "physical_page": 63,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "0f4bf3df15d02c2d81012186c8e1cfafbebf6ef5422e9437e21a3aa4976c7af5"
+    },
+    {
+      "file": "aapp-h2-omp2-slide-065.png",
+      "physical_page": 65,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "d8a43400a603b68060985a55e43e382dfb1e67de4cec12609b3c831addcf31e6"
+    }
+  ]
+}

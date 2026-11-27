@@ -1,0 +1,58 @@
+[
+  {
+    "file": "Advanced_Algorithms_2026-11-24_transcript.txt",
+    "sha256": "bbe26e3fdd4e6c86b797eaa6b5e4f76b3887a85c3d6096f20f571cf1253e2dee",
+    "characters": 68578,
+    "date_from_filename": "2026-11-24",
+    "timestamps_in_text": false
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt",
+    "sha256": "04d109a2d14d0c9c9f993c5b5e87f2d2dd793396585b83eb82f004cb378abe84",
+    "characters": 61678,
+    "date_from_filename": "2026-11-19",
+    "timestamps_in_text": false
+  },
+  {
+    "file": "Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt",
+    "sha256": "39ee098d77df480c1767818d458874da78d01e69d6ec765a94f78e7c0bdd67e5",
+    "characters": 50989,
+    "date_from_filename": "2026-11-26",
+    "timestamps_in_text": false
+  },
+  {
+    "file": "Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt",
+    "sha256": "2463ac37ce68fdb0fb4595478c80c26642b3ba033ab77086644e7abe7ae8183d",
+    "characters": 56674,
+    "date_from_filename": "2026-11-17",
+    "timestamps_in_text": false
+  },
+  {
+    "file": "first.txt",
+    "sha256": "43abfeaf68a4b49ddef772fb40e23ef677302e332b1ee70fdd7985f6791fa128",
+    "characters": 44866,
+    "date_from_filename": null,
+    "timestamps_in_text": false
+  },
+  {
+    "file": "fourth.txt",
+    "sha256": "4308395ded96e28868780516c09300a8bf34055300362d2eb224c47b788056ee",
+    "characters": 47727,
+    "date_from_filename": null,
+    "timestamps_in_text": false
+  },
+  {
+    "file": "second.txt",
+    "sha256": "997aeab1a2101a2c87019ef2e7999b2d1ac6e8ba38bac9d4055b6dc7b252fbb7",
+    "characters": 34194,
+    "date_from_filename": null,
+    "timestamps_in_text": false
+  },
+  {
+    "file": "third.txt",
+    "sha256": "d67ef293c3775b6aef9ea4cf7e6f1bc6e06cacc1e31cad6558f09b8a658ab84d",
+    "characters": 52086,
+    "date_from_filename": null,
+    "timestamps_in_text": false
+  }
+]

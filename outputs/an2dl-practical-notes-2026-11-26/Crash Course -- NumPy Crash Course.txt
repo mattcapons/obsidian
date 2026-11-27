@@ -1,0 +1,489 @@
+SOURCE: University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/NumPy Crash Course.ipynb
+METADATA: {"colab": {"provenance": [], "authorship_tag": "ABX9TyPxFXPwF7Y9LBrDfIMxhtR4"}, "kernelspec": {"name": "python3", "display_name": "Python 3"}, "language_info": {"name": "python"}}
+
+CELL 0 [markdown]
+# **Introduction to NumPy**
+
+A comprehensive introduction to NumPy (Numerical Python), the fundamental library for scientific computing in Python. NumPy provides efficient multi-dimensional array operations and mathematical functions that serve as the foundation for the entire Python data science ecosystem.
+
+## **Key Features:**
+- **N-dimensional arrays**: Efficient, homogeneous data structures for numerical computation
+- **Broadcasting**: Element-wise operations across arrays of different but compatible shapes
+- **Vectorisation**: High-performance operations on entire arrays without explicit loops
+- **Mathematical functions**: Comprehensive library of optimised mathematical operations
+- **Linear algebra**: Matrix operations and decompositions for scientific applications
+
+CELL 1 [code]
+import numpy as np
+
+CELL 2 [markdown]
+## **Section 1: One-Dimensional Array Creation**
+
+NumPy arrays (ndarrays) are homogeneous, fixed-size containers for numerical data. One-dimensional arrays represent vectors and serve as building blocks for higher-dimensional structures.
+
+
+CELL 3 [code]
+# Create 1D array from Python list
+arr1d = np.array([1, 2, 3, 4, 5])
+
+# Display the 1-dimensional array
+print("1-dimensional array:")
+print(arr1d)
+
+CELL 4 [markdown]
+## **Section 2: Two-Dimensional Array Creation**
+
+Two-dimensional arrays represent matrices and are fundamental for linear algebra operations and data manipulation tasks.
+
+CELL 5 [code]
+# Create 2D array from nested Python lists
+arr2d = np.array([[1, 2, 3],
+                  [4, 5, 6],
+                  [7, 8, 9]])
+
+# Display the 2-dimensional array
+print("2-dimensional array:")
+print(arr2d)
+
+CELL 6 [markdown]
+## **Section 3: Array Properties and Attributes**
+
+NumPy arrays possess essential metadata attributes that describe their structure, data type, and dimensionality characteristics.
+
+CELL 7 [code]
+# Create sample 2D array for property demonstration
+arr = np.array([[1, 2, 3],
+                [4, 5, 6],
+                [7, 8, 9]])
+
+# Display array shape (rows, columns)
+print("Shape:", arr.shape)
+
+# Display element data type
+print("Data Type:", arr.dtype)
+
+# Display total number of elements
+print("Size:", arr.size)
+
+# Display number of dimensions
+print("Number of Dimensions:", arr.ndim)
+
+CELL 8 [markdown]
+## **Section 4: Basic Array Indexing**
+
+Array indexing enables access to individual elements using zero-based positioning and negative indices for reverse access.
+
+CELL 9 [code]
+# Create simple 1D array for indexing demonstration
+arr = np.array([10, 20, 30, 40, 50])
+
+# Access first element (index 0)
+print("First element:", arr[0])
+
+# Access last element using negative indexing
+print("Last element:", arr[-1])
+
+CELL 10 [markdown]
+## **Section 5: Array Slicing Operations**
+
+Slicing extracts subarrays using start:stop:step notation, enabling efficient data subset selection without memory copying.
+
+CELL 11 [code]
+# Slice elements from index 1 to 3 (exclusive)
+print("Elements from index 1 to 3:", arr[1:4])
+
+# Slice from beginning up to index 2 (exclusive)
+print("Elements up to index 2:", arr[:3])
+
+# Slice from index 2 to end
+print("Elements from index 2 onwards:", arr[2:])
+
+# Extract every second element
+print("Every second element:", arr[::2])
+
+CELL 12 [markdown]
+## **Section 6: Element-wise Arithmetic Operations**
+
+NumPy enables vectorised arithmetic operations that apply mathematical functions simultaneously across corresponding array elements.
+
+CELL 13 [code]
+# Create two arrays for arithmetic operations
+arr1 = np.array([1, 2, 3])
+arr2 = np.array([4, 5, 6])
+
+# Element-wise addition
+result_add = arr1 + arr2
+print("Element-wise addition:", result_add)
+
+# Element-wise subtraction
+result_sub = arr1 - arr2
+print("Element-wise subtraction:", result_sub)
+
+# Element-wise multiplication
+result_mul = arr1 * arr2
+print("Element-wise multiplication:", result_mul)
+
+# Element-wise division
+result_div = arr2 / arr1
+print("Element-wise division:", result_div)
+
+CELL 14 [markdown]
+## **Section 7: Mathematical Universal Functions**
+
+Universal functions (ufuncs) provide optimised, element-wise mathematical operations that operate efficiently on entire arrays.
+
+CELL 15 [code]
+# Create array for universal function demonstration
+arr = np.array([1, 2, 3, 4, 5])
+
+# Calculate square root of each element
+sqrt_result = np.sqrt(arr)
+print("Square root of each element:", sqrt_result)
+
+# Apply exponential function (e^x) to each element
+exp_result = np.exp(arr)
+print("Exponential of each element:", exp_result)
+
+
+CELL 16 [markdown]
+## **Section 8: Trigonometric Functions**
+
+NumPy provides comprehensive trigonometric functions for scientific and engineering computations.
+
+CELL 17 [code]
+# Calculate sine of each element
+sin_result = np.sin(arr)
+print("Sine of each element:", sin_result)
+
+# Calculate cosine of each element
+cos_result = np.cos(arr)
+print("Cosine of each element:", cos_result)
+
+# Calculate tangent of each element
+tan_result = np.tan(arr)
+print("Tangent of each element:", tan_result)
+
+CELL 18 [markdown]
+## **Section 9: Statistical Aggregation Functions**
+
+Aggregation functions compute summary statistics by reducing arrays along specified axes or across all elements.
+
+
+CELL 19 [code]
+# Create array for statistical operations
+arr = np.array([1, 2, 3, 4, 5])
+
+# Calculate sum of all elements
+sum_result = np.sum(arr)
+print("Sum of all elements:", sum_result)
+
+# Calculate arithmetic mean
+mean_result = np.mean(arr)
+print("Mean of all elements:", mean_result)
+
+CELL 20 [markdown]
+## **Section 10: Extrema Identification Functions**
+
+Extrema functions identify minimum and maximum values within arrays, essential for data analysis and optimisation problems.
+
+CELL 21 [code]
+# Find minimum element
+min_result = np.min(arr)
+print("Minimum element:", min_result)
+
+# Find maximum element
+max_result = np.max(arr)
+print("Maximum element:", max_result)
+
+CELL 22 [markdown]
+## **Section 11: Scalar Broadcasting Operations**
+
+Broadcasting enables operations between arrays and scalars by automatically expanding the scalar across all array elements.
+
+CELL 23 [code]
+# Create array for scalar broadcasting
+arr = np.array([1, 2, 3])
+
+# Add scalar to each element via broadcasting
+result = arr + 10
+print("Broadcasting scalar with array:", result)
+
+CELL 24 [markdown]
+## **Section 12: Array-to-Array Broadcasting**
+
+Advanced broadcasting extends operations to arrays of different shapes following NumPy's broadcasting rules for compatible dimensions.
+
+CELL 25 [code]
+# Create 1D array for broadcasting
+arr1 = np.array([1, 2, 3])
+
+# Create 2D array for broadcasting
+arr2 = np.array([[10, 20, 30],
+                 [40, 50, 60]])
+
+# Broadcast 1D array with 2D array
+result = arr1 + arr2
+print("Broadcasting 1D array with 2D array:")
+print(result)
+
+CELL 26 [markdown]
+## **Section 13: Array Reshaping Operations**
+
+Reshaping modifies array dimensions whilst preserving total element count, enabling data structure transformations.
+
+CELL 27 [code]
+# Create 1D array for reshaping
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+# Reshape into 2x3 matrix
+reshaped_arr = arr.reshape(2, 3)
+print("Reshaped array:")
+print(reshaped_arr)
+
+CELL 28 [markdown]
+## **Section 14: Array Concatenation**
+
+Concatenation combines multiple arrays along specified axes, enabling data aggregation and structure building.
+
+CELL 29 [code]
+# Create arrays for concatenation
+arr1 = np.array([1, 2, 3])
+arr2 = np.array([4, 5, 6])
+
+# Concatenate arrays along axis 0
+concatenated_arr = np.concatenate((arr1, arr2))
+print("Concatenated array:", concatenated_arr)
+
+CELL 30 [markdown]
+## **Section 15: Array Splitting Operations**
+
+Splitting divides arrays into multiple subarrays, facilitating data partitioning and parallel processing workflows.
+
+CELL 31 [code]
+# Create array for splitting demonstration
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+# Split array into three equal parts
+split_arr = np.split(arr, 3)
+print("Split array:")
+print(split_arr)
+
+CELL 32 [markdown]
+## **Section 16: Boolean Mask Creation**
+
+Boolean arrays serve as masks for conditional element selection based on logical criteria and comparison operations.
+
+CELL 33 [code]
+# Create array for boolean indexing
+arr = np.array([10, 20, 30, 40, 50])
+
+# Create boolean mask for elements greater than 30
+mask = arr > 30
+print("Boolean mask:", mask)
+
+CELL 34 [markdown]
+## **Section 17: Boolean Array Indexing**
+
+Boolean indexing uses logical masks to extract elements satisfying specific conditions, enabling data filtering operations.
+
+CELL 35 [code]
+# Use boolean mask to select elements
+print("Elements greater than 30:", arr[mask])
+
+# Create boolean array for direct indexing
+bool_arr = np.array([True, False, True, False, True])
+
+# Use boolean array for element selection
+print("Elements selected by boolean array:", arr[bool_arr])
+
+CELL 36 [markdown]
+## **Section 18: Random Integer Generation**
+
+NumPy's random module provides functions for generating pseudorandom integers within specified ranges and distributions.
+
+CELL 37 [code]
+# Generate random integers between 1 and 10 (inclusive)
+random_integers = np.random.randint(1, 11, size=5)
+print("Random integers between 1 and 10:", random_integers)
+
+CELL 38 [markdown]
+## **Section 19: Random Distribution Sampling**
+
+Statistical distribution sampling generates random values following specific probability distributions for simulation and testing.
+
+CELL 39 [code]
+# Generate samples from standard normal distribution
+random_normal_samples = np.random.randn(5)
+print("Random samples from standard normal distribution:", random_normal_samples)
+
+
+CELL 40 [markdown]
+## **Section 20: Matrix Multiplication**
+
+Matrix operations implement linear algebra computations essential for scientific computing, machine learning, and engineering applications.
+
+CELL 41 [code]
+# Create matrices for multiplication
+matrix_A = np.array([[1, 2], [3, 4]])
+matrix_B = np.array([[5, 6], [7, 8]])
+
+# Perform matrix multiplication using dot product
+matrix_product = np.dot(matrix_A, matrix_B)
+print("Matrix product:")
+print(matrix_product)
+
+CELL 42 [markdown]
+## **Section 21: Matrix Transpose Operations**
+
+Matrix transposition swaps rows and columns, fundamental for linear algebra transformations and optimisation algorithms.
+
+CELL 43 [code]
+# Calculate transpose of matrix_A
+matrix_transpose = matrix_A.T
+print("Transpose of matrix_A:")
+print(matrix_transpose)
+
+CELL 44 [markdown]
+## **Section 22: Linear Algebra Operations**
+
+Advanced linear algebra functions provide determinant calculation and matrix inversion for solving systems of linear equations.
+
+CELL 45 [code]
+# Calculate determinant of matrix_A
+matrix_determinant = np.linalg.det(matrix_A)
+print("Determinant of matrix_A:")
+print(matrix_determinant)
+
+# Calculate inverse of matrix_A
+matrix_inverse = np.linalg.inv(matrix_A)
+print("Inverse of matrix_A:")
+print(matrix_inverse)
+
+CELL 46 [markdown]
+## **Section 23: Fancy Indexing Operations**
+
+Fancy indexing uses integer arrays to select arbitrary element combinations, enabling complex data extraction patterns.
+
+CELL 47 [code]
+# Create multi-dimensional array for advanced indexing
+arr = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+
+# Define indices for fancy indexing
+indices = np.array([[0, 2], [1, 1]])
+
+# Perform fancy indexing to select specific elements
+selected_elements = arr[indices]
+print("Fancy indexing result:")
+print(selected_elements)
+
+CELL 48 [markdown]
+## **Section 24: Conditional Array Indexing**
+
+Conditional indexing combines boolean logic with array selection for sophisticated data filtering and analysis operations.
+
+CELL 49 [code]
+# Create condition for elements greater than 4
+condition = arr > 4
+
+# Apply conditional indexing
+selected_by_condition = arr[condition]
+print("Conditional indexing result:")
+print(selected_by_condition)
+
+CELL 50 [markdown]
+## **Section 25: Multi-dimensional Broadcasting**
+
+Advanced broadcasting extends scalar operations to multi-dimensional arrays, enabling complex mathematical transformations across tensor structures.
+
+CELL 51 [code]
+# Create 2D array for multi-dimensional broadcasting
+arr_2d = np.array([[1, 2, 3], [4, 5, 6]])
+
+# Define scalar for broadcasting
+scalar = 10
+
+# Perform broadcasting with scalar across 2D array
+result = arr_2d + scalar
+print("Broadcasting 2D array with scalar:")
+print(result)
+
+CELL 52 [markdown]
+## **Section 26: Three-Dimensional Broadcasting**
+
+Complex broadcasting operations handle tensor mathematics for scientific computing and machine learning applications.
+
+CELL 53 [code]
+# Create 3D array for advanced broadcasting
+arr_3d = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+
+# Create 2D array for broadcasting compatibility
+arr_2d_broadcast = np.array([[10, 20], [30, 40]])
+
+# Perform broadcasting along specific dimensions
+result = arr_3d + arr_2d_broadcast
+print("Broadcasting 3D array with 2D array:")
+print(result)
+
+CELL 54 [markdown]
+## **Section 27: Performance Comparison**
+
+Vectorisation comparison demonstrates NumPy's computational efficiency advantages over traditional Python loop-based approaches.
+
+CELL 55 [code]
+# Import time module for performance measurement
+import time
+
+# Create large array for performance comparison
+arr = np.arange(1, 10001)
+
+CELL 56 [code]
+# Measure loop-based computation time
+start_time = time.time()
+sum_of_squares = 0
+for num in arr:
+    sum_of_squares += num ** 2
+end_time = time.time()
+
+# Display loop method results
+print("Sum of squares using loops:", sum_of_squares)
+print("Time taken (loops):", end_time - start_time, "seconds")
+
+CELL 57 [code]
+# Measure vectorised computation time
+start_time = time.time()
+sum_of_squares = np.sum(arr ** 2)
+end_time = time.time()
+
+# Display vectorised method results
+print("Sum of squares using vectorised operation:", sum_of_squares)
+print("Time taken (vectorised):", end_time - start_time, "seconds")
+
+CELL 58 [markdown]
+#  
+<img src="https://airlab.deib.polimi.it/wp-content/uploads/2019/07/airlab-logo-new_cropped.png" width="350">
+
+##### Connect with us:
+- <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg" width="14"> **LinkedIn:**  [AIRLab Polimi](https://www.linkedin.com/company/airlab-polimi/)
+- <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" width="14"> **Instagram:** [airlab_polimi](https://www.instagram.com/airlab_polimi/)
+
+##### Contributors:
+- **Eugenio Lomurno**: eugenio.lomurno@polimi.it
+- **Alberto Archetti**: alberto.archetti@polimi.it
+- **Roberto Basla**: roberto.basla@polimi.it
+- **Carlo Sgaravatti**: carlo.sgaravatti@polimi.it
+
+```
+   Copyright 2026 Eugenio Lomurno, Alberto Archetti, Roberto Basla, Carlo Sgaravatti
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```

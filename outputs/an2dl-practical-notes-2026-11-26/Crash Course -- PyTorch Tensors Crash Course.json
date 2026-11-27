@@ -1,0 +1,223 @@
+{
+  "source": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures/Crash Course/PyTorch Tensors Crash Course.ipynb",
+  "metadata": {
+    "colab": {
+      "provenance": [
+        {
+          "file_id": "1eLd4FPyQscVnykob8m4M34IjQUdKyU0w",
+          "timestamp": 1758030739968
+        }
+      ]
+    },
+    "kernelspec": {
+      "display_name": "Python 3",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell": 0,
+      "type": "markdown",
+      "source": "# **Introduction to Tensor Operations in PyTorch**\n\n\nA comprehensive introduction to tensor manipulation and operations in PyTorch. Tensors are the fundamental data structures in PyTorch, representing multi-dimensional arrays that serve as the backbone for deep learning computations.\n\n## **Key Properties:**\n- **Rank**: Number of dimensions (scalar=0, vector=1, matrix=2, etc.)\n- **Shape**: Size along each dimension\n- **Data type**: Element type (float32, int64, etc.)\n- **Device**: Computation location (CPU/GPU)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 1,
+      "type": "code",
+      "source": "import numpy as np\nimport torch\nimport torch.nn.functional as F",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 2,
+      "type": "markdown",
+      "source": "## **Section 1: Tensor Creation and Basic Properties**\n\nThis section demonstrates fundamental tensor creation methods and property inspection. Understanding these basics is essential before proceeding to complex operations.",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 3,
+      "type": "code",
+      "source": "# Create a scalar tensor (a single value)\nscalar_tensor = torch.tensor(42)\nprint(\"Scalar Tensor:\")\nprint(scalar_tensor)\nprint(f\"Shape of scalar tensor: {scalar_tensor.shape}\")\nprint(f\"Data type of scalar tensor: {scalar_tensor.dtype}\")\nprint(f\"Device: {scalar_tensor.device}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 4,
+      "type": "code",
+      "source": "# Create a 1D tensor (vector) with 5 elements\nvector_tensor = torch.tensor([1, 2, 3, 4, 5])\nprint(\"Vector Tensor:\")\nprint(vector_tensor)\nprint(f\"Shape of vector tensor: {vector_tensor.shape}\")\nprint(f\"Data type of vector tensor: {vector_tensor.dtype}\")\nprint(f\"Device: {vector_tensor.device}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 5,
+      "type": "code",
+      "source": "# Create a 2D tensor (matrix) with 3 rows and 3 columns\nmatrix_tensor = torch.tensor([[1, 2, 3],\n                             [4, 5, 6],\n                             [7, 8, 9]])\nprint(\"Matrix Tensor:\")\nprint(matrix_tensor)\nprint(f\"Shape of matrix_tensor: {matrix_tensor.shape}\")\nprint(f\"Data type of matrix_tensor: {matrix_tensor.dtype}\")\nprint(f\"Device: {matrix_tensor.device}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 6,
+      "type": "markdown",
+      "source": "## **Section 2: PyTorch-NumPy Interoperability**\n\nSeamless conversion between PyTorch tensors and NumPy arrays enables integration with existing NumPy-based workflows whilst maintaining computational efficiency.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 7,
+      "type": "code",
+      "source": "# PyTorch tensor creation and NumPy conversion\npytorch_tensor = torch.tensor([1, 2, 3, 4, 5])\nnumpy_array = pytorch_tensor.numpy()\nprint(\"PyTorch \u2192 NumPy conversion:\")\nprint(f\"Original tensor: {pytorch_tensor}\")\nprint(f\"NumPy array: {numpy_array}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 8,
+      "type": "code",
+      "source": "# NumPy array to PyTorch tensor conversion\npytorch_tensor_from_numpy = torch.from_numpy(numpy_array)\nprint(f\"NumPy \u2192 PyTorch conversion: {pytorch_tensor_from_numpy}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 9,
+      "type": "markdown",
+      "source": "## **Section 3: Element-wise and Matrix Operations**\n\nElement-wise operations apply functions to corresponding elements across tensors, whilst matrix operations follow linear algebra conventions. Broadcasting enables operations between tensors of different but compatible shapes.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 10,
+      "type": "code",
+      "source": "# Element-wise arithmetic operations\ntensor1 = torch.tensor([1, 2, 3])\ntensor2 = torch.tensor([4, 5, 6])\n\n# Addition: [1,2,3] + [4,5,6] = [5,7,9]\nresult_addition = torch.add(tensor1, tensor2)\nprint(f\"Element-wise addition: {result_addition}\")\n\n# Multiplication: [1,2,3] * [4,5,6] = [4,10,18]\nresult_multiply = torch.multiply(tensor1, tensor2)\nprint(f\"Element-wise multiplication: {result_multiply}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 11,
+      "type": "code",
+      "source": "# Matrix multiplication following linear algebra rules\nmatrix1 = torch.tensor([[1, 2],\n                       [3, 4]])\nmatrix2 = torch.tensor([[5, 6],\n                       [7, 8]])\n\n# Standard matrix multiplication: (2x2) * (2x2) = (2x2)\nresult_matrix_mul = torch.matmul(matrix1, matrix2)\nprint(\"Matrix multiplication result:\")\nprint(result_matrix_mul)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 12,
+      "type": "code",
+      "source": "# Broadcasting demonstration\nscalar_tensor = torch.tensor(10)\nvector_tensor = torch.tensor([1, 2, 3])\n\n# Scalar broadcast to vector shape: 10 + [1,2,3] = [11,12,13]\nresult_broadcasting = scalar_tensor + vector_tensor\nprint(f\"Broadcasting result: {result_broadcasting}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 13,
+      "type": "markdown",
+      "source": "## **Section 4: Tensor Indexing, Slicing, and Reshaping**\n\nTensor manipulation through indexing and reshaping enables efficient data access and structural modifications without copying underlying data when possible.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 14,
+      "type": "code",
+      "source": "# Indexing operations on 1D tensors\ntensor = torch.tensor([1, 2, 3, 4, 5])\n\nprint(\"Indexing operations:\")\nprint(f\"First element (index 0): {tensor[0]}\")\nprint(f\"Last element (index -1): {tensor[-1]}\")\nprint(f\"Slice [1:4]: {tensor[1:4]}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 15,
+      "type": "code",
+      "source": "# Tensor reshaping operations\ntensor = torch.tensor([[1, 2, 3],\n                      [4, 5, 6]])\n\n# Reshape whilst preserving total elements: (2,3) \u2192 (3,2)\nreshaped_tensor = tensor.view((3, 2))\nprint(\"Original tensor shape:\", tensor.shape)\nprint(\"Reshaped tensor:\")\nprint(reshaped_tensor)",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 16,
+      "type": "markdown",
+      "source": "## **Section 5: Reduction Operations and Statistical Functions**\n\nReduction operations aggregate tensor values along specified dimensions, providing essential statistical measures for data analysis and model evaluation.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 17,
+      "type": "code",
+      "source": "# Create a tensor\ntensor = torch.tensor([[1, 2],\n                      [3, 4]])\n\n# Global reduction: aggregate all elements\nsum_tensor = torch.sum(tensor)\nprint(f\"Sum of all elements: {sum_tensor}\")\n\n# Axis-specific reduction: operate along specified dimension\nmean_tensor = torch.mean(tensor.float(), dim=1)\nprint(f\"Row-wise mean: {mean_tensor}\")\n\n# Extrema identification\nmax_tensor = torch.max(tensor)\nprint(f\"Maximum value: {max_tensor}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 18,
+      "type": "markdown",
+      "source": "## **Section 6: Activation Functions and Non-linear Transformations**\n\nActivation functions introduce non-linearity essential for neural network expressiveness. PyTorch provides optimised implementations for common functions.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 19,
+      "type": "code",
+      "source": "# Float32 ensures proper gradient computation in neural networks\ntensor = torch.tensor([-1, 2, 3], dtype=torch.float32)\n\n# ReLU: max(0, x) - clips negative values to zero\nrelu_output = F.relu(tensor)\nprint(f\"ReLU activation: {relu_output}\")\n\n# Sigmoid: 1/(1 + e^(-x)) - maps to (0,1) range\nsigmoid_output = torch.sigmoid(tensor)\nprint(f\"Sigmoid activation: {sigmoid_output}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 20,
+      "type": "markdown",
+      "source": "## **Section 7: Broadcasting and Logical Operations**\n\nBroadcasting extends operations to tensors of different shapes following specific rules, enabling efficient vectorised computations and comparisons.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 21,
+      "type": "code",
+      "source": "# Create two tensors\ntensor1 = torch.tensor([1, 2, 3])\ntensor2 = torch.tensor(2)\n\n# Element-wise comparison with automatic broadcasting\nresult = tensor1 >= tensor2\nprint(f\"Broadcasting comparison (>= 2): {result}\")",
+      "output_types": [
+        "stream"
+      ],
+      "image_outputs": 0
+    },
+    {
+      "cell": 22,
+      "type": "markdown",
+      "source": "## **Section 8: Tensor Concatenation**\n\nConcatenation combines tensors along existing dimensions, whilst stacking creates new dimensions. These operations are fundamental for batch processing.\n",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 23,
+      "type": "code",
+      "source": "# Create two tensors\ntensor1 = torch.tensor([[1, 2],\n                       [3, 4]])\ntensor2 = torch.tensor([[5, 6]])\n\n# Concatenate along dimension 0 (rows): (2,2) + (1,2) \u2192 (3,2)\nconcatenated_tensor = torch.cat([tensor1, tensor2], dim=0)\nprint(\"Concatenated tensor (dim=0):\")\nprint(concatenated_tensor)",
+      "output_types": [],
+      "image_outputs": 0
+    },
+    {
+      "cell": 24,
+      "type": "markdown",
+      "source": "#  \n<img src=\"https://airlab.deib.polimi.it/wp-content/uploads/2019/07/airlab-logo-new_cropped.png\" width=\"350\">\n\n##### Connect with us:\n- <img src=\"https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg\" width=\"14\"> **LinkedIn:**  [AIRLab Polimi](https://www.linkedin.com/company/airlab-polimi/)\n- <img src=\"https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg\" width=\"14\"> **Instagram:** [airlab_polimi](https://www.instagram.com/airlab_polimi/)\n\n##### Contributors:\n- **Eugenio Lomurno**: eugenio.lomurno@polimi.it\n- **Alberto Archetti**: alberto.archetti@polimi.it\n- **Roberto Basla**: roberto.basla@polimi.it\n- **Carlo Sgaravatti**: carlo.sgaravatti@polimi.it\n\n```\n   Copyright 2026 Eugenio Lomurno, Alberto Archetti, Roberto Basla, Carlo Sgaravatti\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n```",
+      "output_types": [],
+      "image_outputs": 0
+    }
+  ]
+}

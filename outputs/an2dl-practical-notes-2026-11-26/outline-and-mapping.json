@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-26",
+  "scope": "One note per practical session; notebook structure integrated with the matching lecture speech. This user instruction overrides the skill's usual one-note-per-PDF default.",
+  "source_root": "University/Artificial Neural Networks & Deep Learning/Practical lessons/Lectures",
+  "session_outline": [
+    {"session": 1, "notebooks": ["Feedforward Neural Networks"], "transcript": "Lecture 1", "sections": ["Iris inspection and split", "training-only min-max scaling", "tensor contracts and loaders", "MLP and logits", "training versus evaluation", "monitoring and saved inference"]},
+    {"session": 2, "notebooks": ["Overfitting and Regularisation"], "transcript": "Lecture 2", "sections": ["text representation and metrics", "baseline and learning curves", "early stopping", "dropout", "L2 and AdamW", "controlled comparison and inference"]},
+    {"session": 3, "notebooks": ["Cross Validation and Tuning"], "transcript": "Lecture 3", "slides": "Lecture 3 - Cross Validation and Hyperparameters Tuning (Basla, Sgaravatti).pdf", "sections": ["holdout and repeated splits", "fold-local preprocessing", "training and fresh model state", "hyperparameter experiments", "random search and Optuna", "final retraining and untouched test"]},
+    {"session": 4, "notebooks": ["Timeseries Classification"], "transcript": "Lecture 4", "sections": ["sequence layout", "splitting and scaling", "feedforward baseline", "RNN and bidirectional state", "LSTM and GRU", "cross-validation and inference"]},
+    {"session": 5, "notebooks": ["Timeseries Forecasting"], "transcript": "Lecture 5", "sections": ["chronological splits", "windows and baselines", "direct forecasting", "autoregressive rollout", "encoder-decoder attention", "original-scale evaluation"]},
+    {"session": 6, "notebooks": ["Convolutional Neural Networks", "Template Matching MNIST", "Template Matching CIFAR-10"], "transcript": "Lecture 6", "sections": ["image layout and linear templates", "convolution arithmetic", "CNN blocks", "fair architecture comparison", "feature maps", "confident errors and dense matching"]},
+    {"session": 7, "notebooks": ["Image Augmentation and Image Retrieval", "Transfer Learning and Fine-Tuning"], "transcript": "Lecture 7", "sections": ["train-only augmentation", "augmentation experiments", "probability averaging at inference", "embedding retrieval", "scratch versus pretrained", "freeze and fine-tune"]},
+    {"session": 8, "notebooks": [], "transcript": null, "status": "pending sources; do not invent the topic or reassign Session 7's second notebook"}
+  ],
+  "additional_notes": ["Python essentials", "NumPy arrays", "PyTorch tensors", "Deep learning project workflow", "Galaxy challenge preparation", "Practical index"],
+  "challenge_sources": {"requirements": "User's task message, 2026-11-26", "local_document": "Logbook.docx", "missing": ["official competition description and rules", "submission specification", "Session 8 sources"]},
+  "preservation": "Original notebooks, transcripts, slide PDF and DOCX remain byte-for-byte unchanged. No source notebooks or training jobs are executed.",
+  "coverage_status": "Initial dependency outline; detailed cell, transcript and PDF coverage recorded separately after source review."
+}
