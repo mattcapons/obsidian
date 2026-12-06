@@ -6,34 +6,41 @@ Read this when creating a deck note or when the user requests a structural revis
 
 Use a compact opening with the topic's purpose, the few questions the reader will be able to answer, and a short roadmap. Identify the original deck and transcripts without burying the opening under a processing log. A local contents list is useful for a long chapter.
 
-Then establish the prerequisites, model, vocabulary, and notation actually needed by the deck. Order the main sections so the reader encounters an idea before a later argument depends on it. Group related slide fragments, repeated examples, and spoken clarification into one discussion. Keep distinct approaches comparable by using the same terminology and explicit assumptions.
+Then establish the prerequisites, model, vocabulary, and notation actually needed by the deck. Order the main sections so they form **one continuous logical chain** across the lecture, not a series of detached topic cards:
+
+- **Make the causal spine explicit:** each major section should open by naming the tension, limitation, or question left open by the previous section, and show how the new concept responds to it.
+- **Carry models and examples forward:** when an earlier section introduces a cost model, constraint, or mental model (for example, message latency/bandwidth or a scheduling limit), explicitly reuse it in later sections that depend on it rather than starting from scratch under every heading.
+- **Consolidate fragments into one argument:** group related slide fragments, repeated examples, and spoken clarification into a single coherent discussion. Keep distinct approaches comparable by using the same terminology and explicit assumptions.
+- **Never open a section cold with a bare artifact:** before placing an image, table, code block, or formula, write a short framing sentence stating what question it answers or what the reader should notice.
+- **Keep qualifications clean, not repetitive:** remain rigorous about assumptions, slide ambiguities, and source edition, but state general scope/provenance caveats once in the overview or in focused callouts instead of appending a defensive disclaimer ("this does not prove...", "no benchmark is claimed...") to the end of every paragraph.
 
 Within a substantial concept, a useful progression is:
 
-1. The problem or question and why it matters.
+1. The problem or question (linked to what came before) and why it matters.
 2. The precise definition and intuition.
 3. The supplied scheme or diagram, followed by an explanation of its labels, arrows, axes, or changing state.
 4. The mechanism, algorithm, or derivation in a natural sequence.
 5. A small, fully worked example, preferably the lecturer's when it illustrates the point well.
-6. The guarantee, cost, tradeoff, and important limitations.
+6. The guarantee, cost, tradeoff, and the limitation that motivates the next section.
 
-These are reasoning ingredients, not mandatory repeated subheadings. A short definition does not need six subsections. Put lengthy derivations inside their topic and use focused subheadings as needed. Explain the connection when moving to the next major idea.
+These are reasoning ingredients, not mandatory repeated subheadings. A short definition does not need six subsections. Put lengthy derivations inside their topic and use focused subheadings as needed. Prefer conceptual headings that signal each step in the argument over imperative advice-card slogans.
 
-End with a concise synthesis that connects the chapter's concepts. Follow the course's revision preferences: takeaways, questions with answers, and a few original exercises with collapsed solutions. Keep this material in one revision area rather than scattering quizzes through the explanation.
+End with a concise synthesis that connects the chapter's concepts back to the opening question. Follow the course's revision preferences: takeaways, questions with answers, and a few original exercises with collapsed solutions. Keep this material in one revision area rather than scattering quizzes through the explanation.
 
 ## Example: parallel-design deck
 
-A logical chapter for a PCAM deck could use these major sections:
+A logical chapter for a PCAM deck should read as one unfolding design argument rather than four separate checklists:
 
-- **Overview and design roadmap:** why algorithm design precedes machine-specific tuning; show the PCAM overview figure.
-- **Expose independent work:** partitioning, domain versus functional decomposition, task balance, and the relevant decomposition/pipeline schemes.
-- **Organize data exchange:** communication locality, visibility, synchronization, collectives, and overlap.
-- **Choose task granularity:** agglomeration, locality, redundant computation, and communication/computation tradeoffs.
-- **Assign work to processors:** mapping, static/dynamic scheduling, balancing, and overhead.
-- **Apply the complete method:** carry the Fibonacci example through partitioning, repeated work, aggregation, and the resulting dependency chain. Place its graph sequence here.
-- **Synthesis and revision:** connect the four decisions, compare tradeoffs, and collect practice here.
+- **Overview and design roadmap:** why parallel design starts machine-agnostic and only gradually introduces hardware constraints; show the PCAM figure as an iterative four-step funnel.
+- **1. Partitioning — expose maximum concurrency:** start by ignoring the hardware to uncover fine-grained work via domain or functional decomposition, and show how dependencies (ecosystems, pipelines/double buffering) still allow overlap. *Bridge out:* fine-grained decomposition maximizes concurrency, but creates many small tasks that now need data from one another.
+- **2. Communication — price the data exchange:** inherit those fine tasks and analyze what moves, how (local/global, structured/unstructured, static/dynamic, implicit/explicit, sync/async), and at what cost ($T = \alpha + \beta m$ and collectives). *Bridge out:* when startup latency $\alpha$ and boundary traffic dominate useful work, the initial partition is too fine for a real machine.
+- **3. Agglomeration — trade excess concurrency for locality:** deliberately pull back granularity to turn inter-task communication into local accesses; tie the surface-to-volume ratio ($4/s$) directly back to reducing $\alpha$ and $\beta m$, while checking that enough tasks survive for scaling. *Bridge out:* once task granularity fits the machine's communication costs, we still must decide where and when each task runs.
+- **4. Mapping — place and schedule on real hardware:** turn the coalesced task graph into an execution plan (static vs. dynamic, centralized vs. decentralized), balancing utilization against locality. *Bridge out:* does following PCAM always yield a good parallel program?
+- **5. Stress-testing the full method on Fibonacci:** run a deceptive recursive problem through all four steps—partitioning looks rich, communication reveals duplicated subproblems, agglomeration collapses them into a serial chain—proving why PCAM can tell you to redesign the algorithm rather than parallelize naive code.
+- **6. Closing the loop with profiling and hotspots:** place PCAM inside a real engineering workflow—profile first to find where time is actually spent, apply PCAM there, and measure whether the tradeoff paid off.
+- **Synthesis and revision:** reconnect all four stages and collect takeaways, Q&A, and practice in one place.
 
-Use the actual source material to choose the final headings. A different deck needs a different conceptual outline, not a renamed copy of this example.
+Use the actual source material to choose the final headings. A different deck needs a different conceptual spine, not a renamed copy of this example.
 
 ## Formatting to preserve
 
@@ -49,9 +56,9 @@ Keep provenance, uncertainty, and the current/previous-edition distinction visib
 
 ## Review criteria
 
-- **Logical continuity:** the reader has the definitions needed for each argument; examples sit with the concepts they illustrate.
+- **Logical continuity and narrative spine:** the chapter reads as one connected argument where each section responds to a question or limitation raised by the previous one; earlier cost models and examples are carried forward; sections do not open cold with bare tables/images or devolve into isolated advice cards.
 - **Coverage and accuracy:** all substantive slide topics are covered or explicitly marked incomplete; transcript additions are supported and attributed.
-- **Explanatory depth:** difficult steps show why they follow; examples and equations are consistent.
+- **Explanatory depth and tone:** difficult steps show why they follow; examples and equations are consistent; caveats and provenance are clear without interrupting every paragraph with repetitive disclaimers.
 - **Useful visual coverage:** distinct explanatory schemes are included or have a reasoned omission; the prose explains how to read them.
 - **Source quality:** external clarifications actually support their attached claims; course-edition differences remain explicit.
 - **Maintainability:** one note per deck, stable filenames, preserved personal edits, valid sources and links, and a concise update record.

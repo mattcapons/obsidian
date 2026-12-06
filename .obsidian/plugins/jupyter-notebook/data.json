@@ -1,5 +1,7 @@
 {
   "vaultId": "24919adc-c426-4d40-bb6f-13c48c937867",
+  "codeBackground": true,
+  "recoveryRetentionDays": 7,
   "language": "auto",
   "outputOptions": {
     "warnCellMiB": 50,
@@ -10,5 +12,6 @@
     "collapseHeight": 600,
     "lazyImages": true,
     "releaseHistoryOnClear": false
-  }
+  },
+  "lastSeenVersion": "0.7.6"
 }

@@ -1,0 +1,28 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/lecture 18 - MPI 1.pdf",
+  "source_sha256": "9e43c1186995e16d5c021b358157b8481394954b5c5bbdd631c88307b861de8c",
+  "page_count": 53,
+  "assets": [
+    {
+      "file": "aapp-h2-mpi1-slide-003.png",
+      "physical_page": 3,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "1879c0768e32ad83db9b803d5d9f39631ba43102b9269190df17114d5b4cfcfe"
+    },
+    {
+      "file": "aapp-h2-mpi1-slide-006.png",
+      "physical_page": 6,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "cc1587534c9e438eef20186ee5ef25fc46ffeaee202474ae702ecae4009fc28b"
+    },
+    {
+      "file": "aapp-h2-mpi1-slide-011.png",
+      "physical_page": 11,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "64cf0270e7a662971ed3c5fdf504c8aad1ef34f8b89f5ca1765b283a9c6fbd12"
+    }
+  ]
+}

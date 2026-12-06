@@ -1,0 +1,439 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/lecture 18 - MPI 1.pdf",
+  "source_sha256": "9e43c1186995e16d5c021b358157b8481394954b5c5bbdd631c88307b861de8c",
+  "page_count": 53,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "MPI: Message Passing Interface\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 2,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Acknowledge\nSlides prepared by Marco Lattuada, Serena Curzel, and Luca Ezio Pozzoni for\nprevious editions of this course\nSlides prepared by Danilo Ardagna and Eugenio Gianniti for the Algorithms\nand Parallel Computing course\nSlides prepared by Maurizio Cremonesi for the Parallel Computing course\n2\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 3,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Shared memory architectures\nNOTE: we can also include non-uniform memory access design (NUMA)\n3\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 4,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Shared memory architectures\nHard to build, easy to program\nAll the threads have access to the same address space\nWide selection of frameworks\nOpenMP\nC++ concurrency support library (e.g. std::thread )\noneAPI Threading Building Blocks (oneTBB)\nSYCL\n...\n4\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 5,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "The HPC architecture landscape\nTOP500 list (as of June 2023)\n1. Frontier, 8'699'904 cores (+ GPUs)\n2. Supercomputer Fugaku, 7'630`848 SIMD cores\n3. LUMI, 2'220'288 cores (+ GPUs)\n4. Leonardo, 1'824'768 cores (+ GPUs)\n5\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 6,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Distributed memory architectures\n6\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 7,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Main limitations of shared memory frameworks\n1. Execute on more than one node\n2. Communication across nodes\nsend/receive data\nsynchronization\n7\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 8,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Message Passing Interface\nStandard that defines interfaces for distributed memory communications\nthe outcome is a PDF document from MPI Forum\nTarget HPC scenario:\nPerformance key metric of interest\nAssume a predictable environment (at least in the past)\n8\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 8
+    },
+    {
+      "physical_page": 9,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "MPI implementations\nOpen Source implementations:\nOpenMPI\nMPICH\nCustom vendor-specific implementations\ne.g. Intel MPI, Cray MPICH, and IBM Spectrum MPI\nImportant to write implementation-agnostic code\nRely only on behaviors described in the standard\n9\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 10,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "What you get from an MPI implementation\nlibmpi.so : the library that implements MPI\nmpifort , mpicc , and mpicxx : compiler wrappers to ease the build step\nmpiexec : launcher to spawn n instances of your application.\nIt can spawn instances across multiple nodes\nEach application instance can spawn threads (e.g. OpenMP + MPI)\n10\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 13
+    },
+    {
+      "physical_page": 11,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Supercomputer example\n11\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 12,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "A way to execute your application\nBuild your application with the machine environment\nWrite a job script ( bash ) to:\ni. Interact with the resource manager (PBS or SLURM) for asking resources\nii. Set up the same environment used to compile the application\niii. Launch the application ( mpirun ./my_app.exe [options] )\nSubmit your script to the resource manager queue\n12\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 8
+    },
+    {
+      "physical_page": 13,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Job script example\n#!/usr/bin/env bash\n#SBATCH --nodes=1\n#SBATCH --ntasks-per-node=1\n#SBATCH --cpus-per-task=64\n#SBATCH --time=00:30:00\n#SBATCH ... (accounting and other details)\n# set up the environment\nmodule load gcc/12.2.0 mpich/4.1.1 boost/1.83.0_gcc_12.2.0 ...\n# run the application\nmpirun ./my_app.exe [options]\n13\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 14,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "What does mpirun ?\n1. Fork processes according to the job script configuration\n2. Exec into the user exe code\nIt may append custom command line arguments\n3. Optionally, it can pin processes to cores to benefit from hardware locality\nE.g. two tasks that tightly cooperate should be placed on the same socket\nNOTE: please refer to the documentation for a whole list of capabilities\n14\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 15,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How can we run mpirun locally\nWe can launch an MPI application without the help of a resource manager\nWe can set the number of processes using the flag -np <n>\ne.g. mpirun -np 4 ./my_app.exe [options]\nWe can also provide the list of hosts that we can use\n15\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 16,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to write an MPI program\n16\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 17,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Overview\nCurrent release is v4.1\nThe document contains all the MPI functions and their usage\nDefined using the C and Fortran programming language\nC++ support deprecated since v2.2, removed from v3.0\n17\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 18,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Getting started\nAt the beginning, we need to initialize MPI and negotiate the thread usage\nMPI is born targeting only processes\nAt the end, we need to finalize MPI\nAlmost all the MPI functions return MPI_SUCCESS on success or the error code\n18\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 8
+    },
+    {
+      "physical_page": 19,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Thread usage level\n1. MPI_THREAD_SINGLE There is only the main thread\n2. MPI_THREAD_FUNNELED Multithreaded, but only one thread uses MPI\n3. MPI_THREAD_SERIALIZED Multithreaded, but only one thread at a time will\ncall MPI functions\n4. MPI_THREAD_MULTIPLE Multithreaded, no restrictions\n19\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 20,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Multithreaded environment\nMost modern implementations support all the thread levels\nIf multithreaded is supported\nall the MPI functions are thread-safe\nthe MPI functions progress independently\n20\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 21,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Initialize MPI\nint MPI_Init_thread(int *argc, char ***argv, int required, int *provided)\npointer to argc and argv to consume MPI-related command line arguments\nrequired is the thread level that we want\nprovided is the actual level that we get from the implementation\nMPI_THREAD_SINGLE < MPI_THREAD_FUNNELED < MPI_THREAD_SERIALIZED <\nMPI_THREAD_MULTIPLE\n21\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 22,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Finalize MPI\nint MPI_Finalize(void)\nNo pending operations or unprocessed data\nShould be the last MPI function to call (few exceptions)\nWe can't re-initialize MPI\n22\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 23,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Hello world example\nint main(int argc, char* argv[]) {\n // initialize the MPI environment\n int provided_thread_level;\n const int rc_init = MPI_Init_thread(&argc, &argv, MPI_THREAD_SINGLE, &provided_thread_level);\n exit_on_fail(rc_init);\n if (provided_thread_level < MPI_THREAD_SINGLE) {\n   printf(\"Minimum thread level not available!\\n\");\n   return EXIT_FAILURE;\n }\n // print the hello world message\n printf(\"Hello world!\\n\");\n // clear the MPI environment\n const int rc_finalize = MPI_Finalize();\n exit_on_fail(rc_finalize);\n // if we reach this point, everything is fine\n return EXIT_SUCCESS;\n}\n23\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 24,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "The MPI communicator\nGroup(s) of processes that share a communication context\nrepresented by a variable with type MPI_Comm\nA process group may include one, some, or all the MPI processes\nThe initialization function creates two communicators:\nMPI_COMM_WORLD with a group that involves all the MPI processes\nMPI_COMM_SELF with a group that involves only the current process\n24\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 25,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Get basic information from a communicator\nint MPI_Comm_size(MPI_Comm comm, int *size)\nint MPI_Comm_rank(MPI_Comm comm, int *rank)\nThe size and rank are output variable\nThe size is the number of processes in the communicator\nThe rank is a unique \"address\" of the process in a communicator\nThe range value is [0, size )\nA process can have different ranks in different communicators\n25\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 26,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How can I use the rank value?\nTo move data across processes\nPartition the computation effort (e.g. a matrix subset)\nAssign different roles\nFor example, it is common to restrain printing operation only for the\nprocess that happens to have rank 0 in MPI_COMM_WORLD\nNOTE: most implementations send the standard input only to the\nprocess with rank 0 in MPI_COMM_WORLD\n26\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 27,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "World info example\nint main(int argc, char* argv[]) {\n // initialize the MPI environment\n int provided_thread_level;\n const int rc_init = MPI_Init_thread(&argc, &argv, MPI_THREAD_SINGLE, &provided_thread_level);\n exit_on_fail(rc_init);\n if (provided_thread_level < MPI_THREAD_SINGLE) {\n   printf(\"Minimum thread level not available!\\n\");\n   return EXIT_FAILURE;\n }\n // get information about this run\n int world_size = 0, world_rank = 0;\n const int rc_size = MPI_Comm_size(MPI_COMM_WORLD, &world_size);\n exit_on_fail(rc_size);\n const int rc_rank = MPI_Comm_rank(MPI_COMM_WORLD, &world_rank);\n exit_on_fail(rc_rank);\n // print some info about this execution\n if (world_rank == 0) {\n   printf(\"World size: %i\\n\", world_size);\n }\n printf(\"MPI process %i on duty!\\n\", world_rank);\n // clear the MPI environment\n const int rc_finalize = MPI_Finalize();\n exit_on_fail(rc_finalize);\n // if we reach this point, everything is fine\n return EXIT_SUCCESS;\n}\n27\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 28,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Point-to-point communications\n28\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 29,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Overview\nA set of functions to send/receive a message between two processes\nWe have two flavors for blocking and non-blocking semantics\nA message is composed by:\nthe rank of the sender and receiver\nthe tag, an int that represents the topic of the message. The semantics\nof this value is up to the application developers.\n[optionally] a content, i.e. data\ne.g. float (s), int (s), char (s) aka string, etc.\n29\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 14
+    },
+    {
+      "physical_page": 30,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to send data\nint MPI_Send(const void *buf, int count, MPI_Datatype datatype, int dest,\n            int tag, MPI_Comm comm)\nint MPI_Send_c(const void *buf, MPI_Count count, MPI_Datatype datatype,\n              int dest, int tag, MPI_Comm comm) // when supported\nbuf is a pointer to the start of the data\ncount is the number of elements to send (not bytes)\nthe difference between the two versions is their type\ndatatype represents the type of data that we want to send (more later)\ndest is the rank of the receiver in the communicator comm context\ntag is the message topic\n30\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 16
+    },
+    {
+      "physical_page": 31,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Communication mode\nThere are different ways that MPI can handle outgoing messages:\nsynchronous, send is blocking until there is a matching recv\nbuffered, bundle messages together before sending\nstandard, implementation chooses between buffered and synchronous\nready, send can start only if matching recv is already started\nthe implementation can spare some hand-shaking\nThere are different flavors of the send operation\ni.e. MPI_Bsend , MPI_Ssend , MPI_Rsend\n31\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 14
+    },
+    {
+      "physical_page": 32,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Blocking semantics\nthis call blocks the execution flow until:\n1. the implementation has stored the buffer in \"safe\" storage, i.e. the user can\nmodify the data in buf\n2. [synchronous] There is a matching recv operation (communicator, source, dest,\ntag, type)\n32\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 33,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to specify a type\nMPI provides an enumeration of Plain Old Data (POD) types\nEach entry has a fixed value of type MPI_Datatype\nWe can define derived types starting from the POD ones\n33\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 34,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Most common type values\nC type\nMPI_Datatype\nvalue\nC type\nMPI_Datatype value\nchar\nMPI_CHAR\nfloat\nMPI_FLOAT\ndouble\nMPI_DOUBLE\nlong double\nMPI_LONG_DOUBLE\nint\nMPI_INT\nunsigned int\nMPI_UNSIGNED\nlong \nint\nMPI_LONG\nunsigned long \nint\nMPI_UNSIGNED_LONG\nTable 3.2 in the standard reports the complete list of predefined values\n34\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 100
+    },
+    {
+      "physical_page": 35,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to receive data\nint MPI_Recv(void *buf, int count, MPI_Datatype datatype, int source, int tag,\n            MPI_Comm comm, MPI_Status *status)\nint MPI_Recv_c(void *buf, MPI_Count count, MPI_Datatype datatype, int source,\n              int tag, MPI_Comm comm, MPI_Status *status)  // when supported\nbuf pointer to a buffer suitable to store the sending data\ncount number of elements (not bytes) of buf\nthe difference between the two versions is their type\ndatatype type of data that we want to send\nsource sender rank in comm context ( or MPI_ANY_SOURCE )\ntag target message topic (or MPI_ANY_TAG )\nstatus output variable, message actual information (or MPI_STATUS_IGNORE )\n35\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 22
+    },
+    {
+      "physical_page": 36,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Blocking semantics\nthis call blocks the execution flow until:\n1. there is a matching send operation (communicator, source, dest, tag, type)\nNOTE: If buf is not big enough there will be an overflow error\n2. the implementation has completed all the data transfers (to buf and\nstatus )\ni.e. the user can access buf\n36\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 9
+    },
+    {
+      "physical_page": 37,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to get the message information\ntypedef struct MPI_Status {\n   // ...\n   int MPI_SOURCE;  // who sent the message\n   int MPI_TAG;     // the message tag\n} MPI_Status;\nint MPI_Get_count(const MPI_Status *status, MPI_Datatype datatype, int *count)\nint MPI_Get_count_c(const MPI_Status *status, MPI_Datatype datatype,\n                   MPI_Count *count) // when available\nstatus is the output variable of the MPI_Recv* function\ndatatype must be the same as the MPI_Recv* function\ncount output variable with actual message size\nthe difference between the two versions is their type\n37\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 13
+    },
+    {
+      "physical_page": 38,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to size the receiving buffer\nuse static allocation for the worst-case scenario when suitable\nwe need to \"probe\" information about the next message and dynamically\nallocate the receiving buffer\n38\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 39,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Probe a message\nint MPI_Probe(int source, int tag, MPI_Comm comm, MPI_Status *status)\nsource , tag , comm , and status have the same semantic of MPI_Recv\nit has also the same blocking semantics\n39\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 11
+    },
+    {
+      "physical_page": 40,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "General communication semantics\nMessages from the same process to the same destination do not overtake\nHowever, there is no order guarantee between messages of different\nprocesses, nor fairness (always overtaken)\nEven if the implementation supports multithreading, the order-preserving\nguarantee happens only at the process level\n40\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 41,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Spike on seven application examples\nmimics a round of the actual game, but with MPI processes, at least two\nall the processes listen for an incoming integer\nthe process with rank 0:\ninitialize an integer to value 1\nsend it to another process\nwhen a process receives the integer\nif its value is below 7 , it increments the value and sends it to another one\notherwise, the process loses the game\n41\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 42,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Farfallino alphabet\nText transformation that applies these rules to an input text:\nInput string\nOutput string\na\nafa\ne\nefe\ni\nifi\no\nofo\nu\nufu\n-\n-\n42\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 66
+    },
+    {
+      "physical_page": 43,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Farfallino alphabet application example\nRead from the standard input a sequence of names\nwrite on the standard output the same names\nwe are not interested in the output order\nWe want to implement a producer/consumer pattern, where rank 0 reads the\nstandard input and dispatch each line to the fellow process(es)\n43\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 44,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Shortcomings of blocking operations 1/2\nWhile the send/recv operations are pending, we are not computing\nA complete avoidance of synchronization is hard to achieve\nUsually, we aim at overlapping synchronization with computation\n44\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 45,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Shortcomings of blocking operations 2/2\nThe communication pattern may be determined at runtime\nDifficult to foresee in which operation we need to participate\n45\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 46,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Communication with non-blocking semantics\nEach communication function is split\nThe one that begins the communication returns immediately\nThe one that ends the communication is blocking\nMPI defines accessory functions to check and contribute to the progress\nA blocking send can match a non-blocking recv and vice versa\nA non-blocking communication can be canceled\n46\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 9
+    },
+    {
+      "physical_page": 47,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Begin a non-blocking send/recv\nint MPI_Isend(const void *buf, int count, MPI_Datatype datatype, int dest,\n             int tag, MPI_Comm comm, MPI_Request *request)\nint MPI_Isend_c(const void *buf, MPI_Count count, MPI_Datatype datatype,\n               int dest, int tag, MPI_Comm comm, MPI_Request *request)\nint MPI_Irecv(void *buf, int count, MPI_Datatype datatype, int source, int tag,\n             MPI_Comm comm, MPI_Request *request)\nint MPI_Irecv_c(void *buf, MPI_Count count, MPI_Datatype datatype, int source,\n               int tag, MPI_Comm comm, MPI_Request *request)\nrequest output variable that represents the handler of the request\n47\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 48,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "End a request\nint MPI_Wait(MPI_Request *request, MPI_Status *status)\nrequest the handler of the request that we want to complete\nit is agnostic about the request type\nstatus output variable with information about the operation\nthis operation is blocking, contributing to the progress\n48\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 49,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Example\nWe can receive multiple types of messages in parallel, lowering the latency\nMPI_Irecv_c(/* parameter recv 1 */, &request);\nMPI_Recv_c( /* parameter recv 2 */);\nMPI_Wait(&request, /* the status of recv 1 */);\n49\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 50,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Check and contribute to a request\nint MPI_Test(MPI_Request *request, int *flag, MPI_Status *status)\nrequest the handler of the request that we want to complete\nit is agnostic about the request type\nflag output variable, whether the request is completed\nstatus output variable, with information about the operation\nthis function is non-blocking but each call contributes to the request progress\n50\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 51,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Example\nOverlapping computation with communication\nMPI_Irecv_c(/* parameter recv 1 */, &request);\nint request_is_complete = 0;\nwhile(request_is_complete == 0) {\n // DO STUFF\n MPI_Test(&request, &request_is_complete, /* the status of recv */)\n}\n51\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 52,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to cancel a request\nint MPI_Cancel(MPI_Request *request)\nrequest the handler of the request that we want to complete\nit is agnostic about the request type\nNOTE: after canceling the request, we still need to call either MPI_Test or\nMPI_Wait to deallocate memory\n52\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 10
+    },
+    {
+      "physical_page": 53,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Non-blocking vs multithread\nMultithreading can provide benefits similar to non-blocking semantics\nArguably, with a more clear code\nExcept that we can cancel non-blocking operations\nUsually killing threads is frowned upon\nLegacy code in HPC context might be written using non-blocking functions\n53\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 8
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png",
+    "contact-003.png",
+    "contact-004.png",
+    "contact-005.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}

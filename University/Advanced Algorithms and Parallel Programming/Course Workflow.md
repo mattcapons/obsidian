@@ -5,7 +5,7 @@ tags:
 ---
 # Course Workflow
 
-[[AAPP Index|Course index]] · Last second-half note review: 2026-11-27 · Last first-half collection review: 2026-11-01
+[[AAPP Index|Course index]] · Last second-half note review: 2026-12-03 · Last first-half collection review: 2026-11-01
 
 ## Active scope — second half
 
@@ -13,9 +13,54 @@ The user has completed the first-half exam. On 2026-11-14, all fifteen existing 
 
 New second-half decks belong in `Slides/` outside `First Half/`; new notes belong in `Notes/` outside `First Half/`. Buzz exports belong in the course-level `Transcripts/` folder. The active workflow is [[AAPP Study Prompt]], which combines slides with the lecturer's explanations and records transcript sources and available timestamps. First-half material may be consulted for prerequisites; do not modify or regenerate it unless requested.
 
-No second-half source decks, transcripts, or study notes were present at the initial folder setup. Seven decks and eight transcript files are now supplied; the current mapping is in the 2026-11-27 section below. Earlier dated sections record the collection state at those dates. Match later sources by content as well as filenames, and enrich existing second-half notes when transcripts arrive. Preserve raw transcripts. Record missing or ambiguous material rather than inventing speech, recording dates, or timestamps.
+Nine active decks and nine transcript files are now supplied; the current mapping is in the 2026-12-03 section below. Earlier dated sections record the collection state at those dates. Match later sources by content as well as filenames, and enrich existing second-half notes when transcripts arrive. Preserve raw transcripts. Record missing or ambiguous material rather than inventing speech, recording dates, or timestamps.
 
 The archive boundary follows the user's completed study period, including the existing PRAM and ISPC material; do not reclassify files based on their topics. Attachments, notebooks, old exams, the question bank, and recap retain their existing locations.
+
+### MPI decks and 1 December transcript — 2026-12-03
+
+Two new slide decks (`lecture 18 - MPI 1.pdf`, 53 pages; `lecture 19 - MPI 2.pdf`, 32 pages) and one new plain-text transcript (`Davide Gadioli's Personal Room-20261201 1459-1 (transcribed on 03-dic-2026 13-54-39).txt`, recorded **1 December 2026**, no passage timestamps) were added.
+
+Content matching establishes that the 1 December recording splits cleanly across two decks:
+
+- **Opening half:** finishes [[lecture 17 - OpenMP 2.pdf]] physical **pages 37–65** (task `depend`/priority/implicit flush, `taskloop`, second DAG, SIMD/`safelen`/`simdlen`/`schedule(simd:static)`/`declare simd`, and `target`/`map` offloading). [[OpenMP - Runtime, Tasks and SIMD]] was refined in place, closing its speech gap.
+- **Second half:** covers [[lecture 18 - MPI 1.pdf]] physical **pages 1–41** (shared vs. distributed memory, TOP500, MPI standard/implementations, cluster launcher/SLURM/hybrid pattern, `MPI_Init_thread` and thread levels, `MPI_Finalize`, communicators/ranks/`stdin` on rank 0, blocking point-to-point `MPI_Send`/`MPI_Send_c`/`MPI_Recv`/`MPI_Recv_c`, send modes, datatypes, `MPI_Status`/`MPI_Get_count`/`MPI_Probe`, message ordering, and the Spike on Seven problem + CMake/context skeleton, stopping before live coding).
+
+**Pending speech gaps (awaiting the next lecture's transcript):**
+
+- [[MPI - Distributed Memory and Point-to-Point Communication]] physical **pages 42–53** (Farfallino alphabet example, shortcomings of blocking operations, `MPI_Isend`/`MPI_Irecv`, `MPI_Wait`, `MPI_Test`, `MPI_Cancel`, and non-blocking vs. multithreading).
+- [[MPI - Communicators and Collective Communication]] physical **pages 1–32** (entire deck: collective contract, `MPI_Comm_dup`/`split`/`group`/`create`/`free`, `MPI_Barrier`, full Spike on Seven, `MPI_Bcast`/`Gather`/`Scatter` and `v`/`All` variants, `MPI_Reduce`/`Allreduce`, `MPI_MAXLOC`/`MPI_FLOAT_INT`, and Monte Carlo light scattering).
+
+Both new notes follow the updated causal-spine note design in `.agents/skills/study-notes/SKILL.md` and `references/note-design.md`, embedding 10 visually inspected slide figures (3 for MPI 1: pages 3, 6, 11; 7 for MPI 2: pages 7, 12, 17, 19, 22, 27, 32). The active second-half collection now stands at **9 notes, 501 physical PDF pages, and 130 figures**.
+
+| Source deck | Pages | Note | Current speech mapping |
+|---|---|---|---|
+| [[01-Parallel AlgorithmsandParallelProgramming.pdf]] | 42 | [[Parallel Programming Foundations]] | [[first.txt]], previous edition |
+| [[02-Parallel Design.pdf]] | 33 | [[Designing Parallel Programs]] | [[second.txt]], previous edition |
+| [[03-Patterns-a.pdf]] | 70 | [[Parallel Patterns - Dependencies and Map]] | [[third.txt]] and [[fourth.txt]], current year |
+| [[03-Patterns-b.pdf]] | 28 | [[Parallel Patterns - Reduce and Scan]] | [[fourth.txt]], current-year core reduce/scan |
+| [[03-Patterns-c.pdf]] | 98 | [[Parallel Patterns - Data Movement and Layout]] | Closing [[fourth.txt]] gather intro + [[Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt\|17 November]] |
+| [[lecture 16 - OpenMP 1.pdf]] | 79 | [[OpenMP - Foundations and POSIX Threads]] | [[Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt\|19 November]], [[Advanced_Algorithms_2026-11-24_transcript.txt\|24 November]], opening [[Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt\|26 November]] |
+| [[lecture 17 - OpenMP 2.pdf]] | 66 | [[OpenMP - Runtime, Tasks and SIMD]] | [[Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt\|26 November]] (pp. 1–36) + [[Davide Gadioli's Personal Room-20261201 1459-1 (transcribed on 03-dic-2026 13-54-39).txt\|1 December]] (pp. 37–65) — full deck covered |
+| [[lecture 18 - MPI 1.pdf]] | 53 | [[MPI - Distributed Memory and Point-to-Point Communication]] | [[Davide Gadioli's Personal Room-20261201 1459-1 (transcribed on 03-dic-2026 13-54-39).txt\|1 December]] (pp. 1–41); pp. 42–53 slide/spec-based pending next lecture |
+| [[lecture 19 - MPI 2.pdf]] | 32 | [[MPI - Communicators and Collective Communication]] | Pending next lecture (pp. 1–32 slide/spec-based) |
+
+Key MPI 4.1 specification clarifications integrated beside the relevant claims:
+
+- Buffered mode (`MPI_Bsend`) copies into a user-attached buffer (`MPI_Buffer_attach`) to decouple local completion from receive posting, clarifying slide 31's "bundle messages" shorthand; standard `MPI_Send` must never be assumed eagerly buffered in portable code.
+- `MPI_Cancel` on pending receive requests (`MPI_Irecv`) remains valid (with a mandatory trailing `MPI_Wait`/`MPI_Test` to reclaim resources), whereas canceling send requests is deprecated in MPI 4.1.
+- `MPI_Comm_split` accepts `color = MPI_UNDEFINED` to exclude a process (`newcomm = MPI_COMM_NULL`), enabling the multi-round Spike on Seven elimination loop.
+- `MPI_Gather`'s `recvcount` and `MPI_Scatter`'s `sendcount` are **per-process** element counts (not total root buffer sizes); `MPI_Reduce` reduces **element-wise across processes**, and `MPI_MAXLOC` breaks ties deterministically in favor of the lowest rank (MPI 4.1 Section 7.9.4; slide 29's "Section 6.9.2" reflects an older standard edition).
+
+New full-file SHA-256 baseline:
+
+```text
+9e43c1186995e16d5c021b358157b8481394954b5c5bbdd631c88307b861de8c  lecture 18 - MPI 1.pdf
+7dfa42ac7a4c4b3c3070f2670d7e80330a83d4810744111826bdb7c1b40a6792  lecture 19 - MPI 2.pdf
+1c2760fd02cd4342a2ce04ec4755ab3d9a29220d0bb4a29122426b78d17e8104  Davide Gadioli's Personal Room-20261201 1459-1 (transcribed on 03-dic-2026 13-54-39).txt
+```
+
+Run artifacts (page inventories, contact sheets, section coverage map, and verification report) are stored in `outputs/aapp-mpi-update-2026-12-03/`. Finished figures are stored in `Attachments/MPI - Distributed Memory and Point-to-Point Communication/` and `Attachments/MPI - Communicators and Collective Communication/`.
 
 ### Transcript continuation and new decks — 2026-11-27
 

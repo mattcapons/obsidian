@@ -1,0 +1,56 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/lecture 19 - MPI 2.pdf",
+  "source_sha256": "7dfa42ac7a4c4b3c3070f2670d7e80330a83d4810744111826bdb7c1b40a6792",
+  "page_count": 32,
+  "assets": [
+    {
+      "file": "aapp-h2-mpi2-slide-007.png",
+      "physical_page": 7,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "13a9d5f44ff8b623320f358a0144ae128784734ecb2be4fc32f7e038e7f3d1bb"
+    },
+    {
+      "file": "aapp-h2-mpi2-slide-012.png",
+      "physical_page": 12,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "6815a6b13196aa86e9305958b938dcc121af8c62c6419afa0804c73164f14e07"
+    },
+    {
+      "file": "aapp-h2-mpi2-slide-017.png",
+      "physical_page": 17,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "996f4553320a15ceb89a77fc94191fec3690afe812f6ad37a797284c899f2999"
+    },
+    {
+      "file": "aapp-h2-mpi2-slide-019.png",
+      "physical_page": 19,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "e8117c645ef97152e288a341c6ae77c39723deb70862c7c6477d874b1c13ea47"
+    },
+    {
+      "file": "aapp-h2-mpi2-slide-022.png",
+      "physical_page": 22,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "2d7fc07f399a1661f943eb48db50922ef498a2e9f89dda7f1b8e232d7e4b3ec8"
+    },
+    {
+      "file": "aapp-h2-mpi2-slide-027.png",
+      "physical_page": 27,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "1837a96cd14c9f3f6eac038950f164e64786c6299fa1650b28c098aa37d18d81"
+    },
+    {
+      "file": "aapp-h2-mpi2-slide-032.png",
+      "physical_page": 32,
+      "crop_normalized": null,
+      "dpi": 180,
+      "sha256": "75730e0699ece1f37643b5e8c3c7a5bb643f4415815ad45cf71538742cce075c"
+    }
+  ]
+}

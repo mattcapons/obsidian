@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "stats": {
+    "links_checked": 415,
+    "embeds_checked": 32,
+    "pdf_pages_checked": 92,
+    "headings_checked": 69,
+    "tables_checked": 20
+  },
+  "errors": []
+}

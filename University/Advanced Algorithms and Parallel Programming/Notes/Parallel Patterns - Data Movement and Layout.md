@@ -16,453 +16,513 @@ transcript_status: current-edition-core-covered
 
 ## Overview
 
-Parallel algorithms need a plan for **where values come from, who owns each output, and how data reaches that owner**. A large number of independent arithmetic operations helps little if their memory accesses create collisions, excessive traffic, or poor locality. This chapter develops a vocabulary for reorganizing data, then uses prefix scans to compute safe destinations and compares layouts for vectorized computation.
+In [[Parallel Patterns - Dependencies and Map]] and [[Parallel Patterns - Reduce and Scan]], we focused on parallelizing arithmetic—applying a function across independent elements (`map`) or combining them (`reduce`, `scan`). On modern hardware, however, **moving data across the memory hierarchy dominates both execution time and energy** ([[03-Patterns-c.pdf#page=4|PDF pages 4–5]]). Abundant independent arithmetic helps little if writes collide, traffic saturates caches, or SIMD lanes must hunt for scattered fields.
 
-Sources: [[03-Patterns-c.pdf|98-page deck]], the closing indexed-gather discussion in [[fourth.txt]], and [[Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt|17 November lecture]]. The dated lecture resumes gather rather than starting a new topic, then covers the remaining core topics through AoS/SoA. Its date comes from the recording filename; the export contains no passage timestamps. Short recaps are integrated here rather than treated as a second gather lesson.
+This chapter connects all of parallel data movement into one continuous chain:
 
-The reading path is gather → scatter and collision rules → PageRank ownership → scan-based packing and grouping → layout. Prerequisites are [[Parallel Patterns - Dependencies and Map#Use map for independent elements]] and [[Parallel Patterns - Reduce and Scan#Define scan and its applications]]. PDF pages 4–5 motivate designing data movement first; the power/performance comments are qualitative, not energy measurements.
+1. **Output-owned reads (`Gather`)** establish safe parallel indexing—and specialize into regular **shifts**, **zip**, and **unzip**.
+2. **Input-owned writes (`Scatter`)** flip the index to the write side, creating **write collisions** that force explicit collision rules and expose cache-line false sharing.
+3. **PageRank push vs. pull** proves the central design principle: a one-time graph inversion (built with a histogram and exclusive scan) converts repeated contended **scatters** into collision-free **gathers**.
+4. **Scan-computed write addresses** generalize that exact exclusive-scan trick to turn filtering (**Pack/Unpack**), 2-way partitioning (**Split/Unsplit**), $K$-way grouping (**Bin**, i.e., parallel counting sort), fused filtering (**Map–Pack**), and variable-length outputs (**Expand**) into **collision-free scatters** (and gather inverses).
+5. **Domain ownership and memory layout** close the loop: **Partitions/Segments** separate worker regions, and **AoS vs. SoA** determines whether SIMD loads stay unit-stride or fall back to costly gathers and scatters.
+
+Sources: [[03-Patterns-c.pdf|98-page deck]], the closing indexed-gather introduction in [[fourth.txt]], and [[Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt|17 November lecture]] (no passage timestamps). Prerequisites: [[Parallel Patterns - Dependencies and Map#Use map for independent elements]] and [[Parallel Patterns - Reduce and Scan#Define scan and its applications]].
 
 ## Gather values through an index map
 
-### Separate the output position from the input address
+### Output ownership: reading by index without write conflicts
 
-For a source collection $a$ and valid indices $I_0,\ldots,I_{m-1}$, gather computes
+When an algorithm needs to assemble a new array from arbitrary positions of an existing array $a$, the safest parallel formulation assigns **one worker per output cell**. Given a source array $a$ and an index map $I_0, \ldots, I_{m-1}$ with $0 \le I_i < \text{length}(a)$, **gather** computes:
 
 $$
-b_i=a_{I_i},\qquad 0\le i<m.
+b_i = a_{I_i}, \qquad 0 \le i < m.
 $$
 
-The output has $m$ elements, matching the index collection's shape, while each output element has the source's element type. The source can be a different size. The elemental computation is a map whose body performs an indexed read:
+Notice that the output $b$ takes its **length** from the index map $I$ (which can be smaller, equal to, or larger than $a$) and its **element type** from $a$. Conceptually, gather is a `map` over output positions whose body performs an indexed read:
 
 ```text
 parallel for i = 0 .. m-1
     j = I[i]
-    require 0 <= j < length(a)
     b[i] = a[j]
 ```
 
+The diagram below traces gather on source `A–H` with index map `[1, 5, 0, 2, 2, 4]`:
+
 ![[aapp-h2-data-slide-010.png|850]]
 
-*The source is A–H and the indices are [1,5,0,2,2,4], so the output is [B,F,A,C,C,E]. Several arrows can leave the same source cell; each output still has one writer.* [[03-Patterns-c.pdf#page=10|PDF pages 6–18]].
+*Output position `i` reads `I[i]` to find its source cell in `a`. For `i = 1`, `I[1] = 5` fetches `a[5] = F` into `b[1]`. Even though both `i = 3` and `i = 4` read `a[2] = C`, every output cell has a single writer.* [[03-Patterns-c.pdf#page=10|PDF pages 6–18]].
 
-This is the handoff between the end of `fourth.txt` and the opening of the 17 November lecture. The transcript's “getter” is gather. Reading `I[1]=5` means reading source cell `a[5]=F` and writing output cell `b[1]`; it does not mean reading source cell 1 or treating the value F as an index. Some intermediate animation captions mix these roles; follow the arrows and the formula.
+*(Note on source handoff: the end of `fourth.txt` and the start of the 17 November recording both walk through this diagram; automatic speech-to-text occasionally writes "getter" for gather. Follow the formula $b_i = a_{I_i}$ rather than intermediate animation captions that briefly swap index and value roles.)*
 
-### Prove safety and state the model
+### Why gather is race-free—and what it still costs on real hardware
 
-With immutable inputs and separate output storage, iteration $i$ exclusively writes $b_i$. Repeated indices create concurrent reads, not output collisions. A CREW PRAM supports those reads directly. With constant-cost accesses, work is $\Theta(m)$ and time with $m$ processors is $\Theta(1)$. EREW needs an implementation that respects exclusive reads; arbitrary shifted input/output aliasing also needs separate analysis.
+Because $a$ and $I$ are read-only and separate from $b$, iteration $i$ writes **exclusively** to $b_i$. Duplicate entries in $I$ create concurrent reads of the same source cell, never a write race. On a **CREW PRAM** (Concurrent Read, Exclusive Write), gather therefore has $\Theta(m)$ work and $\Theta(1)$ depth with $m$ processors. (On a stricter EREW machine, concurrent reads would require replication or scheduling.)
 
-“Random read” here means indexed or potentially irregular, not that the algorithm generates random numbers. On a real machine the addresses can scatter across cache lines and memory pages, so constant PRAM time is not a bandwidth or latency prediction. Assigning nearby output positions to a worker often improves writes even when its reads remain irregular.
+The slide quiz below tests this rule on indices `[1, 9, 6, 9, 3]`, where index `9` is read twice cleanly:
 
 ![[aapp-h2-data-slide-020.png|850]]
 
-*For the quiz indices [1,9,6,9,3], the output is [7,3,0,3,1]. Index 9 is read twice without creating a write conflict.* [[03-Patterns-c.pdf#page=20|PDF pages 19–22]].
+*Indices `[1, 9, 6, 9, 3]` pull `[7, 3, 0, 3, 1]` from the input array. Reading index `9` twice produces two `3`s without any write conflict.* [[03-Patterns-c.pdf#page=20|PDF pages 19–22]].
 
-## Exploit regular gathers
+In practice, however, $\Theta(1)$ PRAM depth does **not** mean constant wall-clock speed. The slides call gather's reads "random reads"—meaning **indirect, potentially irregular** addresses rather than random number generation. While grouping adjacent output indices per thread gives contiguous, cache-friendly writes, arbitrary index maps can bounce reads across cache lines and DRAM pages.
 
-### Shifts specify their boundary behavior
+> **Bridge to regular gathers:** Irregular index maps hurt cache and vector performance—what happens when the index relationship is a predictable formula instead of an arbitrary table?
 
-A left shift by one uses $b_i=a_{i+1}$ where the source position exists. A complete algorithm must also specify the final output:
+## Specializing gather for regular index patterns
 
-| Boundary rule | Left shift of [A,B,C,D] |
-|---|---|
-| Default value _ | [B,C,D,_] |
-| Duplicate the last value | [B,C,D,D] |
-| Rotate | [B,C,D,A] |
+When $I_i$ follows a closed-form arithmetic rule, the index array disappears altogether and compilers or hardware can exploit contiguous memory streams and SIMD instructions. Two regular gather families appear throughout parallel programming: **shifts** and **zip/unzip**.
+
+### Shifts and boundary rules
+
+A **left shift** by one sets $b_i = a_{i+1}$ for every interior element, while a **right shift** sets $b_i = a_{i-1}$. Because the edge index falls outside the array, a shift is complete only once you choose a **boundary policy** ([[03-Patterns-c.pdf#page=24|PDF pages 23–25]]):
+
+| Boundary policy | Left shift of `[A, B, C, D]` | How the edge is filled |
+|---|---|---|
+| Default / zero fill | `[B, C, D, _]` | Insert a fixed sentinel or identity value |
+| Clamped / duplicate | `[B, C, D, D]` | Repeat the nearest boundary element |
+| Rotate (cyclic) | `[B, C, D, A]` | Wrap around modulo $n$ |
+
+The slide below illustrates all three left-shift boundary behaviors side by side:
 
 ![[aapp-h2-data-slide-024.png|850]]
 
-*The regular offsets stay the same through most of the array; the different schemes specify what happens at the edge. Right shifts have the corresponding first-element boundary issue.* [[03-Patterns-c.pdf#page=24|PDF pages 23–25]].
+*Interior indices follow the fixed offset $i + 1$; only the final element changes across default fill, duplication, and rotation.* [[03-Patterns-c.pdf#page=24|PDF pages 23–25]].
 
-Regularity can enable vector instructions and contiguous transfers. This does not make an arbitrary in-place parallel shift safe: one worker might overwrite another's unread input. The separate-output formula or an otherwise valid ordered implementation must still preserve the intended values.
+Even though shifts are completely regular, writing **in place** (`a[i] = a[i+1]`) in parallel is unsafe because one thread can overwrite `a[i+1]` before its neighbor reads the old value—a classic anti-dependence (WAR) from [[Parallel Patterns - Dependencies and Map]]. Using a separate output buffer $b$ keeps the shift race-free.
 
-### Zip and unzip turn layout changes into index formulas
+### Zip and unzip: interleaving as stride-2 indexing
 
-For two length-$n$ collections, zip interleaves matching elements:
+Many scientific codes store paired quantities—such as real and imaginary parts of complex numbers, or $(x, y, z)$ coordinates—either in separate arrays or interleaved in one array. **Zip** interleaves two length-$n$ collections $a$ and $b$ into one length-$2n$ stream $z$, and **unzip** reverses the layout:
 
 $$
-z_{2i}=a_i,\qquad z_{2i+1}=b_i.
+\text{Zip:}\quad z_{2i} = a_i,\;\; z_{2i+1} = b_i \qquad\Longleftrightarrow\qquad \text{Unzip:}\quad a_i = z_{2i},\;\; b_i = z_{2i+1}.
 $$
+
+Equivalently (as derived in the 17 November lecture), an output index $k$ in zip reads `a[k/2]` when $k$ is even and `b[k/2]` when $k$ is odd. The two diagrams below show how zip and unzip act on complex numbers (reals `[1, 2, 3]`, imaginaries `[10, 20, 30]`):
 
 ![[aapp-h2-data-slide-028.png|850]]
 
-*Separate real and imaginary components become adjacent pairs. For reals [1,2,3] and imaginaries [10,20,30], the result is [1,10,2,20,3,30].* [[03-Patterns-c.pdf#page=28|PDF pages 26–29]].
-
-Unzip reverses that arrangement by reading even and odd positions:
-
-$$
-a_i=z_{2i},\qquad b_i=z_{2i+1}.
-$$
+*Zip merges two separate streams into interleaved pairs `[1, 10, 2, 20, 3, 30]`.* [[03-Patterns-c.pdf#page=28|PDF pages 26–29]].
 
 ![[aapp-h2-data-slide-032.png|850]]
 
-*The two output streams select different offsets with stride two. With separate storage, these particular zip/unzip examples can use exclusive reads and writes.* [[03-Patterns-c.pdf#page=32|PDF pages 30–33]].
+*Unzip selects even and odd positions (stride 2) to recover two separate streams. With separate input/output buffers, both reads and writes are completely exclusive (EREW).* [[03-Patterns-c.pdf#page=32|PDF pages 30–33]].
 
-The 17 November explanation derives the same even/odd indexing. More fields generalize the offset and stride. If fields have unlike types, a typed tuple/record representation must account for those types; “zip” does not imply an untyped C array containing arbitrary mixed values.
+Keep this pair in mind: generalizing zip/unzip to $k$ typed fields is literally the conversion between **Structure of Arrays (SoA)** and **Array of Structures (AoS)** that closes this chapter.
 
-## Scatter with an explicit collision rule
+> **Bridge to scatter:** Every pattern so far placed the index computation on the **read** side (`b[i] = a[I[i]]`), guaranteeing exclusive writes. What changes the moment we move the index map to the **write** side?
 
-### Move the index to the write side
+## Scatter and collision semantics
 
-Scatter distributes source elements to destinations:
+### Flipping ownership to the write side
+
+**Scatter** is the structural dual of gather. Each worker owns an **input** element $a_i$, reads its destination from $I_i$, and writes into the output array:
 
 $$
-b_{I_i}\leftarrow a_i.
+b_{I_i} \leftarrow a_i, \qquad 0 \le i < n.
 $$
+
+Because writes are now data-dependent, two distinct input indices can target the **same** output slot. The diagram below uses the exact same index map `[1, 5, 0, 2, 2, 4]` from our gather example—but now on the write side:
 
 ![[aapp-h2-data-slide-040.png|850]]
 
-*A–F use destinations [1,5,0,2,2,4]. D and E both target cell 2. The output domain must contain every valid destination; cells with no writer retain an explicitly specified initial/default state.* [[03-Patterns-c.pdf#page=40|PDF pages 34–43]].
+*Inputs `A–F` scatter to destinations `[1, 5, 0, 2, 2, 4]`. Both `D` and `E` target cell `2` (a write collision), while unreferenced cells retain their initial value.* [[03-Patterns-c.pdf#page=40|PDF pages 34–43]].
 
-Gather owns outputs and finds inputs; scatter owns inputs and computes outputs. If two indices coincide, simply putting the original loop on different threads does not define which value survives. Ordinary conflicting unsynchronized C/C++ writes cannot be justified as “whichever wins.”
+This exposes the fundamental exam rule emphasized in the 17 November lecture:
+- **Gather** = indexed read, contiguous exclusive write $\implies$ **no write races**.
+- **Scatter** = contiguous read, indexed write $\implies$ **potential write races whenever $I$ has duplicates**.
 
-The slide quiz illustrates a sequential overwrite result:
+If you run a naive parallel loop on the quiz below without specifying how collisions resolve, changing thread scheduling changes the answer—violating correctness. The slide solution shows one specific *sequential increasing-index overwrite* outcome:
 
 ![[aapp-h2-data-slide-042.png|850]]
 
-*Processing source indices in increasing order gives [0,1,3,unchanged,0,4]. Cell 3 has no writer. This is one ordered overwrite interpretation, not a unique answer for an unspecified parallel collision rule.* [[03-Patterns-c.pdf#page=42|PDF pages 41–43]].
+*Under sequential increasing-index order, earlier writes to cell `1` (`0`, `5`) are overwritten by the final `1`, yielding `[0, 1, 3, unchanged, 0, 4]`. Under parallel execution, the answer is undefined until you specify a collision rule.* [[03-Patterns-c.pdf#page=42|PDF pages 41–43]].
 
-For example, several source positions target output cell 1 and propose 0, 5, and 1. An arbitrary atomic-winner rule can retain one of those values; an increasing-source-order overwrite retains the final 1. State the rule before solving the problem.
+### Four collision rules for making scatter well-defined
 
-### Choose the semantics before choosing synchronization
+Just as CRCW PRAM needed a write-conflict policy ([[PRAM#CRCW write rules]]), a parallel scatter is incomplete until you declare **what should happen when multiple writes hit the same destination** ([[03-Patterns-c.pdf#page=44|PDF pages 44–53]]):
 
-| Rule | Required result | Important condition |
+| Collision rule | Required outcome at a colliding cell | Key condition / implementation cost |
 |---|---|---|
-| Atomic scatter | One complete contender value survives | Atomic writes prevent torn/conflicting plain accesses; the winner can remain nondeterministic |
-| Permutation scatter | Every item has its own destination | A bijection between equally sized input/output domains gives a full permutation |
-| Merge scatter | Combine all contributions to a destination | Unordered merging requires an appropriate associative, commutative operator |
-| Priority scatter | Keep the contender with the best priority | Compare/update priority and payload as one correctly synchronized operation |
+| **Atomic scatter** | Exactly one complete contender value survives (no torn write) | Nondeterministic winner; serializes colliding threads via atomic stores |
+| **Permutation scatter** | No collisions ever occur ($I$ is injective; bijective for full permutation) | Zero synchronization cost; requires unique destinations by construction |
+| **Merge scatter** | All contenders are combined via an operator (e.g., `+`) | Requires an associative, commutative combiner + atomic read-modify-write (or local reduction) |
+| **Priority scatter** | The contender with highest priority wins deterministically | Must compare-and-update **(priority, value)** together atomically |
+
+Let's walk through each of the four rules and the specific subtle points raised in class:
+
+1. **Atomic scatter:** guarantees that cell `2` receives either `D` or `E` cleanly (never a corrupted half-D/half-E value), without fixing *which* thread wins. As clarified during student Q&A in the 17 November lecture, the runtime schedule decides the winner—so atomic scatter is only acceptable when any contender is valid.
 
 ![[aapp-h2-data-slide-048.png|850]]
 
-*Atomic scatter allows D or E at cell 2. Atomicity specifies valid updates; it does not specify their relative execution order.* [[03-Patterns-c.pdf#page=48|PDF pages 44–48]].
+*Atomic scatter guarantees one intact contender (`D` or `E`) lands at cell `2`, leaving the winner nondeterministic.* [[03-Patterns-c.pdf#page=48|PDF pages 44–48]].
 
-The lecturer also discusses histogram increments. An atomic increment is a read-modify-write operation that preserves all increments; it is more specific than merely atomically storing one contender's value.
+2. **Permutation scatter:** eliminates collisions at the source by guaranteeing all destinations in $I$ are distinct (changing `[1, 5, 0, 2, 2, 4]` to `[1, 5, 0, 2, 3, 4]`). If input and output have the same size, $I$ is a bijection—and if you know its inverse $I^{-1}$, you can even rewrite the permutation scatter as a gather!
 
 ![[aapp-h2-data-slide-049.png|850]]
 
-*Changing the destinations to [1,5,0,2,3,4] removes the D/E collision. On the six populated positions this gives [C,A,D,E,F,B]; the picture also shows unused surrounding storage.* [[03-Patterns-c.pdf#page=49|PDF page 49]].
+*Distinct destinations `[1, 5, 0, 2, 3, 4]` remove the `D`/`E` collision completely, producing `[C, A, D, E, F, B]` with zero write-conflict synchronization.* [[03-Patterns-c.pdf#page=49|PDF page 49]].
 
-An injective destination map removes collisions but can still leave holes in a larger output. Full permutation additionally requires the destination domain to match. If a permutation's inverse is available, output owners can gather from the inverse map.
+3. **Merge scatter:** combines every colliding contribution using a binary reduction operator (for example, building a histogram via atomic increment as in counting sort, or summing incoming scores starting from additive identity `0`). Because floating-point addition is only approximately associative ([[Parallel Patterns - Reduce and Scan#Floating-point addition is not exactly associative]]), thread scheduling can still slightly alter floating-point rounding.
 
 ![[aapp-h2-data-slide-052.png|850]]
 
-*Merge scatter adds contributions. In the displayed example, the colliding values 1 and 5 produce 6 at cell 2, starting from additive identity 0.* [[03-Patterns-c.pdf#page=52|PDF pages 50–52]].
+*Starting from identity `0`, colliding values `1` and `5` targeting cell `2` merge via addition to produce `6`.* [[03-Patterns-c.pdf#page=52|PDF pages 50–52]].
 
-The mathematical operation can be order-independent while its implementation still needs atomic updates, local aggregation, or another safe reduction scheme. Floating-point addition also inherits the rounding qualifications in [[Parallel Patterns - Reduce and Scan#Floating-point addition is not exactly associative]].
+4. **Priority scatter:** attaches a priority to each contender (e.g., largest source index, or smallest camera distance in 3D z-buffering) so the highest-priority write always wins deterministically.
 
 ![[aapp-h2-data-slide-053.png|850]]
 
-*Priority by largest source index selects E over D. A graphics analogy instead gives nearer geometry higher visibility priority; define how distance is translated into that priority.* [[03-Patterns-c.pdf#page=53|PDF page 53]].
+*With priority equal to source index, `E` (index 4) deterministically beats `D` (index 3) at cell `2`.* [[03-Patterns-c.pdf#page=53|PDF page 53]].
 
-The student's question in the 17 November recording identifies the implementation trap: two workers might both read an old priority, both decide to win, then write in the wrong order. A mutex around the comparison and both fields, or a suitable atomic combined-state algorithm, must protect the complete decision. Independent atomic writes to the priority and payload are not automatically sufficient.
+> [!warning] The priority-scatter race trap (17 November Q&A)
+> A student pointed out the classic implementation bug: if Thread 1 and Thread 2 both read the cell's old priority, both see that they beat it, and then both write, the lower-priority thread could overwrite the higher-priority one last! Storing priority and payload with two separate atomic writes does **not** fix this. The comparison and update of `(priority, value)` must execute as **one atomic critical action** (e.g., via a lock or a combined compare-and-swap loop).
 
-### Distinguish collisions from false sharing
+### Why hardware still penalizes scatter: false sharing and write locality
 
-Distinct output cells can still occupy the same cache line. Different cores repeatedly writing those cells can cause coherence traffic: **false sharing**. This is a performance problem even when logical ownership eliminates a data race. Irregular scatter writes can also have poor locality. PDF page 54 therefore motivates converting repeated scatters to gathers when the conversion cost can be amortized; it is a design opportunity, not a theorem that every gather beats every scatter.
+Even when a scatter has **zero logical collisions** (such as a permutation scatter), irregular writes still pay a steep hardware penalty ([[03-Patterns-c.pdf#page=54|PDF page 54]]):
 
-## Turn PageRank push into pull
+- **False sharing:** two threads writing to *different* array slots that happen to live on the same 64-byte cache line force the cache-coherence protocol to ping-pong ownership of that line between cores.
+- **Poor write locality:** irregular write addresses break write combining and cache prefetching.
 
-### Start from the exact graph and update
+Hence the lecturer's practical rule of thumb: **whenever an algorithm repeatedly scatters onto the same structure, look for a way to invert ownership and convert it into a gather.**
 
-![[aapp-h2-data-slide-055.png|1000]]
+> **Bridge to PageRank:** Can we really take a real-world algorithm that naturally looks like a contended merge scatter, invert its data structure once, and turn every iteration into a collision-free gather? PageRank shows exactly how—and introduces the scan technique that powers the rest of the chapter.
 
-*The graph has A→C, B→C, C→A,D, and D→A,B. Every node has an outgoing edge. Start with rank 0.25 per node and damping d=0.85.* [[03-Patterns-c.pdf#page=55|PDF page 55]].
+## Case study: converting PageRank from push (scatter) to pull (gather)
 
-For this no-dangling-node graph,
+### The graph and the PageRank update
 
-$$
-r_{\mathrm{next}}[v]=\frac{1-d}{N}
-+d\sum_{u\to v}\frac{r[u]}{\operatorname{outdeg}(u)}.
-$$
+PageRank estimates the stationary probability $r[v]$ of landing on web page $v$ during a random walk over a directed web graph of $N$ pages: with damping probability $d = 0.85$ the walker follows a uniformly chosen outgoing link, and with probability $1 - d$ it jumps uniformly to any page. On the 4-node graph below (where every vertex has at least one outgoing edge, so there are no dangling nodes), all pages begin with uniform rank $r[v] = 0.25$:
 
-Use separate old/new rank arrays for one iteration. Reading partially updated ranks would implement another update scheme. The formula models a uniform random jump with probability $1-d$ and following a uniformly selected outgoing link with probability $d$. It is not simply a count of incoming edges: the source ranks and their out-degrees matter.
+![[aapp-h2-data-slide-055.png|950]]
 
-### Push creates a merge scatter
+*Directed graph with edges `A→C`, `B→C`, `C→A`, `C→D`, `D→A`, `D→B` ($|V|=4$, $|E|=6$). Initial ranks are `0.25` and damping is $d = 0.85$.* [[03-Patterns-c.pdf#page=55|PDF page 55]].
 
-![[aapp-h2-data-slide-056.png|1000]]
-
-*Each source distributes a share to its outgoing neighbors. A and B both add 0.2125 to next[C]; with base 0.0375, next[C] becomes 0.4625.* [[03-Patterns-c.pdf#page=56|PDF page 56]].
-
-Initialize all `r_next` entries before starting contributions. Each edge then performs an atomic add or an equivalent correctly synchronized merge. Parallel sources expose work, but popular destinations can become contended. A phase boundary before swapping rank arrays ensures that every contribution is complete.
-
-A full first-iteration check is
+Each fixed-point iteration computes the new rank vector $r_{\mathrm{next}}$ from the previous vector $r$ (kept in separate storage so partially updated values never contaminate the current step):
 
 $$
-r_{\mathrm{next}}=[0.25,\ 0.14375,\ 0.4625,\ 0.14375].
+r_{\mathrm{next}}[v] = \frac{1 - d}{N} + d \sum_{u \to v} \frac{r[u]}{\operatorname{outdeg}(u)}.
 $$
 
-Its entries sum to 1. The source formula explicitly assumes no dangling pages; a graph containing zero-out-degree vertices needs an additional rule rather than division by zero.
+### Push PageRank: natural outgoing edges create a merge scatter
 
-### Build incoming adjacency once
+Standard graphs are stored by **outgoing edges** (each page lists the links it points to). Iterating over every source page $u$ and pushing its share $d \cdot r[u] / \operatorname{outdeg}(u)$ to each outgoing neighbor $v$ is straightforward to write—and immediately produces a **merge scatter**:
 
-![[aapp-h2-data-slide-058.png|1000]]
+![[aapp-h2-data-slide-056.png|950]]
 
-*Destination histogram [2,1,2,1] becomes row pointers [0,2,3,5,6]. The last pointer is the total six edges. Each half-open row interval identifies one destination's incoming sources.* [[03-Patterns-c.pdf#page=58|PDF pages 57–58]].
+*Base jump probability is $(1-0.85)/4 = 0.0375$. Both `A` and `B` have out-degree 1 and push $0.85 \times 0.25 / 1 = 0.2125$ into `next[C]`, producing $0.0375 + 0.2125 + 0.2125 = 0.4625$.* [[03-Patterns-c.pdf#page=56|PDF page 56]].
 
-The construction combines familiar patterns:
-
-1. Histogram destinations to count each row's incoming edges.
-2. Exclusive-scan those counts to compute row starts; append $|E|$.
-3. Copy starts into mutable cursors.
-4. For every edge $u\to v$, reserve a position in row $v$ and store $u$.
-
-For the pictured fill order, `inNbr=[C,D,D,A,B,C]`. Thus A reads positions `[0,2)`, B `[2,3)`, C `[3,5)`, and D `[5,6)`. Keep `inPtr` unchanged; cursor increments would otherwise destroy the row boundaries.
-
-In a parallel fill, multiple edges can reserve positions in one row. An atomic fetch-and-increment on that row's cursor can assign distinct slots, followed by completion before the structure is consumed. Histograms can also need atomic merging. The conversion moves some scatter work to preprocessing; it does not make that work disappear. Total construction work is $O(|V|+|E|)$ under the stated counting/scan model; contention can affect parallel time.
-
-### Pull gives each destination a single writer
-
-![[aapp-h2-data-slide-059.png|1000]]
-
-*Worker C reads its incoming sources A and B, reduces their contributions locally, and writes next[C] once. The mathematical update is the same as push.* [[03-Patterns-c.pdf#page=59|Physical PDF page 59, printed label 58]].
-
-A local reduction replaces repeated shared output updates. All workers read the old rank array and each owns its new rank cell. Skewed in-degrees can still cause imbalance, and irregular reads still cost memory traffic; single-writer ownership solves a particular contention problem rather than every performance problem.
-
-![[aapp-h2-data-slide-060.png|1000]]
-
-*The recurring iteration cost is traded against one-time graph inversion and extra adjacency storage.* [[03-Patterns-c.pdf#page=60|Physical PDF page 60, printed label 59]].
-
-For $K$ iterations,
+Checking all four vertices after iteration 1 confirms probability mass is conserved ($0.25 + 0.14375 + 0.4625 + 0.14375 = 1$):
 
 $$
-T_{\mathrm{push}}=K T_{\mathrm{scatter}},\qquad
-T_{\mathrm{pull}}=T_{\mathrm{build}}+K T_{\mathrm{gather}}.
+r_{\mathrm{next}} = [0.25,\; 0.14375,\; 0.4625,\; 0.14375].
 $$
 
-Pull wins in this model when $T_{\mathrm{build}}<K(T_{\mathrm{scatter}}-T_{\mathrm{gather}})$ and the difference is positive. As an original example, a 12 ms build and a 2 ms saving per iteration break even after six iterations and give a strict saving from seven. These numbers are illustrative, not a PageRank benchmark.
+The problem with **push** is contention: popular hub pages receive thousands of incoming edges, so every iteration hammers the same `r_next[v]` entries with **atomic adds** across cores.
 
-## Pack and unpack with prefix offsets
+### Inverting the graph once using histogram + exclusive scan
 
-### Compute where retained items belong
+To let each destination $v$ become the **sole writer** of `r_next[v]`, we need to know $v$'s **incoming** neighbors (`inNbr`) instead of outgoing neighbors. Converting the edge list into incoming **Compressed Sparse Row (CSR)** format takes four steps—notice Step 2, which will become our master tool for the next section:
 
-Pack removes elements whose Boolean mask is false and keeps the others contiguous **in their original order**. Let $m_i\in\{0,1\}$ and define
+1. **Histogram destinations:** count how many incoming edges hit each vertex: `hist = [2, 1, 2, 1]` for `[A, B, C, D]`.
+2. **Exclusive prefix scan:** scan `hist` to get the starting offset of each vertex's slice in `inNbr`, and append the total $|E| = 6$: `inPtr = [0, 2, 3, 5, 6]`. Now vertex $v$'s incoming edges live in the half-open slice `[inPtr[v], inPtr[v+1])`.
+3. **Copy `inPtr` into mutable `cursor`:** keep `inPtr` untouched so row boundaries survive.
+4. **Fill `inNbr`:** for each edge $u \to v$, claim slot `pos = atomic_fetch_add(cursor[v], 1)` and store `inNbr[pos] = u`.
+
+The figure below traces all four steps on our 6-edge graph:
+
+![[aapp-h2-data-slide-058.png|950]]
+
+*Destination counts `[2, 1, 2, 1]` scan into row pointers `inPtr = [0, 2, 3, 5, 6]`, partitioning `inNbr = [C, D, D, A, B, C]` into slices `A:[0,2)`, `B:[2,3)`, `C:[3,5)`, and `D:[5,6)`.* [[03-Patterns-c.pdf#page=58|PDF pages 57–58]].
+
+Notice the honesty of the tradeoff: building `inNbr` still performs scatter work (histogram + atomic cursor reservation) in $O(|V| + |E|)$ work—**scatter did not vanish; we moved it out of the inner loop into a one-time preprocessing step.**
+
+### Pull PageRank and the break-even amortization condition
+
+Once `inPtr` and `inNbr` exist, every PageRank iteration flips into a **pull (gather)** loop: each worker owns one vertex $v$, gathers $r[u] / \operatorname{outdeg}(u)$ from its incoming slice `[inPtr[v], inPtr[v+1])`, reduces locally in a private register, and writes `r_next[v]` **once** with zero atomics:
+
+![[aapp-h2-data-slide-059.png|950]]
+
+*Worker `C` gathers from its incoming neighbors `A` and `B`, sums locally, and performs a single exclusive write to `next[C]`.* [[03-Patterns-c.pdf#page=59|Physical PDF page 59, printed label 58]].
+
+Pull does not automatically beat push for a single iteration—you must amortize the one-time inversion cost $T_{\mathrm{build}}$ over $K$ iterations:
+
+![[aapp-h2-data-slide-060.png|950]]
+
+*Comparing $K$ contended scatter iterations against one graph-inversion build plus $K$ atomic-free gather iterations.* [[03-Patterns-c.pdf#page=60|Physical PDF page 60, printed label 59]].
 
 $$
-p_i=\sum_{j<i}m_j,\qquad
-M=\sum_{j=0}^{n-1}m_j.
+T_{\mathrm{push}} = K \, T_{\mathrm{scatter}}, \qquad T_{\mathrm{pull}} = T_{\mathrm{build}} + K \, T_{\mathrm{gather}}.
 $$
 
-Then, only when $m_i=1$, write `out[p[i]]=input[i]`.
+Pull strictly wins whenever $T_{\mathrm{scatter}} > T_{\mathrm{gather}}$ and
+
+$$
+K > \frac{T_{\mathrm{build}}}{T_{\mathrm{scatter}} - T_{\mathrm{gather}}}.
+$$
+
+For instance, if building `inNbr` takes $12\text{ ms}$ and each pull iteration saves $2\text{ ms}$, the two break even at $K = 6$ iterations and pull strictly wins from $K = 7$ onward (while skewed in-degrees can still create load imbalance across pull workers).
+
+> **Bridge to scan-based patterns:** Look back at Step 2 of building `inPtr`: an **exclusive prefix scan** turned per-bucket counts into exact, non-overlapping write offsets. That exact same idea solves an entire family of data-reorganization problems where you don't know where an element belongs until you count what came before it!
+
+## Scan-computed write addresses: Pack, Split, and Bin
+
+In serial code, filtering or partitioning an array is trivial because a running counter tracks the next free output slot. In parallel, worker $i$ cannot wait for workers $0 \dots i-1$ to finish writing before learning its destination. The key insight unifying **Pack**, **Split**, and **Bin** is that an **exclusive prefix scan computes every element's exact, unique write address in $O(\log n)$ depth**, turning an unknown write layout into a **collision-free, order-preserving (stable) scatter** (see [Blelloch, *Prefix Sums and Their Applications*, $\S1.3$](https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf)).
+
+### Pack and Unpack: retaining one class
+
+**Pack** (stream compaction / filtering) keeps only elements whose Boolean mask $m_i \in \{0, 1\}$ is `1`, preserving their original relative order in a contiguous output array ([[03-Patterns-c.pdf#page=65|PDF pages 61–66]]).
+
+How does worker $i$ know where to write `input[i]`? Its output position is simply the number of retained `1`s strictly to its left—the **exclusive prefix sum** of the mask:
+
+$$
+p_i = \sum_{j < i} m_j, \qquad M = \sum_{j=0}^{n-1} m_j = p_{n-1} + m_{n-1} \;\;(n > 0).
+$$
+
+Then every worker executes one conditional write: if $m_i = 1$, write `out[p[i]] = input[i]`.
 
 ![[aapp-h2-data-slide-065.png|850]]
 
-*For A–H with mask 01100111, the exclusive prefix is [0,0,1,2,2,2,3,4] and the packed output is BCFGH.* [[03-Patterns-c.pdf#page=65|PDF pages 61–66]].
+*Mask `01100111` over `A–H` scans to exclusive prefixes `[0, 0, 1, 2, 2, 2, 3, 4]`. Only elements with mask `1` write, compacting `B, C, F, G, H` into slots `0..4`.* [[03-Patterns-c.pdf#page=65|PDF pages 61–66]].
 
-Why are writes unique? If two retained positions satisfy $i<k$, the prefix at $k$ includes at least the 1 at $i$, so $p_k>p_i$. Thus retained elements get increasing distinct destinations. Repeated prefix values at discarded elements are harmless because those elements do not write.
+**Why are there zero write collisions (17 November Q&A)?** Look at elements `D`, `E`, and `F`: all three see `p[i] = 2`! Yet `D` and `E` have `m = 0`, so they stay silent. For any two retained elements $i < k$ ($m_i = m_k = 1$), $p_k$ includes at least the `1` at position $i$, so $p_k \ge p_i + 1 > p_i$. Retained destinations are therefore **strictly increasing and unique**—making Pack a **collision-free scatter**.
 
-For $n>0$, output length is $M=p_{n-1}+m_{n-1}$; the empty input has length 0. The scan gives $\Theta(n)$ work and $O(\log n)$ depth with a work-efficient implementation and adequate processors. Predicate conversion and final exclusive writes have constant ideal depth. This is the lecturer's explanation that the scan, rather than the final copy, determines the overall bound. [Blelloch's prefix-sum chapter, section 1.3](https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf) supplies the original scan-to-split/radix-sort connection.
+**Complexity:** converting booleans to `0/1` takes $O(1)$ depth, the work-efficient exclusive scan takes $\Theta(n)$ work and $O(\log n)$ PRAM depth, and the final exclusive write takes $O(1)$ depth—so **the scan dominates**, giving $\Theta(n)$ work and $O(\log n)$ depth overall.
 
-> [!note] Read the pack code with the full input
-> Page 66's diagram correctly starts from ABCDEFGH, but its typed `DataInput: BCFGH` is already the packed result. In the pack assignment, `DataInput[i]` must designate the original eight-element input. The five-element BCFGH collection is appropriate as the input to unpack on page 68.
+> [!note] Slide 66 code label typo
+> The diagram on [[03-Patterns-c.pdf#page=66|PDF page 66]] starts from `ABCDEFGH`, while its typed header lists `DataInput: BCFGH` (already packed). In Pack's loop, `DataInput[i]` must be the full 8-element `ABCDEFGH`; `BCFGH` is the input to **Unpack** on page 68.
 
-### Unpack uses the same offsets as read addresses
+**Unpack** is the read-side dual of Pack: given the original mask $m$ and the compacted array `packed`, it expands retained elements back to their original indices and fills discarded positions with a `defaultValue` (discarded values are permanently lost by Pack and cannot be recovered):
+
+$$
+\mathrm{out}_i =
+\begin{cases}
+\mathrm{packed}_{p_i}, & m_i = 1, \\
+\mathrm{defaultValue}, & m_i = 0.
+\end{cases}
+$$
 
 ![[aapp-h2-data-slide-068.png|850]]
 
-*The mask and packed BCFGH reconstruct [_,B,C,_,_,F,G,H]. Discarded values are replaced by the chosen default; they cannot be recovered from the packed data.* [[03-Patterns-c.pdf#page=68|PDF pages 67–68]].
+*Using the same mask `01100111` and exclusive prefix `[0, 0, 1, 2, 2, 2, 3, 4]` on the **read** side reconstructs `[_, B, C, _, _, F, G, H]`.* [[03-Patterns-c.pdf#page=68|PDF pages 67–68]].
 
-For each original position, write
+> [!tip] Exam trap flagged by the lecturer
+> Keep the duality straight so you don't swap them on an exam:
+> - **Pack** uses `p[i]` on the **write** side (`out[p[i]] = in[i]`) $\implies$ **collision-free scatter**.
+> - **Unpack** uses `p[i]` on the **read** side (`out[i] = packed[p[i]]`) $\implies$ **gather**.
+> Both have $O(\log n)$ depth when computing the scan (or $O(1)$ depth for Unpack if `p` was saved).
 
-$$
-\mathrm{out}_i=
-\begin{cases}
-\mathrm{packed}_{p_i},&m_i=1,\\
-\mathrm{defaultValue},&m_i=0.
-\end{cases}
-$$
+### Split and Unsplit: keeping both classes with a single scan
 
-Pack uses prefix results on the **write** side and is a collision-free scatter. Unpack uses them on the **read** side and is a gather. Its newly computed scan also gives $O(\log n)$ ideal depth; if the prefix map was retained, the remaining reconstruction alone has constant ideal depth. An inverse mask does not recreate discarded information.
-
-## Split, unsplit and bin stably
-
-### Split keeps both mask classes
-
-Split places all mask-0 items first and all mask-1 items second, preserving order within each group. For `m=10011000` over ABCDEFGH, the result is BCFGHADE.
+Pack throws away all `0`-masked items. What if we want to keep **both** classes—placing all `0`-items first (in original order), followed immediately by all `1`-items (in original order)? That is **Split** ([[03-Patterns-c.pdf#page=71|PDF pages 69–73]]).
 
 ![[aapp-h2-data-slide-071.png|850]]
 
-*The first group is B,C,F,G,H, followed by A,D,E. “Half” in the slide means a group, not a requirement that both groups have equal sizes.* [[03-Patterns-c.pdf#page=71|PDF pages 69–73]].
+*Split partitions `ABCDEFGH` under mask `10011000` into the `0`-group (`B, C, F, G, H`) followed by the `1`-group (`A, D, E`), preserving relative order inside each group.* [[03-Patterns-c.pdf#page=71|PDF pages 69–73]].
 
-Let $q_i$ count zeros strictly before $i$, and let $Z$ be the total number of zeros. Counting ones separately gives $p_i$, but every earlier item is either zero or one, so
-
-$$
-p_i=i-q_i.
-$$
-
-One zero-prefix scan is consequently enough:
+A naive parallel Split runs **two** exclusive scans—one for `0`s and one for `1`s—to pack each group side by side. Better yet, because every element before index $i$ is *either* a `0` or a `1`, knowing how many `0`s precede $i$ ($q_i$) immediately gives how many `1`s precede $i$:
 
 $$
-d_i=
+p_i = i - q_i.
+$$
+
+If $Z$ is the total number of `0`s in the entire array, **one single exclusive scan of zeros** gives every element's exact destination:
+
+$$
+d_i =
 \begin{cases}
-q_i,&m_i=0,\\
-Z+i-q_i,&m_i=1.
+q_i, & m_i = 0, \\
+Z + (i - q_i), & m_i = 1,
 \end{cases}
-\qquad \mathrm{out}_{d_i}=\mathrm{input}_i.
+\qquad \mathrm{out}_{d_i} = \mathrm{input}_i.
 $$
 
-| Input | Mask | Earlier zeros q | Earlier ones i−q | Destination |
-|---|---|---|---|---|
-| A | 1 | 0 | 0 | 5 |
-| B | 0 | 0 | 1 | 0 |
-| C | 0 | 1 | 1 | 1 |
-| D | 1 | 2 | 1 | 6 |
-| E | 1 | 2 | 2 | 7 |
-| F | 0 | 2 | 3 | 2 |
-| G | 0 | 3 | 3 | 3 |
-| H | 0 | 4 | 3 | 4 |
+Tracing `ABCDEFGH` with mask `10011000` ($Z = 5$) shows how every slot `0..7` is hit exactly once:
 
-Each group has strictly increasing destinations, and their destination ranges are disjoint. This proves uniqueness and stability. It is a permutation scatter, even though its destination map was built through a scan.
+| Index $i$ | Input | Mask $m_i$ | Earlier zeros $q_i$ | Earlier ones $i - q_i$ | Destination $d_i$ |
+|---|---|---|---|---|---|
+| 0 | A | 1 | 0 | 0 | $5 + 0 = 5$ |
+| 1 | B | 0 | 0 | 1 | $0$ |
+| 2 | C | 0 | 1 | 1 | $1$ |
+| 3 | D | 1 | 2 | 1 | $5 + 1 = 6$ |
+| 4 | E | 1 | 2 | 2 | $5 + 2 = 7$ |
+| 5 | F | 0 | 2 | 3 | $2$ |
+| 6 | G | 0 | 3 | 3 | $3$ |
+| 7 | H | 0 | 4 | 3 | $4$ |
 
-> [!warning] Use the actual total, not an unconditional +1
-> Pages 72–75 set `LastOf0=ExScanOf0[last]+1`. This works for the displayed mask because its final item is zero. In general use $Z=q_{n-1}+(1-m_{n-1})$, or the appended total at prefix position $n$. If the last item is one, adding 1 invents an extra zero. Handle $n=0$ separately.
+Because `0`-destinations strictly increase across `[0, Z)` and `1`-destinations strictly increase across `[Z, n)`, the map $d_i$ is a bijection—making **Split a permutation scatter** (as the lecturer emphasizes for the exam: the output address is computed, so it is a scatter, even though it has zero races!).
 
-### Unsplit applies the same map in reverse
+> [!warning] Fix the slide's `LastOf0` formula before coding or taking the exam
+> Pages 72–75 write `LastOf0 = ExScanOf0[last] + 1`. That shortcut works **only** when the final mask bit is `0` (as in `10011000`). If the final mask bit is `1`, adding `1` invents a phantom zero! Always compute the exact zero count:
+> $$Z = q_{n-1} + (1 - m_{n-1}) \quad (\text{for } n > 0),$$
+> or append the total at position $n$ during the scan.
+
+Because Split discards nothing, its dual **Unsplit** is **exact and lossless**: using the exact same address map $d_i$ on the **read** side (`out[i] = splitInput[d[i]]`) turns Unsplit into a **gather** that restores `ABCDEFGH` completely:
 
 ![[aapp-h2-data-slide-075.png|850]]
 
-*The grouped input BCFGHADE returns to ABCDEFGH using the original mask and its prefix offsets.* [[03-Patterns-c.pdf#page=75|PDF pages 74–75]].
+*Unsplit gathers from `BCFGHADE` using the same destination formula $d_i$ as a read index, recovering `ABCDEFGH` with zero data loss.* [[03-Patterns-c.pdf#page=75|PDF pages 74–75]].
 
-The destination formula $d_i$ above becomes a source index: `out[i]=splitInput[d[i]]`. Split changes where each original item is written; unsplit lets each original position find that item again. Both preserve all values, unlike pack followed by default-filled unpack.
+### Bin: generalizing from 2 classes to $K$ classes (parallel counting sort)
 
-### Bin generalizes from two classes to K
+What if each element belongs not to 2 classes (`0/1`), but to one of $K$ classes (`0 .. K-1`)? **Bin** generalizes Split to $K$ groups while preserving stability inside every bin—which, as the lecturer highlights, is literally **parallel [[Sorting#Counting sort|counting sort]]**, the exact stable building block needed for each digit pass of **[[Sorting#Radix sort|radix sort]]** ([[03-Patterns-c.pdf#page=76|PDF pages 76–78]]).
 
 ![[aapp-h2-data-slide-076.png|850]]
 
-*For keys [2,0,1,3,3,1,1,2] on A–H, stable grouping gives BCFGAHDE, with bin sizes [1,3,2,2].* [[03-Patterns-c.pdf#page=76|PDF pages 76–78]].
+*Keys `[2, 0, 1, 3, 3, 1, 1, 2]` on `A–H` have bin sizes `[1, 3, 2, 2]` and starting offsets `[0, 1, 4, 6]`, stably permuting `A–H` into `BCFGAHDE`.* [[03-Patterns-c.pdf#page=76|PDF pages 76–78]].
 
-For each class $k$, scan the indicator $[\mathrm{key}_i=k]$ to find each member's within-bin rank. Scan class sizes to obtain bin offsets:
+Computing destinations directly extends Split's formula:
+1. For each class $k \in \{0, \dots, K-1\}$, run an exclusive scan on the indicator $[\mathrm{key}_i = k]$ to get each element's within-bin rank and total $\mathrm{count}_k$.
+2. Run an exclusive scan on the bin totals $\mathrm{count}_0, \dots, \mathrm{count}_{K-1}$ to get each bin's starting offset $B_k = \sum_{\ell < k} \mathrm{count}_\ell$.
+3. Scatter stably to $d_i = B_{\mathrm{key}_i} + \#\{j < i : \mathrm{key}_j = \mathrm{key}_i\}$.
 
-$$
-B_k=\sum_{\ell<k}\mathrm{count}_\ell,\qquad
-d_i=B_{\mathrm{key}_i}+
-\#\{j<i:\mathrm{key}_j=\mathrm{key}_i\}.
-$$
+For a fixed small $K$, this runs in $\Theta(n)$ work and $O(\log n)$ depth—but notice the hidden factor: running $K$ separate indicator scans takes $O(Kn)$ work and extra temporary memory! As $K$ grows, an alternative implementation simply **stably sorts** elements by their bin key. The supplied NVIDIA A100 CUDA benchmark below compares the two implementations across input sizes and bin counts $K$:
 
-Here the offsets are `[0,1,4,6]` and A–H receive destinations `[4,0,1,6,7,2,3,5]`. Stability is precisely what lets binning serve as a digit pass in [[Sorting#Radix sort]]. The alternative on page 78 stably sorts by the bin key; an arbitrary comparison sort is not automatically stable.
+![[aapp-h2-data-slide-079.png|950]]
 
-For fixed $K$, the multiple-indicator-scan method has linear work in $n$ and logarithmic scan depth. If $K$ grows, its $K$ scans cost $O(Kn)$ work and potentially large temporary storage; account for combining the bin totals as well. A “logarithmic parallel time” statement requires sufficient processors and a parallel scan of offsets, not an uncharged serial loop over arbitrarily many bins.
+*Supplied A100 measurements comparing multi-scan binning against sorting-based binning as $K$ increases.* [[03-Patterns-c.pdf#page=79|PDF page 79]].
 
-![[aapp-h2-data-slide-079.png|1000]]
+Two careful readings of this table matter:
+- Multi-scan binning dominates for small $K$ ($K = 2, 4$), while sorting catches up as $K$ grows (and avoids the `OOM` memory blowup seen at `3 GiB, K = 8`).
+- Notice a minor annotation mismatch on the slide: at `2 GiB, K = 6`, the "takeover" callout sits where scans (`29.404 ms`) are still slightly faster than sort (`29.629 ms`); sort strictly edges ahead at `3 GiB, K = 6` (`44.11 ms` vs. `44.58 ms`). The exact crossover always depends on the algorithm, data size, and hardware.
 
-*These are supplied A100 measurements comparing a particular scan implementation with a particular sort implementation. They were not rerun for these notes.* [[03-Patterns-c.pdf#page=79|PDF page 79]].
+> **Bridge to fusion and variable output:** In Pack, Split, and Bin, every input element produced either $0$ or $1$ output item. Two practical questions follow immediately: (1) if Pack follows a `map`, can we avoid writing rejected items to memory first? And (2) what if a single input element produces **multiple** ($c_i \ge 0$) outputs?
 
-The table shows scans winning for few bins and sorting becoming competitive as $K$ rises. Its `2 GiB, K=6` “takeover” annotation is not a strict sort win: 29.404160 ms for scans is still below 29.629440 ms for sorting. At `3 GiB, K=6`, sorting is marginally faster. OOM records memory limits in that experiment. Neither the annotation nor the “past 8” comment defines a universal crossover for other inputs, algorithms, or hardware.
+## Fusing filters and handling variable output: Map–Pack and Expand
 
-## Fuse filtering and allocate variable output
+### Map–Pack fusion
 
-### Map–pack fusion avoids storing discarded results
+In pipelines like collision detection—where a `map` tests many candidate pairs and only a tiny fraction actually collide—materializing the full `map` output to RAM only to discard 99% of it in a subsequent `pack` wastes memory bandwidth. **Map–Pack fusion** combines candidate evaluation with compaction so only surviving results are written out:
 
 ![[aapp-h2-data-slide-081.png|850]]
 
-*A map tests candidate pairs; pack retains only actual collisions. Output traffic can scale with reported results rather than all tested candidates.* [[03-Patterns-c.pdf#page=81|PDF pages 80–81]].
+*Testing candidate pairs and packing only true collisions scales output traffic with actual hits rather than all tested pairs.* [[03-Patterns-c.pdf#page=81|PDF pages 80–81]].
 
-Compute the predicate/result, determine retained positions, and store only required output values. Computing all candidates can still cost $O(n)$; reducing output traffic does not mean the rejected candidates cost no work. If prefix construction separates production from writing, decide whether expensive mapped results must be retained or recomputed.
+Keep the cost distinction clear: fusion reduces **output memory traffic**, not the $O(n)$ compute work of testing all candidates—and if prefix computation sits between predicate evaluation and writing, you decide whether to buffer surviving values or recompute them.
 
-### Expand reserves a disjoint interval per producer
+### Expand: generalizing 0/1 masks to arbitrary output counts
+
+Pack is the special case where each input $i$ produces $m_i \in \{0, 1\}$ outputs. **Expand** generalizes this to an arbitrary non-negative count $c_i \ge 0$ per producer (for example, each geometry primitive emitting $0, 1, 2,$ or $3$ sub-triangles). Once each producer computes its count $c_i$, a single **exclusive prefix scan** reserves a **disjoint output interval** $[o_i, o_i + c_i)$ for every producer:
+
+$$
+o_i = \sum_{j < i} c_j, \qquad M = \sum_{j=0}^{n-1} c_j.
+$$
 
 ![[aapp-h2-data-slide-084.png|850]]
 
-*Each elemental computation can produce a different number of results; the final collection concatenates those groups in input order.* [[03-Patterns-c.pdf#page=84|PDF pages 82–85]].
+*Output counts `[2, 0, 0, 1, 0, 3, 2, 0, 1]` scan to exclusive start offsets `[0, 2, 2, 2, 3, 3, 6, 8, 8]` (total length 9). Producer 0 fills `[0, 2)`, producer 5 fills `[3, 6)`, and zero-count producers reserve empty intervals that share endpoints harmlessly.* [[03-Patterns-c.pdf#page=84|PDF pages 82–85]].
 
-Let $c_i\ge0$ be the number of values producer $i$ emits. Its exclusive prefix
+Notice how this mirrors Pack's collision-freedom proof: every non-empty interval $[o_i, o_i + c_i)$ is strictly disjoint from every other, so producers scatter their entire variable-length blocks concurrently without conflicts. *(On [[03-Patterns-c.pdf#page=85|PDF page 85]], treat `CopyOf` as copying the whole $c_i$-element block into `[o[i], o[i] + c[i])`, not a single scalar.)* Total work is $\Theta(n + M)$, and if one worker copies all $c_i$ elements of producer $i$ sequentially, overall parallel time also depends on $\max_i c_i$.
 
-$$
-o_i=\sum_{j<i}c_j
-$$
+> **Bridge to domain ownership and memory layout:** We now have a complete toolkit for reorganizing data without write collisions. One decisive question remains before running on real multicore/SIMD hardware: **how should we divide the data across workers and arrange its fields in physical memory so caches and vector units run at full speed?**
 
-reserves interval $[o_i,o_i+c_i)$. Once counts and offsets are ready, copy that producer's values into its interval. Zero counts reserve empty intervals and can share offsets safely.
+## Domain ownership and memory layout
 
-The source counts `[2,0,0,1,0,3,2,0,1]` give offsets `[0,2,2,2,3,3,6,8,8]` and total output length 9. Page 85's `CopyOf` assignment is schematic: a producer emitting three items must fill three consecutive cells, not only one scalar cell. The prefix phase can have logarithmic depth, but total work includes producing and copying $M=\sum c_i$ values. If one worker serially copies each producer's block, the largest $c_i$ also contributes to time.
+### Partitions and Segments: dividing ownership across workers
 
-## Partition the data domain
+Connecting back to [[Designing Parallel Programs#Expose independent work]], dividing data into non-overlapping regions gives each worker exclusive ownership of its output slice:
+
+- **Partitioning** splits a 1D or multidimensional domain into **equal-sized** non-overlapping tiles:
 
 ![[aapp-h2-data-slide-089.png|850]]
 
-*Partitions are non-overlapping, equal-sized regions in one or more dimensions. Their ownership can remove conflicting output writes.* [[03-Patterns-c.pdf#page=89|PDF pages 86–89]].
+*Equal-sized non-overlapping tiles in 1D/2D give each worker a regular output region (though stencil reads may still cross halo boundaries, and equal element counts do not guarantee equal compute cost).* [[03-Patterns-c.pdf#page=89|PDF pages 86–89]].
+
+- **Segmentation** splits a flat array into **variable-length** non-overlapping contiguous sub-arrays, represented by boundary flags or start-offset pointers—the exact same representation we already built in PageRank's `inPtr` and Expand's `o[i]`!
 
 ![[aapp-h2-data-slide-090.png|850]]
 
-*Segments are non-overlapping regions whose lengths may differ. Their starts can be recorded as offsets or flags.* [[03-Patterns-c.pdf#page=90|PDF page 90]].
+*Segments generalize partitions to unequal slice lengths, enabling irregular structures (graph adjacency rows, expanded blocks) to live contiguously in one flat array.* [[03-Patterns-c.pdf#page=90|PDF page 90]].
 
-Both are data decompositions, connecting to [[Designing Parallel Programs#Expose independent work]]. Disjoint regions prove independent writes only when the operations stay within those ownership rules. A stencil may still need neighboring input halos; equal element counts may also hide unequal computational costs. Segment boundaries describe irregular data, while a scheduling policy decides how workers handle its imbalance.
+### AoS vs. SoA: how field layout turns vector code into unit-stride loads or costly gathers
 
-## Choose a layout for the access pattern
+Suppose we store $n$ 3D points `(x, y, z)` (with an optional output distance `d`). Logically it is the same data, yet we can lay it out in memory in two opposite ways—linked directly by the **Zip / Unzip** operations from Section 2 ([[03-Patterns-c.pdf#page=91|PDF pages 91–93]]):
 
-### AoS keeps fields of one object together
+- **Array of Structures (AoS):** `struct Point { float x, y, z; }; Point p[n];` places all fields of object $i$ side by side (`x0, y0, z0, x1, y1, z1, ...`). This gives great cache locality when a thread processes **all fields of one randomly selected object**.
 
 ![[aapp-h2-data-slide-092.png|850]]
 
-*Each array element is a record containing several fields. Accessing several fields of one selected object can use locality within that record.* [[03-Patterns-c.pdf#page=92|PDF pages 91–92]].
+*AoS clusters each object's fields contiguously, which means consecutive `x` values are separated by `sizeof(Point)` bytes.* [[03-Patterns-c.pdf#page=92|PDF pages 91–92]].
 
-For example, `struct Point { float x, y, z; }; Point p[n];` stores records one after another. Iterating over `p[i].x` alone advances by `sizeof(Point)`, not necessarily one float.
-
-### SoA keeps one field across objects together
+- **Structure of Arrays (SoA):** `struct Points { float x[n], y[n], z[n]; };` groups the **same field across consecutive objects** (`x0, x1, x2, ...`, then `y0, y1, y2, ...`).
 
 ![[aapp-h2-data-slide-093.png|850]]
 
-*Separate x, y, and z arrays make same-field accesses across neighboring objects contiguous.* [[03-Patterns-c.pdf#page=93|PDF page 93]].
+*SoA makes each field a contiguous unit-stride array across objects.* [[03-Patterns-c.pdf#page=93|PDF page 93]].
 
-This is often useful when SIMD lanes process different objects. Each lane needs an x value; an SoA layout can load a contiguous x vector instead of gathering x fields from separate records. [Intel's vectorization guide](https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2024-0/vectorization-programming-guidelines.html) explains this unit-stride advantage while also recognizing AoS locality when all components of a record are consumed. Neither layout is universally fastest, and neither automatically eliminates all false sharing.
+### Alignment, padding, and tracing the 16-wide vectorized norm
 
-### Alignment is a constraint, not a promise of power-of-two records
+Before tracing SIMD execution, notice how compilers align memory records to hardware boundaries ([[03-Patterns-c.pdf#page=94|PDF page 94]]):
 
-![[aapp-h2-data-slide-094.png|1000]]
+![[aapp-h2-data-slide-094.png|950]]
 
-*The dashed cells illustrate possible padding around records or component arrays. These are layout alternatives, not a guarantee that a compiler chooses every shown arrangement by default.* [[03-Patterns-c.pdf#page=94|PDF page 94]].
+*Illustrative padding options: forcing per-record alignment in AoS adds tail padding to **every** element, whereas aligning each field array in SoA pads at most once per array.* [[03-Patterns-c.pdf#page=94|PDF page 94]].
 
-The lecture emphasizes alignment and offset computation. The important qualification is that an array address uses `base + i*sizeof(element)`, with constant field offsets where applicable; computing that address does not inherently require division. A record size need not be a power of two.
+> [!note] Clarification on array indexing and padding
+> In the 17 November lecture, the discussion of power-of-two record alignment mentions avoiding costly division instructions. In standard C/C++ ABIs, computing `&p[i]` uses **`base + i * sizeof(Point)`** (multiplication—or a shift when `sizeof` is a power of two—not division), and a struct of three 4-byte `float`s is naturally 12 bytes with 4-byte alignment rather than automatically padded to 16 bytes. Explicitly aligning each record to 16 bytes (for instance, for 16-byte vector alignment) trades extra memory ($1024 \times 16 = 16{,}384$ bytes vs. $12{,}288$ bytes) for simpler address shifts and aligned starts; SoA aligns each field array once at its base instead.
 
-For an illustrative ABI with 4-byte floats and 4-byte record alignment, three floats can form a 12-byte record. Deliberately requiring 16-byte record alignment can add tail padding, increasing 1024 records from 12,288 to 16,384 bytes. That particular padding is an explicit layout choice, not a universal language default. SoA may instead require alignment at the start of each field array.
+Now watch what happens when a 16-lane SIMD unit computes Euclidean norms $d_i = \sqrt{x_i^2 + y_i^2 + z_i^2}$ across 16 objects at a time ([[03-Patterns-c.pdf#page=95|PDF pages 95–98]]; notation `[i:16]` is vector pseudocode):
 
-### Trace what the vectorized norm actually reads
+![[aapp-h2-data-slide-096.png|950]]
 
-![[aapp-h2-data-slide-096.png|1000]]
+*Both versions perform the exact same arithmetic over 16 objects, but AoS must gather strided `x`, `y`, `z` fields from 16 separate records (and scatter `d` back), whereas SoA performs contiguous unit-stride vector loads and stores.* [[03-Patterns-c.pdf#page=96|PDF pages 95–98]].
 
-*Both versions compute distances $\sqrt{x_i^2+y_i^2+z_i^2}$ across groups of 16 objects. Their arithmetic matches; their data access differs.* [[03-Patterns-c.pdf#page=96|PDF pages 95–98]].
+This brings the entire chapter **full circle**:
+- In **AoS** (say 12 bytes per `(x, y, z)` record), 16 consecutive `x` values sit 12 bytes apart across 16 structs. Filling one SIMD register with `x[i:16]` forces a **strided gather** (packing non-contiguous floats into a vector), repeating for `y` and `z`, and then **scattering** results back out.
+- In **SoA**, `x[i:16]`, `y[i:16]`, and `z[i:16]` are each a single contiguous 64-byte **unit-stride vector load**, and `d[i:16]` is a single contiguous vector store (see [Intel Vectorization Guidelines](https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2024-0/vectorization-programming-guidelines.html)).
 
-In a 12-byte AoS example, successive x addresses are 12 bytes apart. Sixteen x values occupy positions spread across sixteen records; similar gathers are needed for y and z. In SoA, sixteen x values form a contiguous 64-byte run, as do the y and z values. If all three fields are needed, both layouts contain the same 192 payload bytes for those sixteen records; SoA's benefit is the access organization, not an automatic reduction of all payload bytes by a factor of three.
-
-The slides use array-section notation such as `[i:16]` to illustrate vectors. It is not ordinary ISO C/C++ array syntax. Actual vector code depends on compiler support and a valid treatment of tails, aliases, and alignment. Page 97's broad “prevents efficient vectorization” statement is a warning about this field-wise access pattern, not a proof that no AoS program can vectorize.
+Notice one subtle point: when all three fields are used, 16 points carry the exact same $16 \times 12 = 192$ payload bytes in both layouts—SoA wins on SIMD because of **contiguous unit-stride vector access** (and even saves bandwidth if a kernel touches only one field, such as `x`), whereas AoS remains preferable when scalar threads access all fields of sparse, randomly indexed objects.
 
 ## Synthesis and revision
 
 ### Key takeaways
 
-Gather owns outputs; scatter requires a destination and collision contract. Prefix scans turn retention flags, class labels, or output counts into safe ordered addresses. PageRank shows how preprocessing can replace repeated contended writes with local reduction and one output owner. Layout determines whether those accesses become efficient vector streams.
+- **Ownership defines race safety:** **Gather** (`b[i] = a[I[i]]`) owns outputs and is race-free under CREW; **Scatter** (`b[I[i]] = a[i]`) owns inputs and requires an explicit collision rule (**atomic**, **permutation**, **merge**, or **priority**), while still risking cache-line false sharing.
+- **Amortize scatter into gather when iterating:** **PageRank** proves that a one-time $O(|V|+|E|)$ graph inversion (histogram + exclusive scan) replaces $K$ contended merge-scatter push rounds with atomic-free pull gathers whenever $T_{\mathrm{build}} < K(T_{\mathrm{scatter}} - T_{\mathrm{gather}})$.
+- **One exclusive-scan trick unifies parallel reorganization:** computing write offsets via exclusive prefix scan turns **Pack** (1 class), **Split** (2 classes via $p_i = i - q_i$), **Bin** ($K$ classes / parallel counting sort), and **Expand** (variable counts $c_i \ge 0$) into **collision-free, stable scatters** in $O(\log n)$ scan depth—while moving those offsets to the read side yields **Unpack** and **Unsplit** as gathers.
+- **Layout closes the loop:** **Zip/Unzip** converts between **AoS** (object locality) and **SoA** (unit-stride SIMD loads), determining whether vectorized loops run at peak throughput or fall back to costly gathers and scatters.
 
 ### Questions with short answers
 
-1. **Why are repeated gather indices safe in the stated model?** They create shared reads of unchanged data, while outputs have distinct writers.
-2. **Does atomic scatter define one deterministic answer?** Not without a deterministic winner or merge rule.
-3. **Why does pull PageRank still involve scatter work?** Building incoming adjacency can require atomic histogramming and slot reservation, but that work is done once for a fixed graph.
-4. **Why can discarded elements share prefix offsets?** They do not write; retained elements still receive strictly increasing destinations.
-5. **Is split a gather because it uses a scan?** No. The prefix determines the write position, so it is a permutation scatter.
-6. **What must survive to undo a split?** The grouped data plus the original class map or equivalent inverse addressing information.
-7. **Why might SoA help SIMD?** Corresponding fields across objects become unit-stride streams.
+1. **How can you tell immediately on an exam whether a pattern is a gather or a scatter?** Look at where the index map sits: indexed read (`out[i] = in[I[i]]`) is a **gather** (exclusive write); indexed write (`out[I[i]] = in[i]`) is a **scatter** (potential write collisions unless proven injective, as in Pack/Split/Bin).
+2. **Why doesn't atomic scatter guarantee a deterministic output?** Atomicity prevents torn/corrupted writes so one intact contender survives, but leaves *which* thread writes last up to runtime scheduling.
+3. **Why does pull PageRank still involve scatter work, and why can it still be faster?** Building the incoming CSR adjacency (`inNbr`) uses histogramming and atomic cursor reservation (scatter), but executes **once** before the loop; across many iterations, atomic-free pull gathers amortize that setup cost.
+4. **In Pack, why don't discarded elements that share a prefix value overwrite a retained element?** Only elements with `mask[i] == 1` write; discarded elements (`0`) do nothing, and every retained `1` strictly increments the prefix seen by all later `1`s.
+5. **Why is Split a scatter rather than a gather, even though it uses a prefix scan?** The scan computes the **write destination** `d[i]` (`out[d[i]] = input[i]`), making it a collision-free **permutation scatter**. Its inverse, Unsplit (`out[i] = splitInput[d[i]]`), is a gather.
+6. **Why does `LastOf0 = ExScanOf0[last] + 1` fail on some masks in Split?** It assumes the last element is a `0`. When the last mask bit is `1`, it overcounts zeros by 1; always use $Z = q_{n-1} + (1 - m_{n-1})$.
+7. **Why does SoA speed up SIMD loops over `(x, y, z)` points even though all 3 fields are read?** In AoS, loading 16 `x` values requires a strided gather across 16 structs; in SoA, those 16 `x` values are contiguous in memory, enabling unit-stride vector loads and stores.
 
 ### Original practice
 
-**1. Shift safely.** Rotate [2,4,6,8] left by two. Give a gather index map and explain an in-place hazard.
+**1. Shift safely.** Rotate `[2, 4, 6, 8]` left by two positions. Give the gather index map $I$ and explain why parallelizing `a[i] = a[(i+2) % 4]` in place fails.
 
 > [!example]- Worked solution
-> Indices [2,3,0,1] give [6,8,2,4]. With separate input/output, each destination has one writer. An arbitrary parallel in-place version can overwrite an old value before its consumer reads it; use a valid cycle/temporary-buffer strategy instead.
+> The gather index map is $I = [2, 3, 0, 1]$, producing $b = [6, 8, 2, 4]$ with one exclusive writer per output cell. Running `a[i] = a[(i+2) % 4]` in place in parallel introduces write-after-read (WAR) races: thread 0 may overwrite `a[0]` with `6` before thread 2 reads the original `a[0] = 2`, corrupting `a[2]`. Use a separate output buffer or synchronized cycle swaps.
 
-**2. Correct the split total.** Split ABCD with mask [0,1,0,1]. Compute the zero-prefix and destinations.
-
-> [!example]- Worked solution
-> The zero-prefix is [0,1,1,2], and total zeros is $2+(1-1)=2$. Destinations are [0,2,1,3], producing ACBD. The slide shortcut of adding 1 would incorrectly count three zeros.
-
-**3. Undo packing.** Pack ABCDE under [1,0,1,0,1], then unpack with default _.
+**2. Fix the Split total.** Split `ABCD` with mask `[0, 1, 0, 1]` using a single zero-prefix scan. Compute $q_i$, $Z$, every destination $d_i$, and the final output.
 
 > [!example]- Worked solution
-> Prefix [0,1,1,2,2] gives ACE. Unpacking gives [A,_,C,_,E]. B and D were discarded, so the packed collection and mask cannot reconstruct them.
+> Counting zeros strictly before each position gives $q = [0, 1, 1, 2]$. Since the last mask bit is `1`, the exact zero count is $Z = q_3 + (1 - m_3) = 2 + 0 = 2$ (the slide's `+1` shortcut would wrongly give 3!).
+>
+> - `A` ($i=0, m=0$): $d_0 = q_0 = 0$
+> - `B` ($i=1, m=1$): $d_1 = Z + (1 - 1) = 2$
+> - `C` ($i=2, m=0$): $d_2 = q_2 = 1$
+> - `D` ($i=3, m=1$): $d_3 = Z + (3 - 2) = 3$
+>
+> Destinations are `[0, 2, 1, 3]`, producing `ACBD`.
 
-**4. Reserve variable output.** Counts [0,3,1,0,2] are known. Give each producer's interval and the total size.
+**3. Pack vs. Unpack lossiness.** Pack `ABCDE` under mask `[1, 0, 1, 0, 1]`, then Unpack the result with default `_`. Why does Unpack differ from Unsplit?
 
 > [!example]- Worked solution
-> Offsets are [0,0,3,4,4]. Intervals are [0,0), [0,3), [3,4), [4,4), and [4,6), with total size 6. Empty intervals can share endpoints without conflicting writes.
+> Exclusive prefix of the mask is `[0, 1, 1, 2, 2]`, so Pack writes `A` to 0, `C` to 1, `E` to 2, yielding `ACE`. Unpack reads `packed[p[i]]` where `mask[i] == 1` and writes `_` otherwise, yielding `[A, _, C, _, E]`. Because Pack discards `0`-masked elements (`B`, `D`), Unpack cannot recover them, whereas Split preserves both classes so Unsplit is lossless.
 
-**5. Decide whether conversion pays.** A gather index costs 20 ms to build and saves 3 ms per repeated iteration. What is the first integer iteration count with a strict saving?
+**4. Expand intervals.** Five producers emit counts $c = [0, 3, 1, 0, 2]$. Compute the exclusive scan offsets $o_i$, each producer's half-open output interval $[o_i, o_i + c_i)$, and the total output length $M$.
 
 > [!example]- Worked solution
-> Require $20<3K$, so $K=7$ is the first strict win under this cost model. Extra storage and changes to the access pattern may alter the real costs.
+> Exclusive prefix offsets are $o = [0, 0, 3, 4, 4]$ and total length is $M = 6$. The intervals are `[0, 0)`, `[0, 3)`, `[3, 4)`, `[4, 4)`, and `[4, 6)`. Empty intervals (`[0, 0)` and `[4, 4)`) write zero elements, so sharing endpoints with neighbors creates no conflict.
+
+**5. PageRank pull break-even.** Inverting a fixed web graph takes $T_{\mathrm{build}} = 20\text{ ms}$. Each push iteration takes $9\text{ ms}$ and each pull iteration takes $6\text{ ms}$. What is the smallest integer number of iterations $K$ for which pull is strictly faster?
+
+> [!example]- Worked solution
+> Pull strictly wins when $T_{\mathrm{build}} < K(T_{\mathrm{scatter}} - T_{\mathrm{gather}})$, i.e., $20 < 3K \implies K > 6.67$. Thus $K = 7$ iterations ($T_{\mathrm{pull}} = 20 + 42 = 62\text{ ms} < T_{\mathrm{push}} = 63\text{ ms}$) is the first strict win.

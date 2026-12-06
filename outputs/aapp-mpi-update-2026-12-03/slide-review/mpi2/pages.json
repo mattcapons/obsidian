@@ -1,0 +1,269 @@
+{
+  "source": "/home/matteo/Documents/obsidian/University/Advanced Algorithms and Parallel Programming/Slides/lecture 19 - MPI 2.pdf",
+  "source_sha256": "7dfa42ac7a4c4b3c3070f2670d7e80330a83d4810744111826bdb7c1b40a6792",
+  "page_count": 32,
+  "pages": [
+    {
+      "physical_page": 1,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "MPI: Message Passing Interface\nCollective communications\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 2,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Overview\nMPI functions that need the contribution of all the communicator's processes\nWe will focus on:\nCommunicator handling\nSynchronization\nData transfer\nReductions\n2\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 9
+    },
+    {
+      "physical_page": 3,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Blocking semantics\nThe execution is blocked until:\ni. All the processes must call a matching function\nii. The user can read or modify the buffers (if any)\nThere are no guarantees on the completion unless stated otherwise\nit can be completed as soon as the process contribution is finished\n3\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 4,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Communicator handling\n4\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 5,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Overview\nEach communicator is an \"independent universe\"\nIt is possible to create new communicators from MPI_COMM_WORLD\nAvoid unintentional side effects (library developer)\nLower the synchronization overhead\nBetter match with the application algorithm\n5\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 9
+    },
+    {
+      "physical_page": 6,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Duplicating a communicator\nint MPI_Comm_dup(MPI_Comm comm, MPI_Comm *newcomm)\ncomm source communicator\nnewcomm output variable to the duplicated communicator\n6\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 8
+    },
+    {
+      "physical_page": 7,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Split the communicator in n communicators\n7\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 8,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "The MPI function\nint MPI_Comm_split(MPI_Comm comm, int color, int key, MPI_Comm *newcomm)\ncomm source communicator\ncolor value that identifies the new communicator\nkey hints to assign ranks to the new communicator\nnewcomm output variable to the new communicator\nEach process has its own value\n8\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 13
+    },
+    {
+      "physical_page": 9,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "More fine-grained control\nThe standard includes a wide range of functions to create communicators\n1. Extract the group of processes for the communicator ( MPI_Comm_group )\n2. Manipulate the group of processes\n3. Create a new communicator from the new group ( MPI_Comm_create )\n9\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 5
+    },
+    {
+      "physical_page": 10,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to free an obsolete communicator\nint MPI_Comm_free(MPI_Comm *comm)\ncomm target communicator\n10\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 11,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Synchronization\n11\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 12,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "The main idea\n12\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 13,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "How to introduce a synchronization point\nint MPI_Barrier(MPI_Comm comm)\ncomm the target communicator\nNOTE: differently from other collective operations, the completion of a barrier\nfrom a process does imply the same for other processes\n13\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 7
+    },
+    {
+      "physical_page": 14,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Spike on seven application example\nImprove the previous examples, by implementing the whole game:\nEach round we remove a process from the communicator\nAvoid interleaving log messages\nThe game is won by the last process that survives\n14\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 15,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Data transfer\n15\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 16,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Overview\nCollection of functions to cover well-known patterns for exchanging data\nUsually, each function includes both sending and receiving operations\nTheir usage should yield higher performance than point-to-point\ncommunications, with a simpler interface\n16\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 6
+    },
+    {
+      "physical_page": 17,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Send the same data to everyone\n17\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 18,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Broadcasting (one to all)\nint MPI_Bcast(void *buffer, int count, MPI_Datatype datatype, int root, MPI_Comm comm)\nint MPI_Bcast_c(void *buffer, MPI_Count count, MPI_Datatype datatype, int root,\n               MPI_Comm comm)\nbuffer address of the first element of the target buffer\ncount how many elements we want to broadcast\nthe difference between the two versions is their type\nroot is the rank of the process that has the data values\ncomm the target communicator\n18\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 13
+    },
+    {
+      "physical_page": 19,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Collecting data from other mpi processes\n19\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 20,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Gathering the data in a process (all to one)\nint MPI_Gather(const void *sendbuf, int sendcount, MPI_Datatype sendtype,\n              void *recvbuf, int recvcount, MPI_Datatype recvtype, int root,\n              MPI_Comm comm)\nint MPI_Gather_c(const void *sendbuf, MPI_Count sendcount,\n                MPI_Datatype sendtype, void *recvbuf, MPI_Count recvcount,\n                MPI_Datatype recvtype, int root, MPI_Comm comm)\nsendbuf , sendcount , and sendtype describe the sending buffer\nrecvbuf , recvcount , and recvtype describe the receiving buffer (per process)\nroot the rank of the process in comm that will have the data values\nfor most cases recvcount == sendcount and recvtype == sendtype\n20\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 20
+    },
+    {
+      "physical_page": 21,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Possible shortcomings of MPI_Gather\nAll the processes exchange the same amount of data\nMPI_Gatherv / MPI_Gatherv_c to shape the receive operation\nOnly one process ends up having the data\nMPI_Allgather / MPI_Allgather_c to also broadcast the buffer\nYou can use MPI_Allgatherv / MPI_Allgatherv_c to solve both of them\nNOTE: the complexity increases with the algorithm generality and it may\nbecome an all-to-all for all communication pattern\n21\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 16
+    },
+    {
+      "physical_page": 22,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Dispatching data to the processes\n22\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 23,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Scattering (one to all)\nint MPI_Scatter(const void *sendbuf, int sendcount, MPI_Datatype sendtype,\n               void *recvbuf, int recvcount, MPI_Datatype recvtype, int root,\n               MPI_Comm comm)\nint MPI_Scatter_c(const void *sendbuf, MPI_Count sendcount,\n                 MPI_Datatype sendtype, void *recvbuf, MPI_Count recvcount,\n                 MPI_Datatype recvtype, int root, MPI_Comm comm)\nsendbuf , sendcount , and sendtype describe the sending buffer (per process)\nrecvbuf , recvcount , and recvtype describe the receiving buffer\nroot the rank of the process in comm that has the data values to dispatch\nfor most cases recvcount == sendcount and recvtype == sendtype\n23\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 20
+    },
+    {
+      "physical_page": 24,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Possible shortcomings of MPI_Scatter\nAll the processes exhange the same amount of data\nMPI_Scatterv / MPI_Scatterv_c to shape the send operation\n24\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 8
+    },
+    {
+      "physical_page": 25,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Reductions\n25\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 3
+    },
+    {
+      "physical_page": 26,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Overview\nApply an operation o on all the elements e of the buffer and return the\nvalue r\ni.e. r = e[0] o e[1] o ... o e[n]\nThere is an enumeration of operations supported by default\nit is possible to create a custom operation\nthe operation must be associative\n26\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 27,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Element-wise reduction\n27\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 4
+    },
+    {
+      "physical_page": 28,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "The function declaration\nint MPI_Reduce(const void *sendbuf, void *recvbuf, int count,\n              MPI_Datatype datatype, MPI_Op op, int root, MPI_Comm comm)\nint MPI_Reduce_c(const void *sendbuf, void *recvbuf, MPI_Count count,\n                MPI_Datatype datatype, MPI_Op op, int root, MPI_Comm comm)\nsendbuf is the vector with the input data value\nrecvbuf is the datatype vector that will hold the element-wise reduction\ncount is the number of elements for both vectors\nroot is the comm rank of the process that will have the results\n28\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 14
+    },
+    {
+      "physical_page": 29,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Example of supported applications\nEnum\nvalue\nBrief description\nMPI_MAX\nReturn the maximum value\nMPI_SUM\nReturn the total sum of values\nMPI_LAND\nReturn the logical and of value\nMPI_MAXLOC\nReturn the maximum value and the rank of the first process with\nthe maximum value\nSection 6.9.2 in the standard reports the complete list\n29\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 44
+    },
+    {
+      "physical_page": 30,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Type compatibility\nmost of them can work with numeric datatypes, e.g. MPI_INT , MPI_FLOAT , etc.\nThe one that returns also the rank needs to store two values:\nthe actual value of the data\nthe type of the rank, i.e. MPI_INT\nThe following is the example for the data value of float (p. 231 of the\nstandard)\nstruct loc_value_type {\n float return_value;\n int process_rank;\n};\nMPI_Datatype mpi_type_value = MPI_FLOAT_INT\n30\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 12
+    },
+    {
+      "physical_page": 31,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Possible shortcomings of MPI_Reduce\nOnly one process ends up having the data\nMPI_Allreduce / MPI_Allreduce_c to also broadcast the buffer\n31\n",
+      "embedded_image_count": 0,
+      "vector_drawing_count": 8
+    },
+    {
+      "physical_page": 32,
+      "width_points": 960.0,
+      "height_points": 540.0,
+      "text": "Light scattering example\nsimulates light propagation from a point source in an infinite medium\nRef. https://omlc.org/software/mc/ (Author Scott Prahl)\nthe output is the heat value according to different shell radius\n32\n",
+      "embedded_image_count": 1,
+      "vector_drawing_count": 7
+    }
+  ],
+  "contact_sheets": [
+    "contact-001.png",
+    "contact-002.png",
+    "contact-003.png"
+  ],
+  "note": "Graphics counts are navigation aids, not proof that a page has or lacks an explanatory scheme. Inspect the images."
+}
