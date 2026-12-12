@@ -11,7 +11,7 @@ transcripts:
   - "[[Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt]]"
 transcript_status: current-edition-core-covered
 ---
-# OpenMP - Foundations and POSIX Threads
+ # OpenMP - Foundations and POSIX Threads
 
 [[AAPP Index|Course index]] · Previous: [[Parallel Patterns - Data Movement and Layout]] · Next: [[OpenMP - Runtime, Tasks and SIMD]]
 
