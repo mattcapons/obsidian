@@ -156,12 +156,28 @@
   },
   "savedSessions": [
     {
+      "sessionId": "b1d1ed3b-9663-48d3-8a6a-cb2bebac9740",
+      "agentId": "antigravity-cli",
+      "cwd": "/home/matteo/Documents/obsidian",
+      "title": "Ok so this is a list that GPT extracted from th...",
+      "createdAt": "2026-12-07T10:25:32.510Z",
+      "updatedAt": "2026-12-07T10:43:07.063Z"
+    },
+    {
+      "sessionId": "12724062-c137-4159-a78a-e6132ea1720e",
+      "agentId": "antigravity-cli",
+      "cwd": "/home/matteo/Documents/obsidian",
+      "title": "can you commit and push the vault",
+      "createdAt": "2026-12-06T01:19:50.086Z",
+      "updatedAt": "2026-12-06T01:19:50.088Z"
+    },
+    {
       "sessionId": "83f01754-4440-467e-a66d-4696f23fb798",
       "agentId": "antigravity-cli",
       "cwd": "/home/matteo/Documents/obsidian",
       "title": "Hello i would like you to help me understand th...",
       "createdAt": "2026-12-05T10:01:05.013Z",
-      "updatedAt": "2026-12-05T22:22:03.720Z"
+      "updatedAt": "2026-12-17T02:54:29.326Z"
     },
     {
       "sessionId": "923043a3-8148-4918-a75a-f3f9e7c75550",

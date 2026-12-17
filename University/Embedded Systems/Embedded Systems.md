@@ -7,6 +7,10 @@ type: course-index
 
 Original slides with selective English comments. The folders below mirror the two supplied topic folders. Each numbered section follows a physical PDF page, including repeated slides and article-printout footers.
 
+## Exam revision
+
+- [[University/Embedded Systems/Exam Recap|Exam Recap]] — quick-glance recall cues covering Sections 2, 3, 5, 7, and Sensors.
+
 ## 2 From processors to microcontrollers-20261026
 
 - [[University/Embedded Systems/Notes/2 From processors to microcontrollers-20261026/Boot of a system|Boot of a system]] — 34 pages.
