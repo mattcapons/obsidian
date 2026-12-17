@@ -5,7 +5,7 @@ tags:
 ---
 # Course Workflow
 
-[[AAPP Index|Course index]] · Last second-half note review: 2026-12-03 · Last first-half collection review: 2026-11-01
+[[AAPP Index|Course index]] · Last second-half note review: 2026-12-14 · Last first-half collection review: 2026-11-01
 
 ## Active scope — second half
 
@@ -13,9 +13,37 @@ The user has completed the first-half exam. On 2026-11-14, all fifteen existing 
 
 New second-half decks belong in `Slides/` outside `First Half/`; new notes belong in `Notes/` outside `First Half/`. Buzz exports belong in the course-level `Transcripts/` folder. The active workflow is [[AAPP Study Prompt]], which combines slides with the lecturer's explanations and records transcript sources and available timestamps. First-half material may be consulted for prerequisites; do not modify or regenerate it unless requested.
 
-Nine active decks and nine transcript files are now supplied; the current mapping is in the 2026-12-03 section below. Earlier dated sections record the collection state at those dates. Match later sources by content as well as filenames, and enrich existing second-half notes when transcripts arrive. Preserve raw transcripts. Record missing or ambiguous material rather than inventing speech, recording dates, or timestamps.
+Nine active decks and ten transcript files are now supplied; the current mapping is in the 2026-12-14 section below. Earlier dated sections record the collection state at those dates. Match later sources by content as well as filenames, and enrich existing second-half notes when transcripts arrive. Preserve raw transcripts. Record missing or ambiguous material rather than inventing speech, recording dates, or timestamps.
 
 The archive boundary follows the user's completed study period, including the existing PRAM and ISPC material; do not reclassify files based on their topics. Attachments, notebooks, old exams, the question bank, and recap retain their existing locations.
+
+### 3 December transcript and MPI refinement — 2026-12-14
+
+One new plain-text transcript (`Davide Gadioli's Personal Room-20261203 1701-1 (transcribed on 14-dic-2026 20-26-57).txt`, recorded **3 December 2026**, no passage timestamps) was added, closing the remaining speech gaps across both MPI decks:
+
+- **[[MPI - Distributed Memory and Point-to-Point Communication]] (pp. 41–53 closed; now `full-deck-covered`):** integrated the live-coded Spike on Seven termination bug (isolated per-process `in_game` stack variables, 0-payload `TAG_GAME_OVER` notification, `MPI_ANY_TAG` + `MPI_Status`, and branch-hoisting tip), replaced the slide-only Farfallino sketch with the lecture's actual **pull-based 3-tag producer–consumer protocol** (`TAG_REQUEST` / `TAG_LINE` / `TAG_EXIT`, reusable grow-only worker buffer with `MPI_Probe` + `MPI_Get_count` + `'\0'`, always consuming `TAG_EXIT` with `MPI_Recv`), and added the 3 December non-blocking motivations (performance/latency hiding as primary purpose rather than deadlock avoidance, multithreading readability vs. `MPI_Cancel`, plus the MPI 4.1 clarification that a true `MPI_Test` already completes/frees `request` without needing a trailing `MPI_Wait`).
+- **[[MPI - Communicators and Collective Communication]] (pp. 1–32 closed; now `full-deck-covered`):** integrated the 3 December explanations of process-level non-overtaking isolation (never hardcode `MPI_COMM_WORLD` in libraries), the Rank 5 dual-rank walkthrough (`world_rank = 5` vs. blue `new_rank = 2`), Pthreads-barrier analogy and conceptual multi-round Spike on Seven shrink loop, solid vs. striped diagram legend, why `MPI_Gather`/`MPI_Scatter` repeat both send and receive counts/types (standard P2P-equivalence formalism), and the generality-vs-overhead rule across `Gather`/`Gatherv`/`Allgather`/`Allgatherv`.
+- **[[Second Part Recap]] & [[AAPP Index]]:** synchronized the MPI recap caveats and course index speech-coverage entries.
+
+| Source deck | Pages | Note | Current speech mapping |
+|---|---|---|---|
+| [[01-Parallel AlgorithmsandParallelProgramming.pdf]] | 42 | [[Parallel Programming Foundations]] | [[first.txt]], previous edition |
+| [[02-Parallel Design.pdf]] | 33 | [[Designing Parallel Programs]] | [[second.txt]], previous edition |
+| [[03-Patterns-a.pdf]] | 70 | [[Parallel Patterns - Dependencies and Map]] | [[third.txt]] and [[fourth.txt]], current year |
+| [[03-Patterns-b.pdf]] | 28 | [[Parallel Patterns - Reduce and Scan]] | [[fourth.txt]], current-year core reduce/scan |
+| [[03-Patterns-c.pdf]] | 98 | [[Parallel Patterns - Data Movement and Layout]] | Closing [[fourth.txt]] gather intro + [[Fabrizio Ferrandi's Personal Room-20261117 1515-1 (transcribed on 27-nov-2026 00-01-19).txt\|17 November]] |
+| [[lecture 16 - OpenMP 1.pdf]] | 79 | [[OpenMP - Foundations and POSIX Threads]] | [[Davide Gadioli's Personal Room-20261119 1703-1 (transcribed on 26-nov-2026 23-57-43).txt\|19 November]], [[Advanced_Algorithms_2026-11-24_transcript.txt\|24 November]], opening [[Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt\|26 November]] |
+| [[lecture 17 - OpenMP 2.pdf]] | 66 | [[OpenMP - Runtime, Tasks and SIMD]] | [[Davide Gadioli's Personal Room-20261126 1702-2 (transcribed on 26-nov-2026 23-53-48).txt\|26 November]] (pp. 1–36) + [[Davide Gadioli's Personal Room-20261201 1459-1 (transcribed on 03-dic-2026 13-54-39).txt\|1 December]] (pp. 37–65) — full deck covered |
+| [[lecture 18 - MPI 1.pdf]] | 53 | [[MPI - Distributed Memory and Point-to-Point Communication]] | [[Davide Gadioli's Personal Room-20261201 1459-1 (transcribed on 03-dic-2026 13-54-39).txt\|1 December]] (pp. 1–41) + [[Davide Gadioli's Personal Room-20261203 1701-1 (transcribed on 14-dic-2026 20-26-57).txt\|3 December]] (pp. 41–53) — full deck covered |
+| [[lecture 19 - MPI 2.pdf]] | 32 | [[MPI - Communicators and Collective Communication]] | [[Davide Gadioli's Personal Room-20261203 1701-1 (transcribed on 14-dic-2026 20-26-57).txt\|3 December]] (pp. 1–32) — full deck covered |
+
+New transcript SHA-256 fingerprint:
+
+```text
+01799a45c2ac92a3bfc56c6225f7ce1b2c1b6fd3ca920d1278e6d752e3eb6271  Davide Gadioli's Personal Room-20261203 1701-1 (transcribed on 14-dic-2026 20-26-57).txt
+```
+
+Note on closing announcement: the 3 December recording mentions an upcoming online wrap-up lecture putting parallel patterns together with OpenMP and MPI (no slides or transcript supplied yet). All nine currently supplied second-half decks now have full slide and speech integration; existing slide figures (130 total) and raw transcripts remain untouched.
 
 ### MPI decks and 1 December transcript — 2026-12-03
 

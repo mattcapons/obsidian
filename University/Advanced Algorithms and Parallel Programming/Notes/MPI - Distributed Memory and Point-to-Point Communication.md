@@ -7,7 +7,8 @@ lecture: "18"
 source: "[[lecture 18 - MPI 1.pdf]]"
 transcripts:
   - "[[Davide Gadioli's Personal Room-20261201 1459-1 (transcribed on 03-dic-2026 13-54-39).txt]]"
-transcript_status: partial-through-page-41
+  - "[[Davide Gadioli's Personal Room-20261203 1701-1 (transcribed on 14-dic-2026 20-26-57).txt]]"
+transcript_status: full-deck-covered
 ---
 # MPI - Distributed Memory and Point-to-Point Communication
 
@@ -19,10 +20,7 @@ Every parallel program we have written so far—from POSIX threads to OpenMP tas
 
 Read the chapter as a single chain of design problems: hardware scaling forces distributed memory ($\S1$), distributed nodes require a cluster launcher and process model ($\S2$), launching identical processes demands initialization, thread-level negotiation, and communicator ranks ($\S3$), ranks communicate via blocking point-to-point messages whose modes, sizing, and ordering rules matter ($\S4$), concrete protocols expose where blocking stalls waste CPU time ($\S5$), and non-blocking split-phase communication resolves those stalls ($\S6$).
 
-Sources: [[lecture 18 - MPI 1.pdf|53-page source deck]] and [[Davide Gadioli's Personal Room-20261201 1459-1 (transcribed on 03-dic-2026 13-54-39).txt|1 December lecture]] (no passage timestamps).
-
-> [!info] Speech coverage
-> The 1 December recording finishes [[OpenMP - Runtime, Tasks and SIMD]] and then covers this deck from the opening architecture comparison through the **Spike on Seven** introduction and code skeleton (**physical pages 1–41**), stopping before live coding. **Pages 42–53** (the Farfallino example and non-blocking communication) await the next lecture's transcript and are currently explained from the supplied slides and the official [MPI 4.1 Standard](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/mpi41-report.htm).
+Sources: [[lecture 18 - MPI 1.pdf|53-page source deck]], [[Davide Gadioli's Personal Room-20261201 1459-1 (transcribed on 03-dic-2026 13-54-39).txt|1 December lecture]] (physical pages 1–41), and [[Davide Gadioli's Personal Room-20261203 1701-1 (transcribed on 14-dic-2026 20-26-57).txt|3 December lecture]] (physical pages 41–53; no passage timestamps), cross-checked against the official [MPI 4.1 Standard](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/mpi41-report.htm).
 
 ## 1. Why distributed memory requires explicit message passing
 
@@ -314,7 +312,7 @@ Before building multi-process protocols on top of `MPI_Send` and `MPI_Recv`, you
 
 ### Example 1 — Spike on Seven
 
-*(Covered in the 1 December lecture through problem setup and code skeleton.)*
+*(Problem setup and skeleton introduced on 1 December; live-coded and debugged on 3 December.)*
 
 The lecturer introduces **Spike on Seven** (a volleyball-style circle game) as a minimal protocol for dynamic peer-to-peer message passing among $P \ge 2$ MPI processes ([[lecture 18 - MPI 1.pdf#page=41|PDF page 41]]):
 
@@ -337,38 +335,49 @@ Suppose random selections choose the sequence $0 \to 2 \to 1 \to 2 \to 0 \to 1 \
 | 5 | Rank 1 $\to$ Rank 2 | `ball = 6` | Rank 2 receives 6 ($<7$), increments to 7 |
 | 6 | Rank 2 $\to$ Rank 0 | `ball = 7` | Rank 0 receives 7 — **Rank 0 loses!** |
 
-In the 1 December lecture, the lecturer walks through the CMake project layout (`cmake -S <src> -B build` and `cmake --build build`) and the reusable code skeleton he uses across the course examples:
+In the 1 December and 3 December lectures, the lecturer builds this project using his reusable CMake skeleton (`cmake -S <src> -B build` and `cmake --build build`):
 
-- An error-checking helper header wrapping `MPI_Error_string` so any return value $\ne$ `MPI_SUCCESS` prints a diagnostic and aborts cleanly.
-- A lightweight **communication context `struct`** bundling `{ rank, size, comm }` so helper functions such as `pass_ball(int ball, context_t ctx)` stay readable without threading three arguments everywhere.
-- `MPI_Init_thread` requesting `MPI_THREAD_SINGLE` (pure MPI, no OpenMP threads).
+- An error-checking helper (`exit_on_fail`) wrapping `MPI_Error_string` so any return value $\ne$ `MPI_SUCCESS` prints a diagnostic and aborts cleanly.
+- A lightweight **communication context `struct`** bundling `{ rank, size, comm }` (initialized defensively to `{ 0, 1, MPI_COMM_WORLD }`, then populated via `MPI_Comm_size` / `MPI_Comm_rank`), with an early guard checking `size < 2` so the game refuses to start with only one player.
+- `MPI_Init_thread` requesting `MPI_THREAD_SINGLE` (pure MPI, no threads) and `_c` routines (`MPI_Send_c` / `MPI_Recv_c`).
 
-Notice an important protocol question left open by this single-round version: when Rank 0 receives `7` and exits, Ranks 1 and 2 are still stuck waiting in `MPI_Recv(MPI_ANY_SOURCE, ...)` unless Rank 0 notifies them! That termination problem (and removing the eliminated player for the next round) is solved cleanly using communicators and barriers in [[MPI - Communicators and Collective Communication]].
+**Live-coding lesson — isolated stacks and clean round termination (3 December):**
+Even though every rank executes the exact same `main()` containing a local loop flag `int in_game = 1;`, each OS process holds its own `in_game` on its own private stack in separate physical RAM. When the lecturer first ran his single-tag version (`TAG_BALL = 42`) with `mpirun -np 2`, **Rank 1 received `7`, printed that it lost, set its local `in_game = 0`, and exited—while the program hung forever!** Why? Because Rank 0's local `in_game` was still `1`, leaving Rank 0 blocked indefinitely inside `MPI_Recv_c(&ball, 1, MPI_INT, MPI_ANY_SOURCE, TAG_BALL, ...)`.
+
+To fix single-round termination cleanly with point-to-point messages, the lecturer added a second protocol tag (`TAG_GAME_OVER = 23`):
+
+1. **Zero-payload notification:** when the losing rank receives `ball == 7`, it loops over every peer `r != my_rank` and sends a payload-free message (`MPI_Send_c(NULL, 0, MPI_INT, r, TAG_GAME_OVER, ctx.comm)`), proving that an MPI message's payload is optional. *(Performance coding tip from class: in hot numerical loops, avoid putting `if (r != my_rank)` inside the loop—split it into two branchless loops `0 .. my_rank - 1` and `my_rank + 1 .. size - 1` instead.)*
+2. **Wildcard tag + status inspection:** the main receive switches from `TAG_BALL` + `MPI_STATUS_IGNORE` to **`MPI_ANY_TAG`** + a real **`MPI_Status status`**, then inspects `status.MPI_TAG`:
+   - If `status.MPI_TAG == TAG_BALL`, handle the pass or loss.
+   - Otherwise (defensively asserting `status.MPI_TAG == TAG_GAME_OVER`), set local `in_game = 0` and announce victory.
+
+Extending this single-round game to a full multi-round tournament (dropping the eliminated player each round and cleanly separating round logs) uses `MPI_Comm_split` and `MPI_Barrier` in [[MPI - Communicators and Collective Communication#Completing the Spike on Seven tournament]].
 
 ### Example 2 — Farfallino alphabet
 
-*(From the supplied slides; awaits the next lecture's transcript.)*
+*(Walked through from the completed producer–consumer code in the 3 December lecture.)*
 
 The second application applies the **Farfallino** vowel-doubling cipher (`a -> afa`, `e -> efe`, `i -> ifi`, `o -> ofo`, `u -> ufu`, all other characters unchanged) to a stream of names read from `stdin`, writing transformed names to `stdout` in any order ([[lecture 18 - MPI 1.pdf#page=42|PDF pages 42–43]]).
 
-Notice how this single exercise ties together almost every concept from Sections 3 and 4:
+Instead of blindly pushing lines round-robin, the 3 December solution implements a **dynamic pull-based producer–consumer protocol** (requiring `size >= 2`) using three tags—`TAG_REQUEST`, `TAG_LINE`, and `TAG_EXIT`—which ties together nearly every concept from Sections 3 and 4:
 
-- **Asymmetric roles (`stdin` rule):** because only **rank 0** is guaranteed access to `stdin`, rank 0 acts as the **producer**, reading names line by line and dispatching each line to worker ranks (`1 .. P-1`).
-- **Dynamic sizing (`MPI_Probe`):** names have arbitrary length, so a worker receiving a line can either rely on a fixed maximum line length or call `MPI_Probe` + `MPI_Get_count(..., MPI_CHAR, &len)` to allocate an exact buffer before calling `MPI_Recv`.
-- **Envelope tags for protocol control:** tags cleanly separate ordinary work messages (e.g., `TAG_WORK = 0`) from a zero-byte shutdown signal (`TAG_STOP = 1`) once rank 0 hits `EOF`.
+- **Producer (`world_rank == 0`):** must be Rank 0 because most MPI implementations route `stdin` *only* to Rank 0 (any other rank sees an empty stream). Rank 0 reads lines from `stdin` one by one; for each non-empty line, it blocks on `MPI_Recv(NULL, 0, ..., MPI_ANY_SOURCE, TAG_REQUEST, comm, &status)` to accept whichever worker is currently idle, reads that worker's ID from **`status.MPI_SOURCE`**, and sends the character array with `TAG_LINE`. Once `stdin` hits `EOF`, Rank 0 sends a zero-byte `TAG_EXIT` message to every worker (`1 .. size - 1`).
+- **Consumers (`world_rank != 0`):** each worker maintains a **reusable dynamic buffer** (starting empty with `buf_size = 0`) and loops until `TAG_EXIT`:
+  1. **Signal readiness:** sends a zero-payload `TAG_REQUEST` message to Rank 0.
+  2. **Probe without consuming:** calls `MPI_Probe(0, MPI_ANY_TAG, MPI_COMM_WORLD, &status_probe)`—using `MPI_ANY_TAG` so it catches both `TAG_LINE` and `TAG_EXIT`, and `MPI_Probe` so it never overflows `buf` on an unexpectedly long name.
+  3. **Measure and grow-only reuse:** calls `MPI_Get_count(&status_probe, MPI_CHAR, &line_len)`. If `line_len` fits inside the existing buffer, it reuses it (ensuring the trailing `'\0'` terminator for C string routines); otherwise it frees the old buffer and allocates a larger one.
+  4. **Always consume the probed message:** calls `MPI_Recv` to complete the transfer—**even when `status_probe.MPI_TAG == TAG_EXIT`**—then either applies Farfallino and prints the line (`TAG_LINE`) or sets its local loop flag to `0` (`TAG_EXIT`).
 
 > **Bridge to non-blocking communication:** Look closely at what happens to the CPU in both examples. Whenever a process enters a blocking `MPI_Send` or `MPI_Recv`, its execution freezes completely until the transfer finishes—and if a process needs to hear from whichever of several peers responds first under an unpredictable runtime pattern, rigid blocking calls either sit idle or risk deadlock. How do we let a process keep computing *while* messages travel across the interconnect?
 
 ## 6. Hiding latency with non-blocking communication
 
-*This section covers physical pages 44–53 from the supplied slides and the official MPI 4.1 specification; it awaits the next lecture's transcript.*
-
 ### Why blocking falls short—and the split-phase solution
 
-Blocking operations create two structural bottlenecks ([[lecture 18 - MPI 1.pdf#page=44|PDF pages 44–45]]):
+Blocking operations create two structural bottlenecks emphasized in the 3 December lecture ([[lecture 18 - MPI 1.pdf#page=44|PDF pages 44–45]]):
 
-1. **Idle wait time:** while a blocking send or receive waits on the network, the CPU does zero useful work. Just as we saw in [[Designing Parallel Programs]], full elimination of synchronization is rarely possible—the practical goal is **overlapping communication with computation**.
-2. **Runtime-determined communication patterns:** when you do not know ahead of time which communication partner will be ready first, committing to one blocking call can stall progress on all other ready exchanges.
+1. **Idle wait time:** while a synchronous send or a receive waits on the network, the calling thread enters a waiting state and does zero useful work. Because complete elimination of synchronization is rarely possible in real applications, the practical goal is **overlapping computation with communication**.
+2. **Runtime-determined communication patterns:** as seen in Spike on Seven and Farfallino, message arrivals often depend on runtime input data rather than compile-time schedules—and because MPI was designed before widespread multithreading, MPI had to support overlapping work *without* requiring multiple threads per process.
 
 MPI resolves both problems by **splitting every communication into two calls** ([[lecture 18 - MPI 1.pdf#page=46|PDF page 46]]; [MPI 4.1: Nonblocking Communication](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node71.htm#Node71)):
 
@@ -416,7 +425,7 @@ MPI_Recv_c(/* recv 2 args */, &status2);  // receive message 2 while recv 1 prog
 MPI_Wait(&request, &status1);             // now ensure recv 1 has landed before using buf 1
 ```
 
-If message 1 and message 2 travel over the network simultaneously, their latencies overlap instead of adding back-to-back.
+If message 1 and message 2 travel over the network simultaneously, their latencies overlap instead of adding back-to-back. As the lecturer stresses on 3 December, while non-blocking calls can *incidentally* help prevent ordering deadlocks, **their primary purpose is performance (hiding communication latency)—not deadlock avoidance**.
 
 **Idiom B — Overlapping local computation with an in-flight transfer** ([[lecture 18 - MPI 1.pdf#page=51|PDF page 51]]):
 
@@ -432,7 +441,7 @@ while (request_is_complete == 0) {
 }
 ```
 
-Calling `MPI_Test` periodically inside the work loop serves two roles at once: it checks whether the buffer is ready (`request_is_complete != 0`) and gives the MPI runtime CPU cycles to drive message progress if hardware lacks a dedicated progress thread.
+Calling `MPI_Test` periodically inside the work loop serves two roles at once: it checks whether the buffer is ready (`request_is_complete != 0`) and gives the MPI runtime CPU cycles to drive message progress if hardware lacks a dedicated progress thread. *(MPI 4.1 clarification: the 3 December spoken walkthrough informally mentions calling `MPI_Wait` after `MPI_Test` reports completion, but in [MPI 4.1](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node73.htm#Node73) a true `MPI_Test` **already completes and frees** `request`—setting it to `MPI_REQUEST_NULL`—so no trailing `MPI_Wait` is needed.)*
 
 ### Canceling pending requests and comparing non-blocking vs. multithreading
 
@@ -447,7 +456,7 @@ Two rules from the slides and the [MPI 4.1 Probe and Cancel specification](https
 1. **Always follow `MPI_Cancel` with `MPI_Wait` or `MPI_Test`** (and optionally inspect `MPI_Test_cancelled` on the resulting status). `MPI_Cancel` only requests cancellation; the completion call is still required to finalize the handle and **deallocate MPI's internal memory**.
 2. **MPI 4.1 deprecation note:** canceling a pending **receive** request (`MPI_Irecv`) is fully supported, whereas **canceling a send request (`MPI_Isend`) is deprecated** in MPI 4.1 because packets may already be in flight.
 
-This brings our chapter full circle back to the thread-level negotiation in Section 3. You might wonder: *why write split-phase `MPI_Irecv`/`MPI_Test` loops at all if `MPI_THREAD_MULTIPLE` lets me spawn a dedicated helper thread that simply calls blocking `MPI_Recv`?* The final slide compares both designs ([[lecture 18 - MPI 1.pdf#page=53|PDF page 53]]):
+This brings our chapter full circle back to the thread-level negotiation in Section 3. You might wonder: *why write split-phase `MPI_Irecv`/`MPI_Test` loops at all if `MPI_THREAD_MULTIPLE` lets me spawn a dedicated helper thread that simply calls blocking `MPI_Recv`?* On 3 December, the lecturer explicitly shares his engineering view: **multithreading is usually easier to write and more readable**, whereas non-blocking MPI remains essential to understand for legacy and performance-critical HPC codes—and holds one decisive semantic advantage: **canceling a pending MPI request is clean and supported, whereas forcefully killing an OS thread is unsafe and strongly discouraged** ([[lecture 18 - MPI 1.pdf#page=53|PDF page 53]]):
 
 | Criterion | Non-blocking MPI (`MPI_Isend` / `MPI_Irecv`) | Multithreaded MPI (`MPI_THREAD_MULTIPLE`) |
 |---|---|---|

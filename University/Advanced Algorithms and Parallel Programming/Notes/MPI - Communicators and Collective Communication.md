@@ -5,8 +5,9 @@ tags:
 part: second-half
 lecture: "19"
 source: "[[lecture 19 - MPI 2.pdf]]"
-transcripts: []
-transcript_status: pending-transcript
+transcripts:
+  - "[[Davide Gadioli's Personal Room-20261203 1701-1 (transcribed on 14-dic-2026 20-26-57).txt]]"
+transcript_status: full-deck-covered
 ---
 # MPI - Communicators and Collective Communication
 
@@ -18,10 +19,7 @@ In [[MPI - Distributed Memory and Point-to-Point Communication]], every transfer
 
 This chapter builds MPI's **collective** layer in four linked steps: first we establish the blocking contract shared by all collectives ($\S0$), then we learn to reshape who participates by creating and freeing communicators ($\S1$), use explicit barriers to align execution and finish the multi-round Spike on Seven game ($\S2$), move structured data across groups with broadcast/gather/scatter ($\S3$), and finally combine distributed arrays directly in transit with element-wise reductions and a Monte Carlo light-scattering case study ($\S4$).
 
-Sources: [[lecture 19 - MPI 2.pdf|32-page source deck]] and the official [MPI 4.1 Collective Communication specification](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node113.htm#Node113).
-
-> [!info] Speech coverage
-> No lecture transcript has been supplied yet for this deck (**physical pages 1–32**). All explanations below are grounded in the supplied slides and the official MPI 4.1 standard; this note will be enriched in place once the corresponding lecture recording arrives.
+Sources: [[lecture 19 - MPI 2.pdf|32-page source deck]], [[Davide Gadioli's Personal Room-20261203 1701-1 (transcribed on 14-dic-2026 20-26-57).txt|3 December lecture]] (physical pages 1–32; no passage timestamps), and the official [MPI 4.1 Collective Communication specification](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node113.htm#Node113).
 
 ## The collective contract
 
@@ -39,7 +37,7 @@ Notice the tension baked right into Rule 1: *every* process in `comm` must parti
 
 Think of each `MPI_Comm` as an **independent universe**: messages and collectives inside one communicator are completely isolated from traffic in any other communicator, even if both contain the same OS processes ([[lecture 19 - MPI 2.pdf#page=5|PDF page 5]]). Deriving new communicators from `MPI_COMM_WORLD` solves three recurring engineering problems:
 
-1. **Isolation for library developers:** if a linear-algebra library communicates on its own private communicator, its internal messages and tags can never accidentally match a wildcard `MPI_Recv(MPI_ANY_SOURCE, MPI_ANY_TAG, MPI_COMM_WORLD, ...)` in the caller's code.
+1. **Isolation for library developers (never hardcode `MPI_COMM_WORLD`!):** as emphasized on 3 December, MPI matching operates at the **process level** (even under multithreading), and messages are non-overtaking—so if a reusable library hardcodes `MPI_COMM_WORLD`, its calls can interleave with user calls and wildcards (`MPI_ANY_SOURCE` / `MPI_ANY_TAG`), causing subtle, hard-to-debug side effects. Duplicating into a private communicator guarantees exclusive control over your library's message space.
 2. **Lower synchronization overhead:** collectives scale with the number of participating ranks; restricting a collective to only the $k$ ranks that need it avoids dragging idle processes across the interconnect.
 3. **Algorithmic fit:** a 2D matrix algorithm naturally wants one communicator per row and one per column, and an elimination game wants a shrinking communicator holding only surviving players.
 
@@ -73,6 +71,10 @@ int MPI_Comm_split(MPI_Comm comm, int color, int key, MPI_Comm *newcomm);
 
 - **`color` (non-negative integer or `MPI_UNDEFINED`):** determines *which* new communicator the calling process joins. Every rank passing the same non-negative `color` lands in the same `newcomm`. Passing `color = MPI_UNDEFINED` excludes the process from all new communicators and sets its `newcomm` to `MPI_COMM_NULL` (essential for dropping eliminated processes cleanly!).
 - **`key` (integer):** controls *rank ordering* inside the new communicator—ranks are assigned in ascending order of `key`, with ties broken by the processes' original ranks in `comm`. (In the diagram above, passing equal keys or `key = world_rank` preserves original relative order within each color.)
+
+Notice two concrete SPMD points highlighted in the 3 December walkthrough of this diagram:
+- **Dual rank identity:** after the split, process `5` simultaneously holds **rank `5`** in `MPI_COMM_WORLD` and **rank `2`** inside the blue (`color = 2`) communicator.
+- **Same variable name, different communicator handles:** every process stores the output in the same C variable name `newcomm`, yet its runtime value points to a *different* communicator depending on that process's `color`.
 
 **3. Fine-grained control via process groups** ([[lecture 19 - MPI 2.pdf#page=9|PDF page 9]]):
 
@@ -110,13 +112,13 @@ MPI expresses this with a single call ([[lecture 19 - MPI 2.pdf#page=13|PDF page
 int MPI_Barrier(MPI_Comm comm);
 ```
 
-Compare `MPI_Barrier` directly against Rule 3 of our collective contract: **differently from other collectives, returning from `MPI_Barrier` *does* guarantee that every other process in `comm` has entered the barrier.**
+Compare `MPI_Barrier` directly against Rule 3 of our collective contract: working just like Pthreads' `pthread_barrier_wait`, **differently from other collectives, returning from `MPI_Barrier` *does* guarantee that every other process in `comm` has entered the barrier.**
 
 That guarantee comes at a performance cost clearly visible in the red `Wait` regions of the diagram: any load imbalance forces fast ranks to sit idle waiting for the slowest rank. Therefore, use `MPI_Barrier` deliberately (for phase ordering, clean logging, or benchmarking), not as defensive "just-in-case" padding around collectives that already enforce data dependencies.
 
 ### Completing the Spike on Seven tournament
 
-Recall the open problem from [[MPI - Distributed Memory and Point-to-Point Communication#Example 1 — Spike on Seven|MPI 1's single-round Spike on Seven]]: one process received `ball == 7` and lost, leaving the remaining processes still waiting or unsure how to start the next round. Slide 14 combines **Section 1 (`MPI_Comm_split` + `MPI_Comm_free`)** and **Section 2 (`MPI_Barrier`)** to implement the full elimination game ([[lecture 19 - MPI 2.pdf#page=14|PDF page 14]]):
+Recall the open problem from [[MPI - Distributed Memory and Point-to-Point Communication#Example 1 — Spike on Seven|MPI 1's single-round Spike on Seven]]: one process received `ball == 7` and lost, and we used `TAG_GAME_OVER` to finish that single round cleanly. To play a full multi-round elimination tournament (described conceptually on 3 December without live coding due to time), Slide 14 combines **Section 1 (`MPI_Comm_split` + `MPI_Comm_free`)** and **Section 2 (`MPI_Barrier`)** ([[lecture 19 - MPI 2.pdf#page=14|PDF page 14]]):
 
 1. Start with `active_comm` duplicated from `MPI_COMM_WORLD` (so `MPI_COMM_WORLD` itself is never freed).
 2. Loop while `active_size > 1`:
@@ -141,7 +143,7 @@ Why is a collective strictly better than writing a `for (int r = 1; r < P; ++r) 
 
 ### One-to-all identical copy: `MPI_Bcast`
 
-When a single `root` process holds data (such as simulation parameters read from a config file or `stdin`) and every other process in `comm` needs an identical copy, use **broadcast**. The diagram below shows `MPI 0` broadcasting its first three elements into the matching prefix of `MPI 1` and `MPI 2`'s buffers while leaving the fourth slot untouched:
+When a single `root` process holds data (such as simulation parameters read from a config file or `stdin`) and every other process in `comm` needs an identical copy, use **broadcast**. In the collective diagrams below (as noted on 3 December), **solid colored cells** hold meaningful data, while **striped/hatched cells** represent allocated buffer memory whose contents we do not care about. The figure shows `MPI 0` broadcasting its first three elements into the matching prefix of `MPI 1` and `MPI 2`'s buffers while leaving the fourth slot untouched:
 
 ![[aapp-h2-mpi2-slide-017.png|850]]
 
@@ -178,7 +180,7 @@ int MPI_Gather_c(const void *sendbuf, MPI_Count sendcount, MPI_Datatype sendtype
 > [!warning] Classic bug: `recvcount` is **per process**, not total!
 > In `MPI_Gather`, `recvcount` specifies how many elements `root` receives **from each single process**—NOT the total capacity of `recvbuf` ([[lecture 19 - MPI 2.pdf#page=20|PDF page 20]]; [MPI 4.1: Gather](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node122.htm#Node122)).
 >
-> For example, if $P = 4$ processes each send 10 `double`s, then `sendcount = 10`, **`recvcount = 10`** (so typically `recvcount == sendcount` and `recvtype == sendtype`), and `root` must allocate `recvbuf` for $P \times 10 = 40$ `double`s. On non-root ranks, `recvbuf`, `recvcount`, and `recvtype` are ignored (you may pass `NULL` for `recvbuf`).
+> For example, if $P = 4$ processes each send 10 `double`s, then `sendcount = 10`, **`recvcount = 10`** (so typically `recvcount == sendcount` and `recvtype == sendtype`), and `root` must allocate `recvbuf` for $P \times 10 = 40$ `double`s. On non-root ranks, `recvbuf`, `recvcount`, and `recvtype` are ignored (you may pass `NULL` for `recvbuf`). *(Why does MPI repeat both `sendcount`/`sendtype` and `recvcount`/`recvtype` in the signature? As explained on 3 December, the MPI standard formally defines collectives as equivalent to sets of point-to-point `Send`/`Recv` pairs, so the collective signature mirrors both sides explicitly!)*
 
 Standard `MPI_Gather` has two built-in restrictions, and MPI supplies targeted generalizations for relaxing either or both ([[lecture 19 - MPI 2.pdf#page=21|PDF page 21]]):
 
@@ -186,7 +188,7 @@ Standard `MPI_Gather` has two built-in restrictions, and MPI supplies targeted g
 - **Every process needs the assembled result (not just `root`) $\to$ `MPI_Allgather` / `MPI_Allgather_c`:** functionally equivalent to `MPI_Gather` followed by `MPI_Bcast`, leaving every rank with the full collected array ([MPI 4.1: Gather-to-all](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node126.htm#Node126)).
 - **Both variable sizes and all-rank output $\to$ `MPI_Allgatherv` / `MPI_Allgatherv_c`.**
 
-Keep the cost warning from slide 21 in mind: as generality increases from `Gather` to `Allgatherv`, communication volume and algorithmic complexity rise sharply, approaching an expensive **all-to-all** pattern.
+Keep the generality-vs-overhead rule from slide 21 and the 3 December lecture in mind: **more general flavors incur higher communication overhead** (approaching an expensive all-to-all exchange). Always pick the *most restrictive* collective that matches your algorithm's assumptions (for example, use plain `MPI_Gather` whenever counts are equal and only `root` needs the result).
 
 ### One-to-all chunk dispatch: `MPI_Scatter`
 
